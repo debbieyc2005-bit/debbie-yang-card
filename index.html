@@ -1,0 +1,3771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楊舒婷 Debbie Yang, PMP® — 個人名片簡報</title>
+
+    <!-- Optional progressive web font fallback for non-macOS online viewers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+
+    <style>
+        /* ===========================================
+           LOCAL OFL DISPLAY & MONO FONTS (OFFLINE-SAFE)
+           =========================================== */
+        @font-face {
+            font-family: 'Instrument Serif';
+            src: url('./fonts/InstrumentSerif-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Serif';
+            src: url('./fonts/InstrumentSerif-Italic.ttf') format('truetype');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('./fonts/InstrumentSans-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('./fonts/InstrumentSans-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('./fonts/BricolageGrotesque-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('./fonts/BricolageGrotesque-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'IBM Plex Mono';
+            src: url('./fonts/IBMPlexMono-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'IBM Plex Mono';
+            src: url('./fonts/IBMPlexMono-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ===========================================
+           DESIGN TOKENS — CINEMA EDITORIAL SYSTEM
+           =========================================== */
+        :root {
+            /* Stage & Surfaces */
+            --stage-bg: #0D0E10;
+            --slide-bg: #F4F2ED;
+
+            /* Dark Cinema Palette (Slides 1, 5, 8) */
+            --bg-dark: #141517;
+            --bg-dark-elevated: #1C1E21;
+            --bg-dark-card: #191B1E;
+            --ink-on-dark: #F2EFE9;
+            --ink-on-dark-soft: #C6C2B9;
+            --muted-on-dark: #9499A1;
+            --rule-on-dark: rgba(242, 239, 233, 0.14);
+            --rule-on-dark-strong: rgba(242, 239, 233, 0.28);
+
+            /* Warm Archival Paper Palette (Slides 2, 3, 4, 6, 7) */
+            --bg-paper: #F4F2ED;
+            --bg-paper-alt: #EAE6DE;
+            --ink-primary: #181A1C;
+            --ink-secondary: #5A6066;
+            --ink-tertiary: #787E84;
+            --rule-on-light: rgba(24, 26, 28, 0.14);
+            --rule-on-light-strong: rgba(24, 26, 28, 0.30);
+
+            /* Signature Cinema Accents */
+            --accent-gold: #C4924A;
+            --accent-gold-bright: #D7A863;
+            --accent-gold-deep: #966828;
+            --accent-gold-soft: rgba(196, 146, 74, 0.14);
+            --accent-pine: #4F6855;
+            --accent-pine-light: #7CA084;
+            --accent-pine-soft: rgba(79, 104, 85, 0.10);
+
+            /* Typography Families */
+            --font-serif: 'Instrument Serif', 'Songti TC', 'Noto Serif TC', 'STSong', Georgia, serif;
+            --font-heading: 'Bricolage Grotesque', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans GB', sans-serif;
+            --font-body: 'Instrument Sans', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans GB', sans-serif;
+            --font-mono: 'IBM Plex Mono', 'PingFang TC', monospace;
+
+            /* Motion */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.65s;
+        }
+
+        /* ===========================================
+           RESET
+           =========================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920×1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+            transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s;
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @page {
+            size: 1920px 1080px;
+            margin: 0;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+                transition: none !important;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .deck-controls,
+            .deck-progress-bar,
+            .overview-overlay,
+            .edit-hotzone,
+            .edit-toggle,
+            .copy-toast {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           STATIC CAPTURE MODE (?hud=0)
+           =========================================== */
+        body.no-hud .deck-controls,
+        body.no-hud .deck-progress-bar,
+        body.no-hud .edit-hotzone,
+        body.no-hud .edit-toggle {
+            display: none !important;
+        }
+        body.no-hud .slide,
+        body.no-hud .reveal {
+            transition: none !important;
+        }
+        body.no-hud .slide.visible .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        /* ===========================================
+           REVEAL CHOREOGRAPHY (SUBTLE & EDITORIAL)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.06s; }
+        .delay-2 { transition-delay: 0.14s; }
+        .delay-3 { transition-delay: 0.22s; }
+        .delay-4 { transition-delay: 0.30s; }
+        .delay-5 { transition-delay: 0.38s; }
+
+        /* ===========================================
+           THEME SURFACES & EDITORIAL RUNNING FOLIOS
+           =========================================== */
+        .slide--dark {
+            background: var(--bg-dark);
+            color: var(--ink-on-dark);
+        }
+        .slide--paper {
+            background: var(--bg-paper);
+            color: var(--ink-primary);
+        }
+        /* Subtle film-paper ambient warmth */
+        .slide--dark::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 900px 620px at 14% 12%, rgba(196, 146, 74, 0.06), transparent 70%),
+                radial-gradient(ellipse 760px 540px at 88% 92%, rgba(79, 104, 85, 0.07), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .slide--paper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 960px 640px at 92% 6%, rgba(196, 146, 74, 0.045), transparent 72%),
+                radial-gradient(ellipse 840px 580px at 8% 94%, rgba(79, 104, 85, 0.035), transparent 72%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-inner {
+            position: relative;
+            z-index: 2;
+            width: 1920px;
+            height: 1080px;
+            padding: 58px 88px 64px 88px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Editorial Running Head (Book / Festival Monograph Folio) */
+        .folio {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule-on-light);
+            margin-bottom: 36px;
+            flex-shrink: 0;
+        }
+        .slide--dark .folio {
+            border-bottom-color: var(--rule-on-dark);
+        }
+        .folio-left {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+        }
+        .folio-section-zh {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--ink-primary);
+        }
+        .slide--dark .folio-section-zh {
+            color: var(--ink-on-dark);
+        }
+        .folio-section-en {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            color: var(--ink-tertiary);
+        }
+        .slide--dark .folio-section-en {
+            color: var(--muted-on-dark);
+        }
+        .folio-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.10em;
+            color: var(--ink-tertiary);
+        }
+        .slide--dark .folio-right {
+            color: var(--muted-on-dark);
+        }
+        .folio-page {
+            color: var(--accent-gold-deep);
+            font-weight: 700;
+        }
+        .slide--dark .folio-page {
+            color: var(--accent-gold);
+        }
+
+        /* Viewfinder corner ticks (subtle conceptual film DNA on hero photography) */
+        .viewfinder-frame {
+            position: relative;
+            overflow: hidden;
+        }
+        .vf-tick {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .vf-tick--tl { top: 18px; left: 18px; border-top: 1.5px solid rgba(196, 146, 74, 0.72); border-left: 1.5px solid rgba(196, 146, 74, 0.72); }
+        .vf-tick--tr { top: 18px; right: 18px; border-top: 1.5px solid rgba(196, 146, 74, 0.72); border-right: 1.5px solid rgba(196, 146, 74, 0.72); }
+        .vf-tick--bl { bottom: 18px; left: 18px; border-bottom: 1.5px solid rgba(196, 146, 74, 0.72); border-left: 1.5px solid rgba(196, 146, 74, 0.72); }
+        .vf-tick--br { bottom: 18px; right: 18px; border-bottom: 1.5px solid rgba(196, 146, 74, 0.72); border-right: 1.5px solid rgba(196, 146, 74, 0.72); }
+
+        /* ===========================================
+           SLIDE 1: COVER HERO (DARK CINEMA MONOGRAPH)
+           =========================================== */
+        .s1-layout {
+            position: relative;
+            z-index: 2;
+            width: 1920px;
+            height: 1080px;
+            display: grid;
+            grid-template-columns: 1085px 835px;
+        }
+        .s1-left {
+            padding: 64px 76px 64px 92px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 3;
+        }
+        .s1-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--rule-on-dark);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            color: var(--muted-on-dark);
+        }
+        .s1-top-meta .gold-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .s1-hero-center {
+            margin-top: 12px;
+        }
+        .s1-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 28px;
+            margin-bottom: 10px;
+        }
+        .s1-name-zh {
+            font-family: var(--font-serif);
+            font-size: 98px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: 0.06em;
+            color: var(--ink-on-dark);
+        }
+        .s1-name-en {
+            font-family: var(--font-serif);
+            font-size: 64px;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--accent-gold);
+            letter-spacing: 0.01em;
+        }
+        .s1-pmp-sup {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--ink-on-dark);
+            border: 1px solid rgba(196, 146, 74, 0.55);
+            padding: 5px 12px;
+            letter-spacing: 0.10em;
+            vertical-align: 16px;
+            margin-left: 8px;
+            background: rgba(196, 146, 74, 0.10);
+        }
+        .s1-role-zh {
+            font-family: var(--font-heading);
+            font-size: 27px;
+            font-weight: 500;
+            color: var(--ink-on-dark);
+            letter-spacing: 0.06em;
+            margin-top: 22px;
+        }
+        .s1-role-en {
+            font-family: var(--font-body);
+            font-size: 19px;
+            color: var(--muted-on-dark);
+            letter-spacing: 0.02em;
+            margin-top: 8px;
+        }
+        .s1-statement-wrap {
+            margin-top: 52px;
+            padding-top: 34px;
+            border-top: 1px solid var(--rule-on-dark);
+            max-width: 930px;
+        }
+        .s1-tagline-zh {
+            font-family: var(--font-serif);
+            font-size: 33px;
+            font-weight: 500;
+            line-height: 1.45;
+            color: var(--ink-on-dark);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .s1-tagline-en {
+            font-family: var(--font-serif);
+            font-size: 25px;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--accent-gold-bright);
+            margin-top: 10px;
+            opacity: 0.92;
+        }
+        .s1-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 40px;
+        }
+        .s1-tag {
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--ink-on-dark-soft);
+            border: 1px solid var(--rule-on-dark-strong);
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.025);
+            letter-spacing: 0.02em;
+        }
+        .s1-tag--pine {
+            border-color: rgba(124, 160, 132, 0.45);
+            color: #C7DFCC;
+            background: rgba(79, 104, 85, 0.16);
+        }
+        .s1-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 24px;
+            border-top: 1px solid var(--rule-on-dark);
+            gap: 28px;
+        }
+        .s1-contacts {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 10px 44px;
+        }
+        .s1-contact-item {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--ink-on-dark-soft);
+            text-decoration: none;
+        }
+        .s1-contact-item:hover {
+            color: var(--accent-gold-bright);
+        }
+        .s1-contact-key {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: var(--muted-on-dark);
+            min-width: 72px;
+        }
+        .s1-pmp-seal {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-left: 26px;
+            border-left: 1px solid var(--rule-on-dark);
+            flex-shrink: 0;
+        }
+        .s1-pmp-seal img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+        .s1-pmp-meta {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--muted-on-dark);
+        }
+        .s1-pmp-meta strong {
+            display: block;
+            color: var(--ink-on-dark);
+            font-size: 13px;
+        }
+
+        /* Cover Right Portrait */
+        .s1-right {
+            position: relative;
+            height: 1080px;
+            overflow: hidden;
+            background: #1A1D1B;
+        }
+        .s1-portrait {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 24%;
+            display: block;
+            filter: contrast(1.03) saturate(0.96);
+        }
+        .s1-portrait-fade {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, #141517 0%, rgba(20, 21, 23, 0.45) 9%, rgba(20, 21, 23, 0) 24%),
+                linear-gradient(0deg, rgba(20, 21, 23, 0.72) 0%, rgba(20, 21, 23, 0) 24%);
+            pointer-events: none;
+        }
+        .s1-portrait-caption {
+            position: absolute;
+            right: 34px;
+            bottom: 30px;
+            z-index: 4;
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: rgba(242, 239, 233, 0.78);
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           SLIDE 2: ABOUT ME — DUAL-TRACK EDITORIAL
+           =========================================== */
+        .s2-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 540px 1fr;
+            gap: 64px;
+            min-height: 0;
+        }
+        .s2-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .s2-photo-wrap {
+            width: 540px;
+            height: 528px;
+            overflow: hidden;
+            background: var(--bg-paper-alt);
+            position: relative;
+        }
+        .s2-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 20%;
+            display: block;
+        }
+        .s2-dossier {
+            flex: 1;
+            background: var(--bg-paper-alt);
+            padding: 26px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 2px solid var(--ink-primary);
+        }
+        .s2-dossier-title {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold-deep);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .s2-edu-item {
+            margin-bottom: 12px;
+        }
+        .s2-edu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .s2-edu-school {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+        .s2-edu-period {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--ink-secondary);
+            flex-shrink: 0;
+        }
+        .s2-edu-prog {
+            font-size: 14.5px;
+            color: var(--ink-secondary);
+            margin-top: 2px;
+        }
+        .s2-facts-list {
+            padding-top: 12px;
+            border-top: 1px solid var(--rule-on-light);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14.5px;
+            color: var(--ink-primary);
+            line-height: 1.45;
+        }
+        .s2-facts-list span {
+            color: var(--ink-secondary);
+        }
+
+        .s2-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s2-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 52px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--ink-primary);
+            letter-spacing: 0.02em;
+        }
+        .s2-headline-en {
+            font-family: var(--font-serif);
+            font-size: 27px;
+            font-style: italic;
+            color: var(--accent-pine);
+            margin-top: 8px;
+        }
+        .s2-intro {
+            font-size: 20px;
+            line-height: 1.75;
+            color: var(--ink-secondary);
+            margin-top: 26px;
+            max-width: 1020px;
+        }
+        .s2-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 34px;
+            padding-top: 34px;
+            border-top: 1px solid var(--rule-on-light-strong);
+            position: relative;
+        }
+        .s2-pillars::after {
+            content: '';
+            position: absolute;
+            top: 34px;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: var(--rule-on-light);
+        }
+        .s2-pillar-en {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            font-weight: 700;
+            color: var(--accent-pine);
+        }
+        .s2-pillar--gov .s2-pillar-en {
+            color: var(--accent-gold-deep);
+        }
+        .s2-pillar-zh {
+            font-family: var(--font-heading);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+        .s2-pillar-summary {
+            font-size: 17.5px;
+            line-height: 1.68;
+            color: var(--ink-secondary);
+            margin-bottom: 18px;
+        }
+        .s2-pillar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .s2-pillar-list li {
+            font-size: 16.5px;
+            line-height: 1.55;
+            color: var(--ink-primary);
+            padding-left: 18px;
+            position: relative;
+        }
+        .s2-pillar-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 7px;
+            height: 1.5px;
+            background: var(--accent-pine);
+        }
+        .s2-pillar--gov .s2-pillar-list li::before {
+            background: var(--accent-gold-deep);
+        }
+        .s2-bottom-quote {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--rule-on-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+        .s2-bridge-note {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--ink-tertiary);
+            letter-spacing: 0.06em;
+        }
+        .s2-bridge-pill {
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-pine);
+            background: var(--accent-pine-soft);
+            padding: 8px 18px;
+        }
+
+        /* ===========================================
+           SLIDE 3: KEY IMPACT — SWISS DATA LEDGER
+           =========================================== */
+        .s3-header-band {
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 48px;
+            align-items: end;
+            margin-bottom: 34px;
+            flex-shrink: 0;
+        }
+        .s3-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 54px;
+            font-weight: 600;
+            line-height: 1.18;
+            color: var(--ink-primary);
+        }
+        .s3-headline-en {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-style: italic;
+            color: var(--accent-gold-deep);
+            margin-top: 8px;
+        }
+        .s3-subcopy {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--ink-secondary);
+            margin-top: 14px;
+            max-width: 820px;
+        }
+        .s3-bts-frame {
+            width: 480px;
+            height: 222px;
+            overflow: hidden;
+            position: relative;
+            background: #181A1C;
+        }
+        .s3-bts-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 42%;
+            display: block;
+        }
+        .s3-bts-tag {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            background: rgba(20, 21, 23, 0.78);
+            color: var(--ink-on-dark);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.10em;
+            padding: 5px 10px;
+        }
+
+        .s3-ledger {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            border-top: 2px solid var(--ink-primary);
+            border-bottom: 1px solid var(--rule-on-light-strong);
+        }
+        .s3-cell {
+            padding: 32px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--rule-on-light);
+            border-bottom: 1px solid var(--rule-on-light);
+            background: transparent;
+        }
+        .s3-cell:nth-child(3n) {
+            border-right: none;
+        }
+        .s3-cell:nth-child(n+4) {
+            border-bottom: none;
+        }
+        /* Focal inversion block — spend boldness in one place */
+        .s3-cell--hero {
+            background: var(--bg-dark);
+            color: var(--ink-on-dark);
+            border-right-color: var(--bg-dark);
+            border-bottom-color: var(--bg-dark);
+        }
+        .s3-val-row {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+        .s3-value {
+            font-family: var(--font-serif);
+            font-size: 86px;
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+        }
+        .s3-cell--hero .s3-value {
+            color: var(--accent-gold);
+        }
+        .s3-sub-val {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-pine);
+            letter-spacing: 0.04em;
+        }
+        .s3-label-zh {
+            font-family: var(--font-heading);
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 14px;
+        }
+        .s3-cell--hero .s3-label-zh {
+            color: var(--ink-on-dark);
+        }
+        .s3-label-en {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.10em;
+            color: var(--ink-tertiary);
+            margin-top: 4px;
+        }
+        .s3-cell--hero .s3-label-en {
+            color: var(--muted-on-dark);
+        }
+        .s3-detail {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--ink-secondary);
+            margin-top: 14px;
+        }
+        .s3-cell--hero .s3-detail {
+            color: var(--ink-on-dark-soft);
+        }
+
+        /* ===========================================
+           SLIDE 4: CAREER JOURNEY — FILMSTRIP TIMELINE
+           =========================================== */
+        .s4-top {
+            display: grid;
+            grid-template-columns: 1fr 500px;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+        .s4-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 46px;
+            font-weight: 600;
+            line-height: 1.22;
+            color: var(--ink-primary);
+        }
+        .s4-headline-en {
+            font-family: var(--font-serif);
+            font-size: 25px;
+            font-style: italic;
+            color: var(--accent-pine);
+            margin-top: 8px;
+        }
+        .s4-photo-card {
+            display: grid;
+            grid-template-columns: 184px 1fr;
+            background: var(--bg-paper-alt);
+            height: 190px;
+            overflow: hidden;
+            border: 1px solid var(--rule-on-light);
+        }
+        .s4-photo-thumb {
+            width: 184px;
+            height: 190px;
+            overflow: hidden;
+            background: #23282C;
+        }
+        .s4-photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 65% 58%;
+            transform: scale(1.38);
+            transform-origin: 67% 58%;
+            display: block;
+        }
+        .s4-photo-meta {
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+        .s4-photo-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: var(--accent-gold-deep);
+            font-weight: 700;
+        }
+        .s4-photo-caption {
+            font-size: 14.5px;
+            line-height: 1.58;
+            color: var(--ink-primary);
+        }
+
+        /* Horizontal Chronological Timeline Track */
+        .s4-track-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .s4-rail {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+        .s4-rail::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: var(--ink-primary);
+        }
+        .s4-stop {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .s4-period {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+            margin-bottom: 18px;
+        }
+        .s4-stop--current .s4-period {
+            color: var(--accent-gold-deep);
+        }
+        .s4-node-row {
+            height: 22px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .s4-node {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-paper);
+            border: 2.5px solid var(--ink-primary);
+        }
+        .s4-stop--current .s4-node {
+            width: 18px;
+            height: 18px;
+            background: var(--accent-gold);
+            border: 3px solid var(--ink-primary);
+            box-shadow: 0 0 0 5px rgba(196, 146, 74, 0.22);
+        }
+        .s4-stop-card {
+            background: #FAF8F4;
+            border-top: 1px solid var(--rule-on-light-strong);
+            padding: 26px 26px 28px 26px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .s4-stop--current .s4-stop-card {
+            background: var(--bg-dark);
+            color: var(--ink-on-dark);
+            border-top: 2px solid var(--accent-gold);
+        }
+        .s4-role-zh {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.32;
+            color: var(--ink-primary);
+        }
+        .s4-stop--current .s4-role-zh {
+            color: var(--ink-on-dark);
+        }
+        .s4-role-en {
+            font-size: 14px;
+            color: var(--ink-secondary);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+        .s4-stop--current .s4-role-en {
+            color: var(--accent-gold-bright);
+        }
+        .s4-org {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule-on-light);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-pine);
+            line-height: 1.45;
+        }
+        .s4-stop--current .s4-org {
+            border-top-color: var(--rule-on-dark);
+            color: var(--ink-on-dark-soft);
+        }
+        .s4-loc {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-tertiary);
+            margin-top: 3px;
+        }
+        .s4-stop--current .s4-loc {
+            color: var(--muted-on-dark);
+        }
+        .s4-bullets {
+            list-style: none;
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .s4-bullets li {
+            font-size: 15.5px;
+            line-height: 1.62;
+            color: var(--ink-secondary);
+            padding-left: 14px;
+            position: relative;
+        }
+        .s4-stop--current .s4-bullets li {
+            color: var(--ink-on-dark-soft);
+        }
+        .s4-bullets li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-gold-deep);
+            font-size: 12px;
+        }
+        .s4-stop--current .s4-bullets li::before {
+            color: var(--accent-gold);
+        }
+
+        .s4-footer-note {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule-on-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 15px;
+            color: var(--ink-secondary);
+            flex-shrink: 0;
+        }
+        .s4-footer-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: var(--accent-pine);
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           SLIDE 5: FILM, VFX & OTT SERIES (DARK)
+           =========================================== */
+        .s5-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-shrink: 0;
+        }
+        .s5-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 46px;
+            font-weight: 600;
+            color: var(--ink-on-dark);
+            letter-spacing: 0.02em;
+        }
+        .s5-headline-en {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        /* Upper Theatrical Feature Row */
+        .s5-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            height: 392px;
+            margin-bottom: 26px;
+            flex-shrink: 0;
+        }
+        .s5-feature-card {
+            background: var(--bg-dark-elevated);
+            border: 1px solid var(--rule-on-dark);
+            display: grid;
+            grid-template-columns: 432px 1fr;
+            overflow: hidden;
+        }
+        .s5-feature-card--jp {
+            grid-template-columns: 432px 1fr;
+        }
+        .s5-feature-media {
+            position: relative;
+            overflow: hidden;
+            background: #0B0C0E;
+        }
+        .s5-feature-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* True 16:9 Cinema Monitor Housing for bts-monitor-hud.jpg */
+        .s5-monitor-housing {
+            background: #0C0D0F;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--rule-on-dark);
+        }
+        .s5-monitor-screen {
+            width: 432px;
+            height: 254px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+        .s5-monitor-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 80%;
+            display: block;
+        }
+        .s5-monitor-meta {
+            flex: 1;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            border-top: 1px solid var(--rule-on-dark);
+        }
+        .s5-monitor-code {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+        }
+        .s5-monitor-note {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--muted-on-dark);
+        }
+        .s5-img-vfx { object-position: 50% 45%; }
+        .s5-media-badge {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            background: rgba(20, 21, 23, 0.86);
+            border: 1px solid rgba(196, 146, 74, 0.48);
+            color: var(--accent-gold-bright);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            padding: 5px 10px;
+        }
+        .s5-feature-body {
+            padding: 28px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s5-year-cat {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.10em;
+            color: var(--accent-gold);
+        }
+        .s5-proj-zh {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--ink-on-dark);
+            line-height: 1.2;
+            margin-top: 8px;
+        }
+        .s5-proj-en {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--muted-on-dark);
+            margin-top: 3px;
+        }
+        .s5-role-line {
+            font-size: 14.5px;
+            color: #C7DFCC;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule-on-dark);
+            font-weight: 500;
+        }
+        .s5-impact {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: var(--ink-on-dark-soft);
+            margin-top: 10px;
+        }
+        .s5-spec-strip {
+            display: flex;
+            gap: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule-on-dark);
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--accent-gold-bright);
+        }
+
+        /* Lower OTT Series Band */
+        .s5-ott-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.75fr 1fr 1fr;
+            gap: 24px;
+            min-height: 0;
+        }
+        .s5-ott-hero {
+            background: var(--bg-dark-elevated);
+            border: 1px solid var(--rule-on-dark);
+            display: grid;
+            grid-template-columns: 355px 1fr;
+            overflow: hidden;
+        }
+        .s5-ott-hero-media {
+            position: relative;
+            overflow: hidden;
+            background: #0F1113;
+        }
+        .s5-ott-hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 42% 35%;
+            display: block;
+        }
+        .s5-ott-card {
+            background: rgba(255, 255, 255, 0.025);
+            border-top: 1px solid var(--rule-on-dark-strong);
+            border-bottom: 1px solid var(--rule-on-dark);
+            padding: 26px 26px 22px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s5-ott-card-main {
+            display: flex;
+            flex-direction: column;
+        }
+        .s5-ott-kpi {
+            padding-top: 14px;
+            border-top: 1px solid var(--rule-on-dark);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            color: var(--accent-gold);
+            display: flex;
+            justify-content: space-between;
+        }
+        .s5-ott-hero-body {
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s5-ott-title-zh {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink-on-dark);
+            line-height: 1.3;
+            margin-top: 6px;
+        }
+        .s5-ott-title-en {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-style: italic;
+            color: var(--muted-on-dark);
+            margin-top: 2px;
+        }
+        .s5-ott-role {
+            font-size: 14px;
+            color: #C7DFCC;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+        .s5-ott-impact {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--ink-on-dark-soft);
+            margin-top: 10px;
+        }
+
+        /* ===========================================
+           SLIDE 6: AWARDS & BRANDED WORKS (PAPER)
+           =========================================== */
+        .s6-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-shrink: 0;
+        }
+        .s6-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 46px;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+        .s6-headline-en {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-style: italic;
+            color: var(--accent-pine);
+        }
+
+        .s6-diptych {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.06fr;
+            gap: 56px;
+            min-height: 0;
+            position: relative;
+        }
+        .s6-diptych::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 847px;
+            width: 1px;
+            background: var(--rule-on-light-strong);
+        }
+        .s6-col {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        .s6-col-label {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ink-primary);
+            margin-bottom: 20px;
+        }
+        .s6-col-label h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            letter-spacing: 0.04em;
+        }
+        .s6-col-label span {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: var(--accent-gold-deep);
+        }
+
+        /* Left Awards Stills Diptych */
+        .s6-award-stills {
+            display: grid;
+            grid-template-columns: 1.38fr 1fr;
+            gap: 14px;
+            height: 218px;
+            margin-bottom: 22px;
+            flex-shrink: 0;
+        }
+        .s6-still-box {
+            position: relative;
+            overflow: hidden;
+            background: #141517;
+        }
+        .s6-still-box--comp img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%;
+            display: block;
+        }
+        .s6-still-box--anim {
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .s6-still-box--anim img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .s6-still-cap {
+            position: absolute;
+            left: 10px;
+            bottom: 8px;
+            background: rgba(20, 21, 23, 0.80);
+            color: var(--ink-on-dark);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+        }
+
+        .s6-award-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s6-award-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--rule-on-light);
+        }
+        .s6-award-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .s6-award-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .s6-award-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+        .s6-award-title em {
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 400;
+            color: var(--ink-secondary);
+            margin-left: 8px;
+        }
+        .s6-award-year {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-gold-deep);
+        }
+        .s6-award-credit {
+            font-size: 14px;
+            color: var(--accent-pine);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .s6-accolades {
+            list-style: none;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .s6-accolades li {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            padding-left: 16px;
+            position: relative;
+        }
+        .s6-accolades li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 11px;
+            color: var(--accent-gold-deep);
+        }
+
+        /* Right Branded Works */
+        .s6-brand-hero {
+            height: 218px;
+            display: grid;
+            grid-template-columns: 408px 1fr;
+            overflow: hidden;
+            background: var(--bg-dark);
+            margin-bottom: 22px;
+            flex-shrink: 0;
+        }
+        .s6-brand-hero-img {
+            position: relative;
+            overflow: hidden;
+            background: #222426;
+        }
+        .s6-brand-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%;
+            display: block;
+        }
+        .s6-brand-hero-meta {
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--ink-on-dark);
+        }
+        .s6-brand-hero-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold);
+        }
+        .s6-brand-hero-title {
+            font-family: var(--font-serif);
+            font-size: 25px;
+            line-height: 1.3;
+            color: var(--ink-on-dark);
+            margin-top: 6px;
+        }
+        .s6-brand-hero-clients {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--muted-on-dark);
+            padding-top: 12px;
+            border-top: 1px solid var(--rule-on-dark);
+        }
+        .s6-brand-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s6-brand-row {
+            display: grid;
+            grid-template-columns: 185px 1fr;
+            gap: 20px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--rule-on-light);
+            align-items: start;
+        }
+        .s6-brand-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .s6-client-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.3;
+        }
+        .s6-client-year {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-tertiary);
+            margin-top: 4px;
+        }
+        .s6-brand-proj {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.35;
+        }
+        .s6-brand-role {
+            font-size: 13.5px;
+            color: var(--accent-pine);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+        .s6-brand-desc {
+            font-size: 14.5px;
+            line-height: 1.52;
+            color: var(--ink-secondary);
+            margin-top: 4px;
+        }
+
+        /* ===========================================
+           SLIDE 7: CAPABILITIES & TOOLCHAIN (PAPER)
+           =========================================== */
+        .s7-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-shrink: 0;
+        }
+        .s7-headline-zh {
+            font-family: var(--font-serif);
+            font-size: 46px;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+        .s7-headline-en {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-style: italic;
+            color: var(--accent-gold-deep);
+        }
+
+        /* Top 3-Domain Governance Matrix */
+        .s7-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 2px solid var(--ink-primary);
+            border-bottom: 1px solid var(--rule-on-light-strong);
+            margin-bottom: 34px;
+            flex-shrink: 0;
+        }
+        .s7-domain {
+            padding: 28px 34px 30px 34px;
+            border-right: 1px solid var(--rule-on-light);
+        }
+        .s7-domain:first-child {
+            padding-left: 0;
+        }
+        .s7-domain:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+        .s7-domain-en {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: var(--accent-pine);
+            font-weight: 700;
+        }
+        .s7-domain:nth-child(2) .s7-domain-en {
+            color: var(--accent-gold-deep);
+        }
+        .s7-domain-zh {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 6px;
+            margin-bottom: 18px;
+        }
+        .s7-domain-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .s7-domain-items li {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            padding-left: 16px;
+            position: relative;
+        }
+        .s7-domain-items li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 6px;
+            height: 6px;
+            border: 1.5px solid var(--ink-primary);
+        }
+
+        /* Bottom Toolchain + Craft Specimens */
+        .s7-bottom {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.24fr 0.96fr;
+            gap: 48px;
+            min-height: 0;
+        }
+        .s7-stack-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s7-stack-title {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            letter-spacing: 0.14em;
+            color: var(--ink-tertiary);
+            margin-bottom: 12px;
+        }
+        .s7-stack-row {
+            display: grid;
+            grid-template-columns: 235px 1fr;
+            gap: 20px;
+            padding: 15px 0;
+            border-top: 1px solid var(--rule-on-light);
+            align-items: center;
+        }
+        .s7-cat-zh {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+        .s7-cat-en {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--ink-tertiary);
+            margin-top: 2px;
+        }
+        .s7-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .s7-tool-chip {
+            font-family: var(--font-body);
+            font-size: 14.5px;
+            color: var(--ink-primary);
+            background: var(--bg-paper-alt);
+            border: 1px solid var(--rule-on-light);
+            padding: 6px 13px;
+        }
+        .s7-tool-chip--highlight {
+            background: var(--bg-dark);
+            color: var(--ink-on-dark);
+            border-color: var(--bg-dark);
+        }
+
+        .s7-specimens {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .s7-spec-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 16px;
+        }
+        .s7-spec-card {
+            display: grid;
+            grid-template-columns: 342px 1fr;
+            background: var(--bg-paper-alt);
+            border: 1px solid var(--rule-on-light);
+            overflow: hidden;
+            height: 192px;
+        }
+        .s7-spec-img {
+            width: 342px;
+            height: 192px;
+            overflow: hidden;
+            background: #141517;
+        }
+        .s7-spec-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%;
+            display: block;
+        }
+        .s7-spec-cap {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
+        .s7-spec-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: var(--accent-gold-deep);
+            font-weight: 700;
+        }
+        .s7-spec-cap strong {
+            display: block;
+            font-size: 17px;
+            color: var(--ink-primary);
+            line-height: 1.35;
+        }
+        .s7-spec-cap span {
+            display: block;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+        }
+
+        /* ===========================================
+           SLIDE 8: TACTILE DIGITAL BUSINESS CARD (DARK)
+           =========================================== */
+        .s8-layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1070px 1fr;
+            gap: 68px;
+            align-items: center;
+            min-height: 0;
+        }
+        /* Physical Letterpress Card Object */
+        .s8-card {
+            background: linear-gradient(145deg, #1E2024 0%, #17191C 58%, #131417 100%);
+            border: 1px solid rgba(196, 146, 74, 0.42);
+            padding: 50px 54px;
+            position: relative;
+            box-shadow:
+                0 34px 72px rgba(0, 0, 0, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+        .s8-card-top {
+            display: grid;
+            grid-template-columns: 156px 1fr 94px;
+            gap: 32px;
+            align-items: start;
+            padding-bottom: 34px;
+            border-bottom: 1px solid var(--rule-on-dark);
+        }
+        .s8-avatar {
+            width: 156px;
+            height: 194px;
+            overflow: hidden;
+            border: 1px solid rgba(196, 146, 74, 0.45);
+            background: #ECEAE5;
+        }
+        .s8-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            display: block;
+        }
+        .s8-id-kicker {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+        .s8-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .s8-name-zh {
+            font-family: var(--font-serif);
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.05;
+            color: var(--ink-on-dark);
+        }
+        .s8-name-en {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+        .s8-role-zh {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--ink-on-dark);
+            margin-top: 12px;
+        }
+        .s8-role-en {
+            font-size: 15.5px;
+            color: var(--muted-on-dark);
+            margin-top: 4px;
+        }
+        .s8-loc-pill {
+            display: inline-block;
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: #C7DFCC;
+            background: rgba(79, 104, 85, 0.22);
+            border: 1px solid rgba(124, 160, 132, 0.42);
+            padding: 6px 14px;
+        }
+        .s8-pmp-badge {
+            width: 94px;
+            height: 94px;
+            object-fit: contain;
+        }
+
+        /* Direct Contact Rows with One-Click Copy */
+        .s8-direct-list {
+            padding: 26px 0;
+            border-bottom: 1px solid var(--rule-on-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .s8-contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .s8-contact-left {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+        }
+        .s8-contact-type {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            color: var(--muted-on-dark);
+            width: 92px;
+        }
+        .s8-contact-val {
+            font-family: var(--font-body);
+            font-size: 20px;
+            color: var(--ink-on-dark);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .s8-contact-val:hover {
+            color: var(--accent-gold-bright);
+        }
+        .s8-copy-btn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            color: var(--accent-gold-bright);
+            background: rgba(196, 146, 74, 0.10);
+            border: 1px solid rgba(196, 146, 74, 0.40);
+            padding: 6px 14px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .s8-copy-btn:hover {
+            background: var(--accent-gold);
+            color: #141517;
+        }
+        .s8-copy-btn.copied {
+            background: var(--accent-pine);
+            border-color: var(--accent-pine-light);
+            color: #FFFFFF;
+        }
+        .s8-open-link {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            color: var(--ink-on-dark-soft);
+            border: 1px solid var(--rule-on-dark-strong);
+            padding: 6px 14px;
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .s8-open-link:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold-bright);
+        }
+
+        /* Portfolio & Verification Action Strip */
+        .s8-links-grid {
+            padding-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .s8-link-tile {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--rule-on-dark);
+            text-decoration: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .s8-link-tile:hover {
+            border-color: var(--accent-gold);
+            background: rgba(196, 146, 74, 0.09);
+        }
+        .s8-tile-title {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent-gold-bright);
+        }
+        .s8-tile-sub {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-on-dark-soft);
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        /* Slide 8 Right Collaboration & Motto Column */
+        .s8-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 676px;
+        }
+        .s8-motto-block {
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--rule-on-dark);
+        }
+        .s8-motto-quote {
+            font-family: var(--font-serif);
+            font-size: 38px;
+            font-style: italic;
+            line-height: 1.32;
+            color: var(--accent-gold-bright);
+        }
+        .s8-motto-attr {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            color: var(--muted-on-dark);
+            margin-top: 12px;
+        }
+        .s8-collab-block {
+            margin: 28px 0;
+        }
+        .s8-collab-title {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            letter-spacing: 0.14em;
+            color: var(--accent-pine-light);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .s8-collab-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .s8-collab-list li {
+            font-size: 16.5px;
+            line-height: 1.55;
+            color: var(--ink-on-dark-soft);
+            padding-left: 18px;
+            position: relative;
+        }
+        .s8-collab-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 7px;
+            height: 1.5px;
+            background: var(--accent-gold);
+        }
+        .s8-cta-block {
+            padding-top: 26px;
+            border-top: 1px solid var(--rule-on-dark);
+        }
+        .s8-cta-zh {
+            font-family: var(--font-serif);
+            font-size: 23px;
+            line-height: 1.52;
+            color: var(--ink-on-dark);
+        }
+        .s8-cta-en {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--muted-on-dark);
+            margin-top: 6px;
+        }
+
+        /* ===========================================
+           PRESENTATION CHROME (OUTSIDE SLIDE STAGE)
+           =========================================== */
+        .deck-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 12.5%;
+            background: var(--accent-gold);
+            z-index: 1002;
+            transition: width 0.35s var(--ease-out-expo);
+        }
+        .deck-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            background: rgba(20, 21, 23, 0.86);
+            border: 1px solid rgba(242, 239, 233, 0.16);
+            backdrop-filter: blur(10px);
+            color: var(--ink-on-dark);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            opacity: 0.82;
+            transition: opacity 0.25s ease;
+        }
+        .deck-controls:hover {
+            opacity: 1;
+        }
+        .ctrl-btn {
+            background: transparent;
+            border: 1px solid rgba(242, 239, 233, 0.18);
+            color: var(--ink-on-dark);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 5px 11px;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .ctrl-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold-bright);
+        }
+        .ctrl-counter {
+            padding: 0 8px;
+            letter-spacing: 0.10em;
+            color: var(--accent-gold-bright);
+            min-width: 72px;
+            text-align: center;
+        }
+        .ctrl-dots {
+            display: flex;
+            gap: 6px;
+            padding: 0 6px;
+        }
+        .ctrl-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(242, 239, 233, 0.28);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .ctrl-dot.active {
+            background: var(--accent-gold);
+            transform: scale(1.25);
+        }
+
+        /* Overview Light-Table Grid (G key) */
+        .overview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 14, 16, 0.96);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 36px 48px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .overview-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .overview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--ink-on-dark);
+            margin-bottom: 24px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.10em;
+        }
+        .overview-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            min-height: 0;
+        }
+        .overview-thumb {
+            position: relative;
+            background: #1C1E21;
+            border: 1px solid rgba(242, 239, 233, 0.16);
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .overview-thumb:hover,
+        .overview-thumb.current {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+        .overview-thumb-stage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
+            transform-origin: 0 0;
+            pointer-events: none;
+        }
+        .overview-thumb-label {
+            position: absolute;
+            left: 10px;
+            bottom: 8px;
+            z-index: 10;
+            background: rgba(20, 21, 23, 0.86);
+            color: var(--accent-gold-bright);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            letter-spacing: 0.08em;
+        }
+
+        /* Inline Editing Hotzone (JS hover with grace timeout) */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 84px;
+            height: 84px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 10001;
+            background: rgba(20, 21, 23, 0.90);
+            color: var(--ink-on-dark);
+            border: 1px solid rgba(196, 146, 74, 0.55);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 7px 14px;
+            cursor: pointer;
+        }
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-toggle.active {
+            background: var(--accent-gold);
+            color: #141517;
+        }
+        body.editing-mode [contenteditable="true"] {
+            outline: 1px dashed rgba(196, 146, 74, 0.65);
+            outline-offset: 2px;
+        }
+
+        /* Toast notification for Copy Actions */
+        .copy-toast {
+            position: fixed;
+            top: 26px;
+            right: 28px;
+            z-index: 3000;
+            background: var(--bg-dark-elevated);
+            color: var(--ink-on-dark);
+            border: 1px solid var(--accent-gold);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            padding: 10px 18px;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Progress Indicator (outside slide stage) -->
+    <div class="deck-progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- Inline Edit Hotzone & Toggle -->
+    <div class="edit-hotzone" id="editHotzone" title="編輯模式 (E)"></div>
+    <button class="edit-toggle" id="editToggle" type="button">Edit Text (E)</button>
+
+    <!-- Copy Confirmation Toast -->
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+
+    <!-- Fixed 16:9 Presentation Stage -->
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 1: COVER HERO (DARK CINEMA MONOGRAPH)
+                 =================================================== -->
+            <section class="slide slide--dark active visible" data-slide-index="0" data-title="個人名片封面">
+                <div class="s1-layout">
+                    <div class="s1-left">
+                        <div class="s1-top-meta reveal delay-1">
+                            <span><i class="gold-dot"></i>DIGITAL PROFILE · 個人名片簡報</span>
+                            <span>TAIPEI, TAIWAN · U.S. CITIZEN · 2026.11</span>
+                        </div>
+
+                        <div class="s1-hero-center">
+                            <div class="s1-name-row reveal delay-1">
+                                <h1 class="s1-name-zh">楊舒婷</h1>
+                                <div class="s1-name-en">Debbie Yang<span class="s1-pmp-sup">PMP®</span></div>
+                            </div>
+                            <p class="s1-role-zh reveal delay-2">專案管理顧問・後期統籌・視覺特效製片管理</p>
+                            <p class="s1-role-en reveal delay-2">Program &amp; VFX Project Manager | Post-Production &amp; Creative Operations</p>
+
+                            <div class="s1-statement-wrap reveal delay-3">
+                                <p class="s1-tagline-zh">以創作者的實戰視野，駕馭跨國影視專案的精準交付。</p>
+                                <p class="s1-tagline-en">Bridging Creative Craft and Precision Program Delivery Across Film, VFX &amp; OTT.</p>
+                            </div>
+
+                            <div class="s1-tags reveal delay-4">
+                                <span class="s1-tag">PMP® 國際認證 #3990728</span>
+                                <span class="s1-tag">5+ 年影視・VFX・OTT 實戰</span>
+                                <span class="s1-tag s1-tag--pine">台美雙重工作資格｜U.S. Citizen</span>
+                                <span class="s1-tag">中英雙語跨國協作</span>
+                            </div>
+                        </div>
+
+                        <div class="s1-bottom-bar reveal delay-5">
+                            <div class="s1-contacts">
+                                <a class="s1-contact-item" href="mailto:debbieyc2005@gmail.com">
+                                    <span class="s1-contact-key">EMAIL</span>
+                                    <span>debbieyc2005@gmail.com</span>
+                                </a>
+                                <a class="s1-contact-item" href="tel:+886933811730">
+                                    <span class="s1-contact-key">PHONE</span>
+                                    <span>+886 933-811-730</span>
+                                </a>
+                                <a class="s1-contact-item" href="https://www.linkedin.com/in/debbiey-961836b9/?locale=en_US" target="_blank" rel="noopener noreferrer">
+                                    <span class="s1-contact-key">LINKEDIN</span>
+                                    <span>linkedin.com/in/debbiey-961836b9</span>
+                                </a>
+                                <a class="s1-contact-item" href="https://papiin.com/debbieee/work" target="_blank" rel="noopener noreferrer">
+                                    <span class="s1-contact-key">PORTFOLIO</span>
+                                    <span>papiin.com/debbieee/work</span>
+                                </a>
+                            </div>
+                            <div class="s1-pmp-seal">
+                                <img src="./assets/badge-pmp.png" alt="PMI PMP Certification Badge">
+                                <div class="s1-pmp-meta">
+                                    <strong>PMI VERIFIED</strong>
+                                    ID #3990728<br>
+                                    2024 – 2027
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="s1-right viewfinder-frame">
+                        <span class="vf-tick vf-tick--tl"></span>
+                        <span class="vf-tick vf-tick--tr"></span>
+                        <span class="vf-tick vf-tick--bl"></span>
+                        <span class="vf-tick vf-tick--br"></span>
+                        <img class="s1-portrait" src="./assets/portrait-editorial.jpg" alt="楊舒婷 Debbie Yang Editorial Portrait">
+                        <div class="s1-portrait-fade"></div>
+                        <div class="s1-portrait-caption">
+                            FRAME 01 / 08<br>
+                            FILM · VFX · OTT OPERATIONS
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 2: ABOUT ME — DUAL-TRACK ADVANTAGE (PAPER)
+                 =================================================== -->
+            <section class="slide slide--paper" data-slide-index="1" data-title="關於我與雙軌優勢">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">關於我：雙軌複合優勢</span>
+                            <span class="folio-section-en">ABOUT ME</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>DEBBIE YANG, PMP®</span>
+                            <span class="folio-page">02 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s2-grid">
+                        <div class="s2-left reveal delay-1">
+                            <div class="s2-photo-wrap">
+                                <img src="./assets/portrait-warm.jpg" alt="楊舒婷 Debbie Yang Portrait">
+                            </div>
+                            <div class="s2-dossier">
+                                <div>
+                                    <div class="s2-dossier-title">EDUCATION &amp; CREDENTIALS</div>
+                                    <div class="s2-edu-item">
+                                        <div class="s2-edu-top">
+                                            <span class="s2-edu-school">英國約克大學 University of York, UK</span>
+                                            <span class="s2-edu-period">2019–2020</span>
+                                        </div>
+                                        <div class="s2-edu-prog">M.A. 電影電視製作暨視覺特效（with Merit）</div>
+                                    </div>
+                                    <div class="s2-edu-item">
+                                        <div class="s2-edu-top">
+                                            <span class="s2-edu-school">台灣世新大學 Shih Hsin University</span>
+                                            <span class="s2-edu-period">2014–2018</span>
+                                        </div>
+                                        <div class="s2-edu-prog">B.A. 傳播管理學系（GPA 4.0／4.0・全系第 4 名）</div>
+                                    </div>
+                                </div>
+                                <div class="s2-facts-list">
+                                    <div><strong>國際認證：</strong><span>PMP® 專案管理師｜PMI #3990728（2024/12–2027/12）</span></div>
+                                    <div><strong>語言能力：</strong><span>繁體中文（母語）・英文（專業流利）</span></div>
+                                    <div><strong>工作資格：</strong><span>美國公民｜合法具備台灣與美國雙重工作資格</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="s2-right">
+                            <div>
+                                <h2 class="s2-headline-zh reveal delay-1">懂創作語言的管理者，<br>有系統思維的實戰派</h2>
+                                <p class="s2-headline-en reveal delay-2">Hands-On Creative Practitioner × PMP® Operations Leader</p>
+                                <p class="s2-intro reveal delay-2">
+                                    深耕台灣與國際影視數位內容產業逾 5 年，從動畫師一路晉升至後期統籌與特效專案經理／CEO 特助。能在高度變動的製作現場，將創意願景精準轉譯為可執行的排程、預算與交付標準。
+                                </p>
+
+                                <div class="s2-pillars reveal delay-3">
+                                    <div class="s2-pillar">
+                                        <div class="s2-pillar-en">CREATIVE CRAFT</div>
+                                        <h3 class="s2-pillar-zh">實戰創作底蘊</h3>
+                                        <p class="s2-pillar-summary">
+                                            具備 2D/3D 動畫、動態圖像、剪輯與 VFX 合成實務，能直接與導演、視效總監及藝術家無縫對話，精準預估工時與品質風險。
+                                        </p>
+                                        <ul class="s2-pillar-list">
+                                            <li>涵蓋院線電影 VFX、OTT 影集、紀錄片與國際品牌內容</li>
+                                            <li>緊急時刻可親自支援剪輯、動畫與視覺特效交付</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="s2-pillar s2-pillar--gov">
+                                        <div class="s2-pillar-en">PMP® GOVERNANCE</div>
+                                        <h3 class="s2-pillar-zh">PMP 專案治理</h3>
+                                        <p class="s2-pillar-summary">
+                                            以 PMI 國際標準結合影視流程（ftrack、WBS、Stage Gate），建立跨部門、跨國供應商與多法人營運之可視化控管系統。
+                                        </p>
+                                        <ul class="s2-pillar-list">
+                                            <li>以人為本的溝通策略，化解高壓檔期衝突並穩定團隊士氣</li>
+                                            <li>擅長多線並行控管、範圍變更管理與跨國商務報價談判</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="s2-bottom-quote reveal delay-4">
+                                <span class="s2-bridge-note">CREATIVE VISION  ×  STRUCTURED EXECUTION  ×  CROSS-BORDER DELIVERY</span>
+                                <span class="s2-bridge-pill">Taipei · UK Trained · Open to Relocation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: KEY IMPACT — SWISS DATA LEDGER (PAPER)
+                 =================================================== -->
+            <section class="slide slide--paper" data-slide-index="2" data-title="核心量化戰績">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">核心量化戰績</span>
+                            <span class="folio-section-en">KEY IMPACT</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>VERIFIED DELIVERY METRICS</span>
+                            <span class="folio-page">03 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s3-header-band">
+                        <div class="reveal delay-1">
+                            <h2 class="s3-headline-zh">以數據驗證的跨國交付力與商業價值</h2>
+                            <p class="s3-headline-en">Proven Delivery Impact at Scale</p>
+                            <p class="s3-subcopy">
+                                從多專案併行營收貢獻、院線大片鏡頭擴張控管到跨國協力廠議價與審片標準化，每項數字皆來自真實商案交付紀錄。
+                            </p>
+                        </div>
+                        <div class="s3-bts-frame reveal delay-2">
+                            <img src="./assets/bts-director-script.jpg" alt="Debbie Yang On-Set Script Coordination">
+                            <span class="s3-bts-tag">ON-SET PRODUCTION COORDINATION</span>
+                        </div>
+                    </div>
+
+                    <div class="s3-ledger reveal delay-3">
+                        <article class="s3-cell s3-cell--hero">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">85%</span>
+                                </div>
+                                <h3 class="s3-label-zh">年度營收主力專案貢獻</h3>
+                                <div class="s3-label-en">ANNUAL REVENUE DELIVERED</div>
+                            </div>
+                            <p class="s3-detail">帶領 8 人精實團隊於 2–3 個月內同步交付 3 檔主力大案，貢獻公司全年營收約 85%。</p>
+                        </article>
+
+                        <article class="s3-cell">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">NT$9M</span>
+                                    <span class="s3-sub-val">US$290K</span>
+                                </div>
+                                <h3 class="s3-label-zh">最高統籌預算規模</h3>
+                                <div class="s3-label-en">PEAK BUDGET OVERSIGHT</div>
+                            </div>
+                            <p class="s3-detail">掌管高複雜度影視與特效製作預算，涵蓋成本追蹤、跨國比價與多專案併行財務控管。</p>
+                        </article>
+
+                        <article class="s3-cell">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">500+</span>
+                                </div>
+                                <h3 class="s3-label-zh">單案院線 VFX 鏡頭管理</h3>
+                                <div class="s3-label-en">FEATURE FILM VFX SHOTS</div>
+                            </div>
+                            <p class="s3-detail">成功承接院線大片 260 → 500 顆鏡頭範圍擴張，穩守資源調度與原訂交付檔期。</p>
+                        </article>
+
+                        <article class="s3-cell">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">10+</span>
+                                    <span class="s3-sub-val">-11% COST</span>
+                                </div>
+                                <h3 class="s3-label-zh">海內外供應商協作網絡</h3>
+                                <div class="s3-label-en">CROSS-BORDER VENDORS</div>
+                            </div>
+                            <p class="s3-detail">跨台日及國際市場整合協力廠與自由藝術家，曾成功議價降低國際報價約 11%。</p>
+                        </article>
+
+                        <article class="s3-cell">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">100%</span>
+                                    <span class="s3-sub-val">4× FASTER</span>
+                                </div>
+                                <h3 class="s3-label-zh">全線準時交付・4× 壓縮期程</h3>
+                                <div class="s3-label-en">ON-TIME DELIVERY RECORD</div>
+                            </div>
+                            <p class="s3-detail">維持全案準時交付紀錄，並曾將 4 個月 OTT 後製期程極速壓縮至殺青後 1 個月完成。</p>
+                        </article>
+
+                        <article class="s3-cell">
+                            <div>
+                                <div class="s3-val-row">
+                                    <span class="s3-value">-50%</span>
+                                    <span class="s3-sub-val">30% → 70%</span>
+                                </div>
+                                <h3 class="s3-label-zh">返工輪次減半・可靠度倍增</h3>
+                                <div class="s3-label-en">FEWER REVISIONS &amp; RELIABILITY</div>
+                            </div>
+                            <p class="s3-detail">導入 WBS、Stage Gate 與 ftrack 審片標準化，交付可靠度由 30% 躍升至 70%。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 4: CAREER JOURNEY — CHRONOLOGICAL REEL (PAPER)
+                 =================================================== -->
+            <section class="slide slide--paper" data-slide-index="3" data-title="2020–2026 職涯軌跡">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">2020 – 2026 職涯軌跡</span>
+                            <span class="folio-section-en">CAREER JOURNEY</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>6-YEAR PROGRESSION</span>
+                            <span class="folio-page">04 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s4-top">
+                        <div class="reveal delay-1">
+                            <h2 class="s4-headline-zh">六年進階：從跨國動畫實作到高階專案營運治理</h2>
+                            <p class="s4-headline-en">From International Animator to Strategic Program &amp; VFX Operations</p>
+                        </div>
+                        <div class="s4-photo-card reveal delay-2">
+                            <div class="s4-photo-thumb">
+                                <img src="./assets/portrait-canal.jpg" alt="International Experience Portrait">
+                            </div>
+                            <div class="s4-photo-meta">
+                                <span class="s4-photo-kicker">GLOBAL PERSPECTIVE</span>
+                                <p class="s4-photo-caption">英國約克碩士養成與跨時區製片歷練，串聯國際視野與在地高效執行。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="s4-track-wrap">
+                        <div class="s4-rail reveal delay-3">
+                            <!-- Chronological Progression: 2020 -> Present -->
+                            <article class="s4-stop">
+                                <div class="s4-period">2020/12 – 2022/04</div>
+                                <div class="s4-node-row"><span class="s4-node"></span></div>
+                                <div class="s4-stop-card">
+                                    <h3 class="s4-role-zh">2D／3D 遠端自由動畫師</h3>
+                                    <div class="s4-role-en">2D/3D Animation &amp; VFX Artist (Remote)</div>
+                                    <div class="s4-org">The Adventures of Sleepy the Magical Bear</div>
+                                    <div class="s4-loc">Remote / UK</div>
+                                    <ul class="s4-bullets">
+                                        <li>與英國製作人跨時區遠端協作國際兒童內容，熟稔全英文製片溝通流程。</li>
+                                        <li>運用 Blender、Adobe Character Animator 與 After Effects 執行角色動態與 VFX。</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="s4-stop">
+                                <div class="s4-period">2021/01 – 2025/11</div>
+                                <div class="s4-node-row"><span class="s4-node"></span></div>
+                                <div class="s4-stop-card">
+                                    <h3 class="s4-role-zh">動畫師 → 專案經理 → 後期統籌</h3>
+                                    <div class="s4-role-en">Post-Production Manager / Project Manager</div>
+                                    <div class="s4-org">瑞廷創意影像有限公司 Majestic Creative Works</div>
+                                    <div class="s4-loc">Taipei, Taiwan</div>
+                                    <ul class="s4-bullets">
+                                        <li>入職三個月晉升專案管理，五年獨立主導 20+ 檔 OTT 影集、紀錄片與國際品牌案。</li>
+                                        <li>服務公視+、TaiwanPlus、LINE TV、Google、Ørsted 沃旭能源，達成 100% 準時交付；2024/12 在職考取 PMP®。</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="s4-stop">
+                                <div class="s4-period">2025/11 – 2026/10</div>
+                                <div class="s4-node-row"><span class="s4-node"></span></div>
+                                <div class="s4-stop-card">
+                                    <h3 class="s4-role-zh">專案經理／CEO 特助（VFX）</h3>
+                                    <div class="s4-role-en">Project Manager / Executive Assistant to CEO</div>
+                                    <div class="s4-org">索爾視覺效果股份有限公司 Sol Visual Effects</div>
+                                    <div class="s4-loc">Taipei, Taiwan</div>
+                                    <ul class="s4-bullets">
+                                        <li>主導台日院線電影大型 VFX 專案（最高 500 顆鏡頭、NT$7M／US$220K 預算、10+ 協力廠）。</li>
+                                        <li>與 CEO 共建跨三間法人公司之營運控管機制，導入 WBS、Gantt 與 ftrack 標準化流程。</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="s4-stop s4-stop--current">
+                                <div class="s4-period">2026/11 – PRESENT</div>
+                                <div class="s4-node-row"><span class="s4-node"></span></div>
+                                <div class="s4-stop-card">
+                                    <h3 class="s4-role-zh">自由專案管理顧問／動畫師</h3>
+                                    <div class="s4-role-en">Freelance PM Consultant &amp; Animator</div>
+                                    <div class="s4-org">Independent / Cross-Border Collaborations</div>
+                                    <div class="s4-loc">Taipei / Remote</div>
+                                    <ul class="s4-bullets">
+                                        <li>提供影視、特效與數位內容之專案治理顧問、供應商協作與交付追蹤服務。</li>
+                                        <li>承接跨領域動態圖像與動畫製作，靈活串聯前期規劃至後期完片。</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <footer class="s4-footer-note reveal delay-4">
+                        <span>早期影視根基：V.G. Films 美術設計實習生（2017–2018）｜Peace International Productions 攝影記者實習生（2016）</span>
+                        <span class="s4-footer-badge">ANIMATION → POST-PRODUCTION → VFX &amp; EXECUTIVE OPS</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 5: FILM, VFX & OTT SERIES (DARK SHOWCASE)
+                 =================================================== -->
+            <section class="slide slide--dark" data-slide-index="4" data-title="院線特效與 OTT 影劇代表作">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">院線特效與 OTT 影劇代表作</span>
+                            <span class="folio-section-en">FILM, VFX &amp; OTT SERIES</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>SELECTED CREDITS</span>
+                            <span class="folio-page">05 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s5-header reveal delay-1">
+                        <h2 class="s5-headline-zh">橫跨院線大片與國際串流平台的製片實績</h2>
+                        <span class="s5-headline-en">Theatrical VFX &amp; Multi-Episode OTT</span>
+                    </div>
+
+                    <!-- Upper Row: 2 Theatrical Feature Films -->
+                    <div class="s5-features reveal delay-2">
+                        <article class="s5-feature-card">
+                            <div class="s5-feature-media">
+                                <img class="s5-img-vfx" src="./assets/bts-vfx-bluescreen.jpg" alt="Kaohsiung Breakout VFX Bluescreen Set">
+                            </div>
+                            <div class="s5-feature-body">
+                                <div>
+                                    <div class="s5-year-cat">2026 · 台灣院線電影｜TAIWANESE FEATURE</div>
+                                    <h3 class="s5-proj-zh">高寮大劫</h3>
+                                    <div class="s5-proj-en">Kaohsiung Breakout</div>
+                                    <div class="s5-role-line">VFX 專案經理</div>
+                                    <p class="s5-impact">統籌高達 500 顆 VFX 鏡頭與約 NT$7M（US$220K）整合預算，協調 10+ 內外部協力廠對齊時程、相依性與報價交付。</p>
+                                </div>
+                                <div class="s5-spec-strip">
+                                    <span>500 SHOTS</span>
+                                    <span>NT$7M / US$220K</span>
+                                    <span>10+ VENDORS</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="s5-feature-card s5-feature-card--jp">
+                            <div class="s5-monitor-housing">
+                                <div class="s5-monitor-screen">
+                                    <img src="./assets/bts-monitor-hud.jpg" alt="Production Monitor HUD Viewfinder">
+                                </div>
+                                <div class="s5-monitor-meta">
+                                    <span class="s5-monitor-code">ON-SET MONITOR · A007C003 · 16:9</span>
+                                    <p class="s5-monitor-note">以現場攝影監看思維對接跨國雲端審片，確保進度透明與零誤差交付。</p>
+                                </div>
+                            </div>
+                            <div class="s5-feature-body">
+                                <div>
+                                    <div class="s5-year-cat">2026 · 日本院線電影｜JAPANESE FEATURE</div>
+                                    <h3 class="s5-proj-zh">SAKAMOTO DAYS</h3>
+                                    <div class="s5-proj-en">坂本日常 電影版 · Sakamoto Days: The Movie</div>
+                                    <div class="s5-role-line">VFX 專案經理（跨國協作）</div>
+                                    <p class="s5-impact">建置鏡頭追蹤系統與雲端協作流程，強化跨國分散團隊之進度可視性、審片對齊與回饋落實。</p>
+                                </div>
+                                <div class="s5-spec-strip">
+                                    <span>JP–TW PIPELINE</span>
+                                    <span>CLOUD SHOT TRACKING</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Lower Row: 3 OTT Series -->
+                    <div class="s5-ott-grid reveal delay-3">
+                        <article class="s5-ott-hero">
+                            <div class="s5-ott-hero-media">
+                                <img src="./assets/bts-slate.jpg" alt="A Table For One Season 2 On-Set Slate">
+                                <span class="s5-media-badge">PTSPLUS · 2024–2025</span>
+                            </div>
+                            <div class="s5-ott-hero-body">
+                                <div>
+                                    <div class="s5-year-cat">公視+ PTSPLUS｜OTT 原創影集</div>
+                                    <h3 class="s5-ott-title-zh">就算一個人也可以好好的吃飯 S1 &amp; S2</h3>
+                                    <div class="s5-ott-title-en">A Table For One (Is Great Too)</div>
+                                    <div class="s5-ott-role">S2 行政統籌／主演管理／副導／後期製片／剪輯／VFX｜S1 後期製片／剪輯／VFX</div>
+                                </div>
+                                <p class="s5-ott-impact">S1 殺青後 1 個月極速交付全季並貢獻年度營收 35%；S2 跨足前製預算、現場拍攝與全案後期交付。</p>
+                            </div>
+                        </article>
+
+                        <article class="s5-ott-card">
+                            <div class="s5-ott-card-main">
+                                <div class="s5-year-cat">TAIWANPLUS｜2024 · 20 集紀實影集</div>
+                                <h3 class="s5-ott-title-zh">Cultural Crossings</h3>
+                                <div class="s5-ott-title-en">20-Episode Documentary Series</div>
+                                <div class="s5-ott-role">後期統籌／剪輯／動畫師</div>
+                                <p class="s5-ott-impact">精準排程於 6 個月內完成 20 集高規格多集數交付，單案貢獻公司年度營收達 30%。</p>
+                            </div>
+                            <div class="s5-ott-kpi">
+                                <span>20 EPISODES · 6 MOS</span>
+                                <span>30% REVENUE</span>
+                            </div>
+                        </article>
+
+                        <article class="s5-ott-card">
+                            <div class="s5-ott-card-main">
+                                <div class="s5-year-cat">TAIWANPLUS｜2024 · 10 集原創系列</div>
+                                <h3 class="s5-ott-title-zh">For Real with Brandon O’Neal</h3>
+                                <div class="s5-ott-title-en">10-Episode Original Series</div>
+                                <div class="s5-ott-role">後期製片／剪輯／動畫師</div>
+                                <p class="s5-ott-impact">緊密銜接製作人與導演創意需求，確保跨集數視覺一致性與永續可複製的製作工作流。</p>
+                            </div>
+                            <div class="s5-ott-kpi">
+                                <span>10 EPISODES</span>
+                                <span>SCALABLE PIPELINE</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 6: AWARDS & BRANDED WORKS (PAPER DIPTYCH)
+                 =================================================== -->
+            <section class="slide slide--paper" data-slide-index="5" data-title="國際影展榮譽與品牌專案">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">國際影展榮譽 × 旗艦品牌專案</span>
+                            <span class="folio-section-en">AWARDS &amp; BRANDED WORKS</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>FESTIVALS &amp; ENTERPRISE</span>
+                            <span class="folio-page">06 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s6-header reveal delay-1">
+                        <h2 class="s6-headline-zh">獲獎肯定與跨國企業信賴的內容操盤力</h2>
+                        <span class="s6-headline-en">Festival Recognition &amp; Enterprise Branded Content</span>
+                    </div>
+
+                    <div class="s6-diptych">
+                        <!-- Left Column: Festival Recognition -->
+                        <div class="s6-col reveal delay-2">
+                            <div class="s6-col-label">
+                                <h3>國際影展與獎項榮譽</h3>
+                                <span>FESTIVAL HONORS</span>
+                            </div>
+
+                            <div class="s6-award-stills">
+                                <div class="s6-still-box s6-still-box--comp">
+                                    <img src="./assets/work-wild-tomato-comp.png" alt="Taste of Wild Tomato VFX Compositing Still">
+                                    <span class="s6-still-cap">野蕃茄 · VFX COMPOSITING</span>
+                                </div>
+                                <div class="s6-still-box s6-still-box--anim">
+                                    <img src="./assets/work-wild-tomato-anim.png" alt="Taste of Wild Tomato 2D Animation Still">
+                                    <span class="s6-still-cap">2D ANIMATION</span>
+                                </div>
+                            </div>
+
+                            <div class="s6-award-list">
+                                <article class="s6-award-item">
+                                    <div class="s6-award-head">
+                                        <div class="s6-award-title">野蕃茄<em>Taste of Wild Tomato</em></div>
+                                        <span class="s6-award-year">2021</span>
+                                    </div>
+                                    <div class="s6-award-credit">導演 廖克發｜紀錄片長片（123 min）｜2D 動畫與視覺合成</div>
+                                    <ul class="s6-accolades">
+                                        <li>2022 台灣國際紀錄片影展（TIDF）台灣競賽首獎</li>
+                                        <li>2021 釜山國際影展（BIFF）廣角紀錄片競賽入圍・高雄電影節正式入選</li>
+                                    </ul>
+                                </article>
+
+                                <article class="s6-award-item">
+                                    <div class="s6-award-head">
+                                        <div class="s6-award-title">Legend Season 2<em>12-Ep Documentary Series</em></div>
+                                        <span class="s6-award-year">2021</span>
+                                    </div>
+                                    <div class="s6-award-credit">客家公共傳播基金會｜紀錄片影集製作統籌參與</div>
+                                    <ul class="s6-accolades">
+                                        <li>2022 亞洲創意學院獎（AACA）最佳非劇情類導演 台灣區優勝</li>
+                                        <li>第 27 屆亞洲電視大獎（ATA）最佳非劇情類導演入圍</li>
+                                    </ul>
+                                </article>
+
+                                <article class="s6-award-item">
+                                    <div class="s6-award-head">
+                                        <div class="s6-award-title">Meet Hakka: Terroir of Taiwan<em>Documentary Short</em></div>
+                                        <span class="s6-award-year">2022</span>
+                                    </div>
+                                    <div class="s6-award-credit">桃園市政府客家事務局｜紀錄短片</div>
+                                    <ul class="s6-accolades">
+                                        <li>2023 多倫多獨立影展（CIFT）最佳美食短片・東京短片影展入圍</li>
+                                    </ul>
+                                </article>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Flagship Branded Works -->
+                        <div class="s6-col reveal delay-3">
+                            <div class="s6-col-label">
+                                <h3>旗艦企業與品牌內容專案</h3>
+                                <span>ENTERPRISE BRANDED WORKS</span>
+                            </div>
+
+                            <div class="s6-brand-hero">
+                                <div class="s6-brand-hero-img">
+                                    <img src="./assets/work-google-hatcher.png" alt="Google Project Hatcher Motion Design">
+                                    <span class="s6-still-cap">GOOGLE · PROJECT HATCHER</span>
+                                </div>
+                                <div class="s6-brand-hero-meta">
+                                    <div>
+                                        <div class="s6-brand-hero-kicker">GLOBAL &amp; ENTERPRISE TRUST</div>
+                                        <div class="s6-brand-hero-title">跨科技、綠能與國際盛會的品牌內容交付</div>
+                                    </div>
+                                    <div class="s6-brand-hero-clients">
+                                        GOOGLE · ØRSTED · EVER RICH<br>
+                                        SONGSHAN CULTURAL PARK · DELTA (COP26)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="s6-brand-list">
+                                <article class="s6-brand-row">
+                                    <div>
+                                        <div class="s6-client-name">Google</div>
+                                        <div class="s6-client-year">2023</div>
+                                    </div>
+                                    <div>
+                                        <div class="s6-brand-proj">Project Hatcher 孵創計畫（5 集實境節目）</div>
+                                        <div class="s6-brand-role">後期統籌／剪輯／動態圖像設計</div>
+                                        <p class="s6-brand-desc">領導 5 人後期與動態圖像團隊，5 個月高標完成全球科技品牌原創內容交付。</p>
+                                    </div>
+                                </article>
+
+                                <article class="s6-brand-row">
+                                    <div>
+                                        <div class="s6-client-name">Ørsted 沃旭能源</div>
+                                        <div class="s6-client-year">2024</div>
+                                    </div>
+                                    <div>
+                                        <div class="s6-brand-proj">《風啟中彰》系列紀錄片（Wind Awakening Changhua）</div>
+                                        <div class="s6-brand-role">專案管理／長期客戶窗口</div>
+                                        <p class="s6-brand-desc">穩健執行為期三年之三部曲品牌紀錄專案，高滿意度成功帶動綠能產業後續案源。</p>
+                                    </div>
+                                </article>
+
+                                <article class="s6-brand-row">
+                                    <div>
+                                        <div class="s6-client-name">昇恆昌 Ever Rich</div>
+                                        <div class="s6-client-year">2025</div>
+                                    </div>
+                                    <div>
+                                        <div class="s6-brand-proj">企業年度尾牙形象影片</div>
+                                        <div class="s6-brand-role">專案管理／現場製片／剪輯／AI 輔助動畫特效</div>
+                                        <p class="s6-brand-desc">將生成式 AI 導入後製與視覺特效流程，打造高效率、高吸睛度之企業品牌影音。</p>
+                                    </div>
+                                </article>
+
+                                <article class="s6-brand-row">
+                                    <div>
+                                        <div class="s6-client-name">松山文創園區<br>&amp; 台達電</div>
+                                        <div class="s6-client-year">2021 – 2023</div>
+                                    </div>
+                                    <div>
+                                        <div class="s6-brand-proj">學園祭《畢業當衝》快閃片＆《The Birth》8K 紀錄短片</div>
+                                        <div class="s6-brand-role">快速製作統籌／後期支援</div>
+                                        <p class="s6-brand-desc">2 週極速完成松菸拍攝與後製；參與台達電 8K 短片登上聯合國氣候峰會（COP26）官方展館。</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 7: CAPABILITIES & TOOLCHAIN (PAPER BLUEPRINT)
+                 =================================================== -->
+            <section class="slide slide--paper" data-slide-index="6" data-title="專業能力矩陣與工具鏈">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">專業能力矩陣與創作工具鏈</span>
+                            <span class="folio-section-en">CAPABILITIES &amp; TOOLCHAIN</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>GOVERNANCE × PRODUCTION STACK</span>
+                            <span class="folio-page">07 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s7-header reveal delay-1">
+                        <h2 class="s7-headline-zh">治理方法論 × 影視製作技術棧雙軌整合</h2>
+                        <span class="s7-headline-en">Integrated Governance Matrix &amp; Creative Production Stack</span>
+                    </div>
+
+                    <!-- Top: 3 Governance Domains -->
+                    <div class="s7-matrix reveal delay-2">
+                        <article class="s7-domain">
+                            <div class="s7-domain-en">PROGRAM &amp; PROJECT DELIVERY</div>
+                            <h3 class="s7-domain-zh">專案與計畫治理</h3>
+                            <ul class="s7-domain-items">
+                                <li>WBS 工作分解與 Gantt 排程</li>
+                                <li>Stage Gate 階段關卡與風險控管</li>
+                                <li>範圍變更（Scope Change）與相依性管理</li>
+                                <li>多專案併行預算與成本分析</li>
+                            </ul>
+                        </article>
+
+                        <article class="s7-domain">
+                            <div class="s7-domain-en">POST-PRODUCTION &amp; VFX OPS</div>
+                            <h3 class="s7-domain-zh">影視後期與 VFX 營運</h3>
+                            <ul class="s7-domain-items">
+                                <li>VFX 鏡頭與資產追蹤管線（Shot Tracking）</li>
+                                <li>OTT／廣播級最終交付物（Deliverables）管理</li>
+                                <li>審片回饋標準化與品質控管（QC）</li>
+                                <li>跨法人團隊流程優化與 SOP 建置</li>
+                            </ul>
+                        </article>
+
+                        <article class="s7-domain">
+                            <div class="s7-domain-en">STAKEHOLDER &amp; VENDOR OPS</div>
+                            <h3 class="s7-domain-zh">商務與利害關係人管理</h3>
+                            <ul class="s7-domain-items">
+                                <li>跨國供應商遴選、報價評估與議價談判</li>
+                                <li>合約協調、執行長高階簡報與決策支援</li>
+                                <li>客戶關係維運（自建 CRM 風格偏好追蹤）</li>
+                                <li>中英雙語跨時區、跨文化團隊協作</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <!-- Bottom: Toolchain Spec Sheet + Visual Specimens -->
+                    <div class="s7-bottom">
+                        <div class="s7-stack-wrap reveal delay-3">
+                            <div class="s7-stack-title">CREATIVE &amp; OPERATIONS TOOLCHAIN</div>
+
+                            <div class="s7-stack-row">
+                                <div>
+                                    <div class="s7-cat-zh">專案與製片追蹤系統</div>
+                                    <div class="s7-cat-en">TRACKING &amp; OPS</div>
+                                </div>
+                                <div class="s7-tools">
+                                    <span class="s7-tool-chip s7-tool-chip--highlight">ftrack</span>
+                                    <span class="s7-tool-chip">Google Workspace / Sheets</span>
+                                    <span class="s7-tool-chip">Microsoft Office</span>
+                                    <span class="s7-tool-chip">WBS / Gantt / Stage Gate</span>
+                                </div>
+                            </div>
+
+                            <div class="s7-stack-row">
+                                <div>
+                                    <div class="s7-cat-zh">後期剪輯與調光</div>
+                                    <div class="s7-cat-en">EDITING &amp; FINISHING</div>
+                                </div>
+                                <div class="s7-tools">
+                                    <span class="s7-tool-chip">Adobe Premiere Pro</span>
+                                    <span class="s7-tool-chip">DaVinci Resolve</span>
+                                    <span class="s7-tool-chip">Adobe Creative Cloud</span>
+                                </div>
+                            </div>
+
+                            <div class="s7-stack-row">
+                                <div>
+                                    <div class="s7-cat-zh">動態圖像、VFX 與 3D</div>
+                                    <div class="s7-cat-en">MOTION, VFX &amp; 3D</div>
+                                </div>
+                                <div class="s7-tools">
+                                    <span class="s7-tool-chip">Adobe After Effects</span>
+                                    <span class="s7-tool-chip s7-tool-chip--highlight">NUKE</span>
+                                    <span class="s7-tool-chip">Blender</span>
+                                    <span class="s7-tool-chip">Character Animator</span>
+                                    <span class="s7-tool-chip">Photoshop</span>
+                                </div>
+                            </div>
+
+                            <div class="s7-stack-row">
+                                <div>
+                                    <div class="s7-cat-zh">新世代 AI 創作整合</div>
+                                    <div class="s7-cat-en">AI-ASSISTED PIPELINE</div>
+                                </div>
+                                <div class="s7-tools">
+                                    <span class="s7-tool-chip">AI 輔助視覺特效與動態影像（商案導入）</span>
+                                    <span class="s7-tool-chip">跨雲端協作與自動化審片流程</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="s7-specimens reveal delay-4">
+                            <div class="s7-stack-title">HANDS-ON VISUAL CRAFT SPECIMENS (16:9)</div>
+                            <div class="s7-spec-grid">
+                                <figure class="s7-spec-card">
+                                    <div class="s7-spec-img">
+                                        <img src="./assets/work-editorial-mixedmedia.png" alt="Mixed-Media Editorial Motion Design">
+                                    </div>
+                                    <figcaption class="s7-spec-cap">
+                                        <span class="s7-spec-kicker">EDITORIAL MOTION · AE</span>
+                                        <strong>混合媒材動態圖像設計</strong>
+                                        <span>結合實拍去背、手繪插畫與拼貼節奏，獨立執行視覺動態風格開發。</span>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="s7-spec-card">
+                                    <div class="s7-spec-img">
+                                        <img src="./assets/work-ai-retail-motion.png" alt="AI-Assisted Commercial Motion Graphics">
+                                    </div>
+                                    <figcaption class="s7-spec-cap">
+                                        <span class="s7-spec-kicker">TECH MOTION &amp; AI COMPOSITING</span>
+                                        <strong>商業科技視覺與 AI 整合應用</strong>
+                                        <span>將 HUD 介面追蹤與生成式 AI 流程導入商案，加速後製視覺交付。</span>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 8: DIGITAL BUSINESS CARD & CLOSING (DARK)
+                 =================================================== -->
+            <section class="slide slide--dark" data-slide-index="7" data-title="數位名片與合作邀約">
+                <div class="slide-inner">
+                    <header class="folio">
+                        <div class="folio-left">
+                            <span class="folio-section-zh">數位名片與合作邀約</span>
+                            <span class="folio-section-en">CONNECT &amp; COLLABORATE</span>
+                        </div>
+                        <div class="folio-right">
+                            <span>DIGITAL BUSINESS CARD</span>
+                            <span class="folio-page">08 / 08</span>
+                        </div>
+                    </header>
+
+                    <div class="s8-layout">
+                        <!-- Left: Tactile Physical-Feel Business Card -->
+                        <div class="s8-card reveal delay-1" id="businessCard">
+                            <span class="vf-tick vf-tick--tl"></span>
+                            <span class="vf-tick vf-tick--tr"></span>
+                            <span class="vf-tick vf-tick--bl"></span>
+                            <span class="vf-tick vf-tick--br"></span>
+
+                            <div class="s8-card-top">
+                                <div class="s8-avatar">
+                                    <img src="./assets/portrait-formal.jpg" alt="楊舒婷 Debbie Yang Formal Portrait">
+                                </div>
+
+                                <div>
+                                    <div class="s8-id-kicker">VERIFIED EXECUTIVE PROFILE</div>
+                                    <div class="s8-name-row">
+                                        <h2 class="s8-name-zh">楊舒婷</h2>
+                                        <span class="s8-name-en">Debbie Yang, PMP®</span>
+                                    </div>
+                                    <p class="s8-role-zh">影視專案管理顧問｜後期與 VFX 統籌</p>
+                                    <p class="s8-role-en">Program &amp; VFX Project Manager | Creative Operations</p>
+                                    <span class="s8-loc-pill">Taipei, Taiwan｜Open to U.S. &amp; Global Opportunities（U.S. Citizen）</span>
+                                </div>
+
+                                <img class="s8-pmp-badge" src="./assets/badge-pmp.png" alt="PMI PMP Verified Badge">
+                            </div>
+
+                            <div class="s8-direct-list">
+                                <div class="s8-contact-row">
+                                    <div class="s8-contact-left">
+                                        <span class="s8-contact-type">EMAIL</span>
+                                        <a class="s8-contact-val" href="mailto:debbieyc2005@gmail.com">debbieyc2005@gmail.com</a>
+                                    </div>
+                                    <button class="s8-copy-btn" type="button" data-copy="debbieyc2005@gmail.com" data-label="Email">複製 EMAIL</button>
+                                </div>
+
+                                <div class="s8-contact-row">
+                                    <div class="s8-contact-left">
+                                        <span class="s8-contact-type">PHONE</span>
+                                        <a class="s8-contact-val" href="tel:+886933811730">+886 933-811-730</a>
+                                    </div>
+                                    <button class="s8-copy-btn" type="button" data-copy="+886 933-811-730" data-label="電話">複製電話</button>
+                                </div>
+
+                                <div class="s8-contact-row">
+                                    <div class="s8-contact-left">
+                                        <span class="s8-contact-type">LINKEDIN</span>
+                                        <a class="s8-contact-val" href="https://www.linkedin.com/in/debbiey-961836b9/?locale=en_US" target="_blank" rel="noopener noreferrer">linkedin.com/in/debbiey-961836b9</a>
+                                    </div>
+                                    <a class="s8-open-link" href="https://www.linkedin.com/in/debbiey-961836b9/?locale=en_US" target="_blank" rel="noopener noreferrer">開啟檔案</a>
+                                </div>
+                            </div>
+
+                            <div class="s8-links-grid">
+                                <a class="s8-link-tile" href="https://papiin.com/debbieee/work" target="_blank" rel="noopener noreferrer">
+                                    <span class="s8-tile-title">Papiin 影視作品集</span>
+                                    <span class="s8-tile-sub">papiin.com/debbieee/work</span>
+                                </a>
+
+                                <a class="s8-link-tile" href="https://debbieyc2005.wixsite.com/website?wix-vod-video-id=3f799253e12149819638954a8d925f53&amp;wix-vod-comp-id=comp-kgnevago" target="_blank" rel="noopener noreferrer">
+                                    <span class="s8-tile-title">Wix Showreel 精選集</span>
+                                    <span class="s8-tile-sub">debbieyc2005.wixsite.com/website</span>
+                                </a>
+
+                                <a class="s8-link-tile" href="https://www.credly.com/badges/58020a53-d56f-443b-b537-46be9c7e0c01/public_url" target="_blank" rel="noopener noreferrer">
+                                    <span class="s8-tile-title">PMP® Credly 國際驗證</span>
+                                    <span class="s8-tile-sub">PMI Credential #3990728</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: Motto, Collaboration Scope & CTA -->
+                        <div class="s8-right reveal delay-2">
+                            <div class="s8-motto-block">
+                                <blockquote class="s8-motto-quote">
+                                    “Nothing is impossible, the word itself says I’M POSSIBLE.”
+                                </blockquote>
+                                <div class="s8-motto-attr">— AUDREY HEPBURN</div>
+                            </div>
+
+                            <div class="s8-collab-block">
+                                <div class="s8-collab-title">OPEN FOR COLLABORATION · 合作與職涯邀約</div>
+                                <ul class="s8-collab-list">
+                                    <li>院線電影／OTT 影集 後期統籌與 VFX 專案管理（Full-Time / Project-Based）</li>
+                                    <li>跨國影視製作流程建置、供應商管理與營運顧問（Creative &amp; Content Operations）</li>
+                                    <li>品牌影音／紀錄片全流程製片、動態圖像設計與 AI 輔助後製合作</li>
+                                    <li>台灣、美國及遠端跨國影視與數位媒體專案管理職缺</li>
+                                </ul>
+                            </div>
+
+                            <div class="s8-cta-block">
+                                <p class="s8-cta-zh">歡迎隨時聯繫交流，<br>期待與您的團隊攜手打造下一個精彩作品。</p>
+                                <p class="s8-cta-en">Let’s build your next story — on vision, on budget, on time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Presentation Chrome Controls (Outside Slide Design System) -->
+    <nav class="deck-controls" aria-label="Slide Navigation">
+        <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Previous slide">PREV</button>
+        <div class="ctrl-dots" id="ctrlDots"></div>
+        <span class="ctrl-counter" id="slideCounter">01 / 08</span>
+        <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Next slide">NEXT</button>
+        <button class="ctrl-btn" id="gridBtn" type="button" title="總覽格狀檢視 (G)">GRID (G)</button>
+    </nav>
+
+    <!-- 8-Slide Overview Light-Table Overlay (Toggle with G) -->
+    <div class="overview-overlay" id="overviewOverlay" aria-hidden="true">
+        <div class="overview-header">
+            <span>DEBBIE YANG, PMP® — 8-SLIDE OVERVIEW LIGHT TABLE</span>
+            <button class="ctrl-btn" id="closeOverviewBtn" type="button">CLOSE (ESC)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Fixed 1920x1080 stage scaling, keyboard/touch/wheel nav,
+           URL ?slide=N support, overview grid (G), copy buttons,
+           and inline text editing (E).
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.stage = document.getElementById('deckStage');
+                this.progressBar = document.getElementById('progressBar');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.ctrlDots = document.getElementById('ctrlDots');
+                this.overviewOverlay = document.getElementById('overviewOverlay');
+                this.overviewGrid = document.getElementById('overviewGrid');
+                this.currentSlide = 0;
+                this.overviewOpen = false;
+                this.wheelLock = false;
+                this.isEditing = false;
+
+                this.applyQueryFlags();
+                this.setupStageScale();
+                this.buildDots();
+                this.setupControls();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupWheelNav();
+                this.setupCopyButtons();
+                this.setupCardTilt();
+                this.setupInlineEditing();
+
+                const initialIndex = this.getInitialSlideFromURL();
+                this.showSlide(initialIndex, false);
+            }
+
+            applyQueryFlags() {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('hud') === '0') {
+                    document.body.classList.add('no-hud');
+                }
+            }
+
+            getInitialSlideFromURL() {
+                const params = new URLSearchParams(window.location.search);
+                const q = parseInt(params.get('slide'), 10);
+                if (!Number.isNaN(q) && q >= 1 && q <= this.slides.length) {
+                    return q - 1;
+                }
+                const hashMatch = window.location.hash.match(/slide-(\d+)/);
+                if (hashMatch) {
+                    const h = parseInt(hashMatch[1], 10);
+                    if (!Number.isNaN(h) && h >= 1 && h <= this.slides.length) {
+                        return h - 1;
+                    }
+                }
+                return 0;
+            }
+
+            setupStageScale() {
+                const scaleStage = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                    if (this.overviewOpen) this.resizeOverviewThumbs();
+                };
+                scaleStage();
+                window.addEventListener('resize', scaleStage);
+            }
+
+            buildDots() {
+                this.ctrlDots.innerHTML = '';
+                this.dotButtons = this.slides.map((slide, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ctrl-dot';
+                    btn.title = `${String(idx + 1).padStart(2, '0')} ${slide.dataset.title || ''}`;
+                    btn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+                    btn.addEventListener('click', () => this.showSlide(idx));
+                    this.ctrlDots.appendChild(btn);
+                    return btn;
+                });
+            }
+
+            setupControls() {
+                document.getElementById('prevBtn').addEventListener('click', () => this.prev());
+                document.getElementById('nextBtn').addEventListener('click', () => this.next());
+                document.getElementById('gridBtn').addEventListener('click', () => this.toggleOverview());
+                document.getElementById('closeOverviewBtn').addEventListener('click', () => this.toggleOverview(false));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target && e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') {
+                        return;
+                    }
+                    if (e.key === 'g' || e.key === 'G') {
+                        e.preventDefault();
+                        this.toggleOverview();
+                        return;
+                    }
+                    if (e.key === 'Escape' && this.overviewOpen) {
+                        e.preventDefault();
+                        this.toggleOverview(false);
+                        return;
+                    }
+                    if (this.overviewOpen) return;
+
+                    switch (e.key) {
+                        case 'ArrowRight':
+                        case 'ArrowDown':
+                        case 'PageDown':
+                        case ' ':
+                            e.preventDefault();
+                            this.next();
+                            break;
+                        case 'ArrowLeft':
+                        case 'ArrowUp':
+                        case 'PageUp':
+                            e.preventDefault();
+                            this.prev();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.showSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.showSlide(this.slides.length - 1);
+                            break;
+                        default:
+                            break;
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                let startY = 0;
+                document.addEventListener('touchstart', (e) => {
+                    if (e.touches.length !== 1) return;
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    if (this.overviewOpen || e.changedTouches.length !== 1) return;
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                        if (dx < 0) this.next();
+                        else this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            setupWheelNav() {
+                document.addEventListener('wheel', (e) => {
+                    if (this.overviewOpen || this.isEditing || this.wheelLock) return;
+                    if (Math.abs(e.deltaY) < 28) return;
+                    this.wheelLock = true;
+                    if (e.deltaY > 0) this.next();
+                    else this.prev();
+                    setTimeout(() => { this.wheelLock = false; }, 520);
+                }, { passive: true });
+            }
+
+            next() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.showSlide(this.currentSlide + 1);
+                }
+            }
+
+            prev() {
+                if (this.currentSlide > 0) {
+                    this.showSlide(this.currentSlide - 1);
+                }
+            }
+
+            showSlide(index, updateHash = true) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    const isCurrent = i === this.currentSlide;
+                    slide.classList.toggle('active', isCurrent);
+                    slide.classList.toggle('visible', isCurrent);
+                });
+
+                const num = String(this.currentSlide + 1).padStart(2, '0');
+                const total = String(this.slides.length).padStart(2, '0');
+                this.slideCounter.textContent = `${num} / ${total}`;
+                this.progressBar.style.width = `${((this.currentSlide + 1) / this.slides.length) * 100}%`;
+
+                this.dotButtons.forEach((btn, i) => {
+                    btn.classList.toggle('active', i === this.currentSlide);
+                });
+
+                if (updateHash && window.history && window.history.replaceState) {
+                    const url = new URL(window.location.href);
+                    url.hash = `slide-${this.currentSlide + 1}`;
+                    window.history.replaceState(null, '', url.toString());
+                }
+            }
+
+            /* Overview Light-Table Grid (G key) */
+            toggleOverview(forceState) {
+                this.overviewOpen = typeof forceState === 'boolean' ? forceState : !this.overviewOpen;
+                this.overviewOverlay.classList.toggle('open', this.overviewOpen);
+                this.overviewOverlay.setAttribute('aria-hidden', String(!this.overviewOpen));
+                if (this.overviewOpen) {
+                    this.renderOverviewThumbs();
+                }
+            }
+
+            renderOverviewThumbs() {
+                this.overviewGrid.innerHTML = '';
+                this.slides.forEach((slide, idx) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = 'overview-thumb' + (idx === this.currentSlide ? ' current' : '');
+
+                    const stageClone = document.createElement('div');
+                    stageClone.className = 'overview-thumb-stage';
+                    const slideClone = slide.cloneNode(true);
+                    slideClone.classList.add('active', 'visible');
+                    slideClone.querySelectorAll('.reveal').forEach((el) => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                    stageClone.appendChild(slideClone);
+
+                    const label = document.createElement('div');
+                    label.className = 'overview-thumb-label';
+                    label.textContent = `${String(idx + 1).padStart(2, '0')} · ${slide.dataset.title || ''}`;
+
+                    thumb.appendChild(stageClone);
+                    thumb.appendChild(label);
+                    thumb.addEventListener('click', () => {
+                        this.showSlide(idx);
+                        this.toggleOverview(false);
+                    });
+                    this.overviewGrid.appendChild(thumb);
+                });
+                requestAnimationFrame(() => this.resizeOverviewThumbs());
+            }
+
+            resizeOverviewThumbs() {
+                this.overviewGrid.querySelectorAll('.overview-thumb').forEach((thumb) => {
+                    const rect = thumb.getBoundingClientRect();
+                    const scale = Math.min(rect.width / 1920, rect.height / 1080);
+                    const ox = (rect.width - 1920 * scale) / 2;
+                    const oy = (rect.height - 1080 * scale) / 2;
+                    const inner = thumb.querySelector('.overview-thumb-stage');
+                    if (inner) {
+                        inner.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+                    }
+                });
+            }
+
+            /* Slide 8 Copy-to-Clipboard Buttons */
+            setupCopyButtons() {
+                const toast = document.getElementById('copyToast');
+                let toastTimer = null;
+
+                const showToast = (msg) => {
+                    toast.textContent = msg;
+                    toast.classList.add('show');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+                };
+
+                document.querySelectorAll('.s8-copy-btn').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const text = btn.dataset.copy;
+                        const label = btn.dataset.label || '';
+                        try {
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                await navigator.clipboard.writeText(text);
+                            } else {
+                                const area = document.createElement('textarea');
+                                area.value = text;
+                                area.style.position = 'fixed';
+                                area.style.opacity = '0';
+                                document.body.appendChild(area);
+                                area.select();
+                                document.execCommand('copy');
+                                document.body.removeChild(area);
+                            }
+                            const original = btn.textContent;
+                            btn.textContent = '已複製 ✓';
+                            btn.classList.add('copied');
+                            showToast(`已複製${label}：${text}`);
+                            setTimeout(() => {
+                                btn.textContent = original;
+                                btn.classList.remove('copied');
+                            }, 1800);
+                        } catch (err) {
+                            showToast(`請手動複製：${text}`);
+                        }
+                    });
+                });
+            }
+
+            /* Subtle Tactile 3D Tilt for Slide 8 Business Card */
+            setupCardTilt() {
+                const card = document.getElementById('businessCard');
+                if (!card) return;
+                card.addEventListener('mousemove', (e) => {
+                    if (this.isEditing) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(1200px) rotateY(${x * 3.5}deg) rotateX(${-y * 3.5}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+                });
+            }
+
+            /* Inline Text Editing (Hotzone with 400ms grace period + E key) */
+            setupInlineEditing() {
+                const hotzone = document.getElementById('editHotzone');
+                const toggleBtn = document.getElementById('editToggle');
+                let hideTimer = null;
+
+                const toggleEdit = () => {
+                    this.isEditing = !this.isEditing;
+                    document.body.classList.toggle('editing-mode', this.isEditing);
+                    toggleBtn.classList.toggle('active', this.isEditing);
+                    toggleBtn.textContent = this.isEditing ? 'Done Editing (E)' : 'Edit Text (E)';
+                    const editableSelectors = 'h1, h2, h3, p, li, blockquote, .s1-tag, .s3-value, .s3-sub-val, .s5-spec-strip span';
+                    this.stage.querySelectorAll(editableSelectors).forEach((el) => {
+                        el.setAttribute('contenteditable', String(this.isEditing));
+                    });
+                };
+
+                toggleBtn.addEventListener('click', toggleEdit);
+                hotzone.addEventListener('click', toggleEdit);
+
+                hotzone.addEventListener('mouseenter', () => {
+                    clearTimeout(hideTimer);
+                    toggleBtn.classList.add('show');
+                });
+                hotzone.addEventListener('mouseleave', () => {
+                    hideTimer = setTimeout(() => {
+                        if (!this.isEditing) toggleBtn.classList.remove('show');
+                    }, 400);
+                });
+                toggleBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+                toggleBtn.addEventListener('mouseleave', () => {
+                    hideTimer = setTimeout(() => {
+                        if (!this.isEditing) toggleBtn.classList.remove('show');
+                    }, 400);
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if ((e.key === 'e' || e.key === 'E') && !(e.target && e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true')) {
+                        e.preventDefault();
+                        toggleEdit();
+                    }
+                });
+            }
+        }
+
+        new SlidePresentation();
+    </script>
+</body>
+</html>

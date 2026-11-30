@@ -1,0 +1,18 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Yang;Debbie;;;
+FN;CHARSET=UTF-8:Debbie Yang, PMP®
+TITLE;CHARSET=UTF-8:Program & VFX Project Manager | Post-Production · Creative Operations
+TEL;TYPE=CELL,VOICE:+886-933-811-730
+EMAIL;TYPE=INTERNET,PREF:debbieyc2005@gmail.com
+ADR;TYPE=WORK;CHARSET=UTF-8:;;;Taipei;;;Taiwan
+URL;TYPE=PREF:https://debbieyc2005-bit.github.io/debbie-yang-card/en.html
+item1.URL:https://www.linkedin.com/in/debbiey-961836b9/?locale=en_US
+item1.X-ABLabel:LinkedIn
+item2.URL:https://papiin.com/debbieee/work
+item2.X-ABLabel:Papiin Portfolio
+item3.URL:https://debbieyc2005.wixsite.com/website
+item3.X-ABLabel:Wix Showreel
+NOTE;CHARSET=UTF-8:PMP® Certified (PMI #3990728) | Taipei, Taiwan · U.S. Citizen (Open to Relocation)\nBridging Creative Craft and Precision Program Delivery.
+REV:2026-11-30T00:00:00Z
+END:VCARD

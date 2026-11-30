@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:楊;舒婷;;;
+FN;CHARSET=UTF-8:楊舒婷 Debbie Yang, PMP®
+NICKNAME;CHARSET=UTF-8:Debbie Yang
+TITLE;CHARSET=UTF-8:專案管理顧問 · 後期統籌 · 視覺特效製片管理 | Program & VFX Project Manager · Creative Operations
+TEL;TYPE=CELL,VOICE:+886-933-811-730
+EMAIL;TYPE=INTERNET,PREF:debbieyc2005@gmail.com
+ADR;TYPE=WORK;CHARSET=UTF-8:;;;Taipei;;;Taiwan
+URL;TYPE=PREF:https://debbieyc2005-bit.github.io/debbie-yang-card/
+item1.URL:https://www.linkedin.com/in/debbiey-961836b9/?locale=en_US
+item1.X-ABLabel:LinkedIn
+item2.URL:https://papiin.com/debbieee/work
+item2.X-ABLabel:Papiin Portfolio
+item3.URL:https://debbieyc2005.wixsite.com/website
+item3.X-ABLabel:Wix Showreel
+NOTE;CHARSET=UTF-8:PMP® Certified (PMI #3990728) | Taipei, Taiwan · U.S. Citizen（台美雙重工作資格）\n以創作者的實戰視野，駕馭跨國影視專案的精準交付。 / Bridging Creative Craft and Precision Program Delivery.
+REV:2026-11-30T00:00:00Z
+END:VCARD

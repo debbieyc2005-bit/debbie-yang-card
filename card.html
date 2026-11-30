@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楊舒婷 Debbie Yang, PMP® — 雙面互動名片與印刷版</title>
+    <meta name="description" content="楊舒婷 Debbie Yang, PMP® 雙面精品互動名片 — 專案管理顧問 · 後期統籌 · 視覺特效製片管理">
+
+    <!-- Progressive CJK webfont fallback for non-macOS viewers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+
+    <style>
+        
+        @font-face {
+            font-family: 'Instrument Serif';
+            src: url('./fonts/InstrumentSerif-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Serif';
+            src: url('./fonts/InstrumentSerif-Italic.ttf') format('truetype');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('./fonts/InstrumentSans-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('./fonts/InstrumentSans-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('./fonts/BricolageGrotesque-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('./fonts/BricolageGrotesque-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'IBM Plex Mono';
+            src: url('./fonts/IBMPlexMono-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'IBM Plex Mono';
+            src: url('./fonts/IBMPlexMono-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        
+        :root {
+            --bg-charcoal: #141517;
+            --bg-paper: #F4F2ED;
+            --ink-light: #F2EFE9;
+            --ink-light-soft: #C8C4BC;
+            --ink-light-muted: #9499A1;
+            --ink-dark: #181A1C;
+            --ink-dark-soft: #4A5056;
+            --ink-dark-muted: #72787F;
+            --gold: #C4924A;
+            --gold-bright: #D7A863;
+            --gold-deep: #966828;
+            --sage: #4F6855;
+            --sage-light: #7CA084;
+
+            --font-serif: 'Instrument Serif', 'Songti TC', 'Noto Serif TC', 'STSong', Georgia, serif;
+            --font-serif-zh: 'Songti TC', 'Noto Serif TC', 'STSong', 'Instrument Serif', Georgia, serif;
+            --font-sans: 'Instrument Sans', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans GB', sans-serif;
+            --font-mono: 'IBM Plex Mono', 'PingFang TC', monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===================================================
+           SHARED BUSINESS CARD SURFACE (90u x 54u = 5:3)
+           =================================================== */
+        .bc-card {
+            position: relative;
+            width: calc(90 * var(--u));
+            height: calc(54 * var(--u));
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            user-select: none;
+        }
+
+        /* Viewfinder corner brackets — 3.8mm inset from trim edge, framing the 6.2mm+ safe content box */
+        .bc-vf {
+            position: absolute;
+            width: calc(2.2 * var(--u));
+            height: calc(2.2 * var(--u));
+            pointer-events: none;
+            z-index: 3;
+        }
+        .bc-vf--tl { top: calc(3.8 * var(--u)); left: calc(3.8 * var(--u)); border-top: calc(0.22 * var(--u)) solid var(--vf-color); border-left: calc(0.22 * var(--u)) solid var(--vf-color); }
+        .bc-vf--tr { top: calc(3.8 * var(--u)); right: calc(3.8 * var(--u)); border-top: calc(0.22 * var(--u)) solid var(--vf-color); border-right: calc(0.22 * var(--u)) solid var(--vf-color); }
+        .bc-vf--bl { bottom: calc(3.8 * var(--u)); left: calc(3.8 * var(--u)); border-bottom: calc(0.22 * var(--u)) solid var(--vf-color); border-left: calc(0.22 * var(--u)) solid var(--vf-color); }
+        .bc-vf--br { bottom: calc(3.8 * var(--u)); right: calc(3.8 * var(--u)); border-bottom: calc(0.22 * var(--u)) solid var(--vf-color); border-right: calc(0.22 * var(--u)) solid var(--vf-color); }
+
+        /* ===================================================
+           FRONT SIDE — DEEP CHARCOAL CINEMA EDITORIAL
+           =================================================== */
+        .bc-card--front {
+            background-color: var(--bg-charcoal);
+            background-image:
+                radial-gradient(ellipse 72% 82% at 16% 24%, rgba(196, 146, 74, 0.06) 0%, transparent 64%),
+                radial-gradient(ellipse 55% 65% at 88% 82%, rgba(79, 104, 85, 0.055) 0%, transparent 62%);
+            color: var(--ink-light);
+            --vf-color: rgba(196, 146, 74, 0.62);
+        }
+
+        .bc-front-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: calc(6.4 * var(--u)) calc(7.0 * var(--u)) calc(6.4 * var(--u));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top meta rail */
+        .bc-front-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bc-origin {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(1.4 * var(--u));
+            font-family: var(--font-mono);
+            font-size: calc(1.95 * var(--u));
+            letter-spacing: 0.14em;
+            color: var(--ink-light-muted);
+            text-transform: uppercase;
+        }
+        .bc-origin-dot {
+            width: calc(1.05 * var(--u));
+            height: calc(1.05 * var(--u));
+            border-radius: 50%;
+            background: var(--gold);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .bc-pmi-id {
+            font-family: var(--font-mono);
+            font-size: calc(1.9 * var(--u));
+            letter-spacing: 0.12em;
+            color: rgba(215, 168, 99, 0.86);
+        }
+
+        /* Center hero identity */
+        .bc-front-hero {
+            padding: calc(1.0 * var(--u)) 0 calc(1.4 * var(--u));
+        }
+
+        .bc-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: calc(2.6 * var(--u));
+            flex-wrap: nowrap;
+        }
+
+        .bc-name-zh {
+            font-family: var(--font-serif-zh);
+            font-size: calc(8.4 * var(--u));
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: 0.06em;
+            color: var(--ink-light);
+        }
+
+        .bc-name-en {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: calc(6.5 * var(--u));
+            line-height: 1.05;
+            letter-spacing: 0.015em;
+            color: var(--gold-bright);
+        }
+
+        .bc-pmp-badge {
+            align-self: center;
+            margin-left: calc(-0.4 * var(--u));
+            transform: translateY(calc(-0.35 * var(--u)));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(0.55 * var(--u)) calc(1.45 * var(--u));
+            border: calc(0.22 * var(--u)) solid rgba(196, 146, 74, 0.65);
+            background: rgba(196, 146, 74, 0.08);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: calc(1.95 * var(--u));
+            letter-spacing: 0.09em;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+
+        .bc-title-zh {
+            margin-top: calc(2.5 * var(--u));
+            font-family: var(--font-sans);
+            font-size: calc(2.85 * var(--u));
+            font-weight: 500;
+            letter-spacing: 0.09em;
+            color: #E7E3DB;
+            line-height: 1.35;
+        }
+
+        .bc-title-en {
+            margin-top: calc(0.95 * var(--u));
+            font-family: var(--font-sans);
+            font-size: calc(2.42 * var(--u));
+            font-weight: 400;
+            letter-spacing: 0.025em;
+            color: var(--ink-light-muted);
+            line-height: 1.3;
+        }
+
+        /* Bottom contact rail */
+        .bc-front-footer {
+            position: relative;
+            padding-top: calc(2.6 * var(--u));
+            border-top: calc(0.2 * var(--u)) solid rgba(242, 239, 233, 0.14);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: calc(3.0 * var(--u));
+        }
+
+        .bc-front-footer::before {
+            content: '';
+            position: absolute;
+            top: calc(-0.2 * var(--u));
+            left: 0;
+            width: calc(9.5 * var(--u));
+            height: calc(0.26 * var(--u));
+            background: var(--gold);
+        }
+
+        .bc-contact-col {
+            display: flex;
+            flex-direction: column;
+            gap: calc(1.0 * var(--u));
+        }
+
+        .bc-contact-line {
+            display: flex;
+            align-items: baseline;
+            gap: calc(1.6 * var(--u));
+            line-height: 1.25;
+        }
+
+        .bc-contact-key {
+            font-family: var(--font-mono);
+            font-size: calc(1.85 * var(--u));
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            width: calc(2.4 * var(--u));
+            flex-shrink: 0;
+        }
+
+        .bc-contact-val {
+            font-family: var(--font-sans);
+            font-size: calc(2.55 * var(--u));
+            letter-spacing: 0.025em;
+            color: var(--ink-light);
+        }
+
+        .bc-contact-val--soft {
+            color: #DAD6CE;
+        }
+
+        .bc-meta-col {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: calc(1.0 * var(--u));
+        }
+
+        .bc-sector-tag {
+            font-family: var(--font-mono);
+            font-size: calc(1.88 * var(--u));
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--sage-light);
+            line-height: 1.25;
+        }
+
+        .bc-work-auth {
+            font-family: var(--font-sans);
+            font-size: calc(2.05 * var(--u));
+            letter-spacing: 0.07em;
+            color: var(--ink-light-muted);
+            line-height: 1.25;
+        }
+
+        /* ===================================================
+           BACK SIDE — WARM ARCHIVAL PAPER & REAL QR SPECIMEN
+           =================================================== */
+        .bc-card--back {
+            background-color: var(--bg-paper);
+            background-image: linear-gradient(155deg, #F6F4EF 0%, #F1EEE8 100%);
+            color: var(--ink-dark);
+            --vf-color: rgba(150, 104, 40, 0.45);
+        }
+
+        .bc-back-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: calc(6.3 * var(--u)) calc(6.8 * var(--u));
+            display: grid;
+            grid-template-columns: 1fr calc(23.2 * var(--u));
+            column-gap: calc(3.2 * var(--u));
+        }
+
+        /* Left Editorial Column */
+        .bc-back-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            height: 100%;
+        }
+
+        .bc-back-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(1.0 * var(--u));
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: calc(1.52 * var(--u));
+            letter-spacing: 0.105em;
+            color: var(--sage);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .bc-back-kicker::before {
+            content: '';
+            width: calc(2.4 * var(--u));
+            height: calc(0.24 * var(--u));
+            background: var(--sage);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .bc-tagline-zh {
+            margin-top: calc(1.25 * var(--u));
+            font-family: var(--font-serif-zh);
+            font-size: calc(2.65 * var(--u));
+            font-weight: 600;
+            line-height: 1.38;
+            letter-spacing: 0.03em;
+            color: var(--ink-dark);
+        }
+
+        .bc-tagline-en {
+            margin-top: calc(0.65 * var(--u));
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: calc(2.34 * var(--u));
+            line-height: 1.22;
+            color: var(--gold-deep);
+            white-space: nowrap;
+        }
+
+        /* Links directory */
+        .bc-links-list {
+            padding-top: calc(1.65 * var(--u));
+            padding-bottom: calc(1.65 * var(--u));
+            border-top: calc(0.2 * var(--u)) solid rgba(24, 26, 28, 0.13);
+            border-bottom: calc(0.2 * var(--u)) solid rgba(24, 26, 28, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: calc(0.95 * var(--u));
+        }
+
+        .bc-link-row {
+            display: flex;
+            align-items: baseline;
+            gap: calc(1.3 * var(--u));
+            line-height: 1.18;
+        }
+
+        .bc-link-label {
+            font-family: var(--font-mono);
+            font-size: calc(1.58 * var(--u));
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            color: var(--ink-dark-muted);
+            width: calc(10.8 * var(--u));
+            flex-shrink: 0;
+        }
+
+        .bc-link-url {
+            font-family: var(--font-sans);
+            font-size: calc(2.06 * var(--u));
+            letter-spacing: 0.01em;
+            color: var(--ink-dark);
+            white-space: nowrap;
+        }
+
+        /* Motto block */
+        .bc-motto-wrap {
+            padding-top: calc(0.15 * var(--u));
+        }
+
+        .bc-motto-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: calc(2.38 * var(--u));
+            line-height: 1.24;
+            color: #26292C;
+        }
+
+        .bc-motto-attr {
+            margin-top: calc(0.45 * var(--u));
+            font-family: var(--font-mono);
+            font-size: calc(1.52 * var(--u));
+            letter-spacing: 0.13em;
+            color: var(--ink-dark-muted);
+        }
+
+        /* Right QR Specimen Column */
+        .bc-back-right {
+            border-left: calc(0.2 * var(--u)) solid rgba(24, 26, 28, 0.12);
+            padding-left: calc(3.0 * var(--u));
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .bc-film-code {
+            font-family: var(--font-mono);
+            font-size: calc(1.52 * var(--u));
+            letter-spacing: 0.11em;
+            color: var(--ink-dark-muted);
+            white-space: nowrap;
+        }
+
+        .bc-qr-plate {
+            position: relative;
+            width: calc(19.0 * var(--u));
+            height: calc(19.0 * var(--u));
+            padding: calc(0.38 * var(--u));
+            background: #FAF9F5;
+            border: calc(0.22 * var(--u)) solid rgba(24, 26, 28, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bc-qr-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bc-qr-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(0.42 * var(--u));
+        }
+
+        .bc-qr-cta {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: calc(1.66 * var(--u));
+            letter-spacing: 0.085em;
+            color: var(--ink-dark);
+            white-space: nowrap;
+        }
+
+        .bc-qr-sub {
+            font-family: var(--font-mono);
+            font-size: calc(1.44 * var(--u));
+            letter-spacing: 0.07em;
+            color: var(--sage);
+            white-space: nowrap;
+        }
+
+        .bc-back-pmi {
+            font-family: var(--font-mono);
+            font-size: calc(1.50 * var(--u));
+            letter-spacing: 0.095em;
+            color: var(--gold-deep);
+            white-space: nowrap;
+        }
+
+
+        :root {
+            /* Responsive card scale: maintains crisp 90:54 ratio across desktop & mobile */
+            --u: min(7.1px, 1.02vw, 1.08vh);
+        }
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
+            background: #0C0D0F;
+            color: var(--ink-light);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(20px, 3.2vh, 38px) clamp(16px, 3vw, 40px);
+            background:
+                radial-gradient(ellipse 65% 55% at 50% 42%, rgba(196, 146, 74, 0.11) 0%, transparent 66%),
+                radial-gradient(ellipse 50% 48% at 82% 84%, rgba(79, 104, 85, 0.08) 0%, transparent 60%),
+                linear-gradient(180deg, #101114 0%, #0A0B0D 100%);
+            overflow-x: hidden;
+        }
+
+        /* Subtle cinema studio top navigation */
+        .studio-header {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(242, 239, 233, 0.10);
+        }
+
+        .studio-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: #C8C4BC;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .studio-back-link:hover {
+            color: var(--gold-bright);
+        }
+
+        .studio-header-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .studio-folio {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.15em;
+            color: var(--ink-light-muted);
+            text-align: right;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: #D7D3CB;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(196, 146, 74, 0.35);
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        .lang-switch:hover {
+            border-color: var(--gold-bright);
+            background: rgba(196, 146, 74, 0.14);
+            color: #FFFFFF;
+        }
+
+        /* Main Interactive Stage */
+        .stage-main {
+            flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(22px, 3.6vh, 42px) 0 clamp(18px, 2.8vh, 32px);
+            gap: clamp(22px, 3.2vh, 34px);
+        }
+
+        .side-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.16em;
+            color: var(--ink-light-muted);
+        }
+        .side-pill {
+            padding: 4px 11px;
+            border: 1px solid rgba(196, 146, 74, 0.38);
+            background: rgba(196, 146, 74, 0.08);
+            color: var(--gold-bright);
+            transition: all 0.3s ease;
+        }
+        .side-hint {
+            color: #7D828A;
+        }
+
+        /* 3D Perspective Card Rig */
+        .card-scene {
+            perspective: 1800px;
+            width: calc(90 * var(--u));
+            height: calc(54 * var(--u));
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-tilt {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-flipper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-scene.is-flipped .card-flipper {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow:
+                0 34px 80px rgba(0, 0, 0, 0.68),
+                0 10px 24px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(255, 255, 255, 0.09);
+        }
+
+        .card-face--back {
+            transform: rotateY(180deg);
+            box-shadow:
+                0 34px 80px rgba(0, 0, 0, 0.62),
+                0 10px 24px rgba(0, 0, 0, 0.38),
+                0 0 0 1px rgba(244, 242, 237, 0.25);
+        }
+
+        /* Subtle specular paper sheen driven by pointer */
+        .card-sheen {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: radial-gradient(
+                circle 340px at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 245, 224, 0.12) 0%,
+                transparent 65%
+            );
+        }
+        .card-face--back .card-sheen {
+            background: radial-gradient(
+                circle 340px at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 255, 255, 0.28) 0%,
+                transparent 65%
+            );
+        }
+        .card-scene:hover .card-sheen {
+            opacity: 1;
+        }
+
+        /* Primary Action Toolbar */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1040px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 15px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: #EAE6DE;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(242, 239, 233, 0.16);
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .action-btn:hover {
+            border-color: var(--gold);
+            background: rgba(196, 146, 74, 0.12);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .action-btn--primary {
+            background: rgba(196, 146, 74, 0.16);
+            border-color: rgba(196, 146, 74, 0.58);
+            color: var(--gold-bright);
+        }
+        .action-btn--primary:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #141517;
+        }
+
+        .action-btn--sage {
+            border-color: rgba(124, 160, 132, 0.42);
+            color: #C7DEC9;
+        }
+        .action-btn--sage:hover {
+            background: rgba(79, 104, 85, 0.26);
+            border-color: var(--sage-light);
+            color: #FFFFFF;
+        }
+
+        .btn-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Secondary Print & Asset Quick Links */
+        .asset-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 22px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: #848992;
+        }
+
+        .asset-strip a {
+            color: #A8ADB5;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(242, 239, 233, 0.18);
+            padding-bottom: 2px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .asset-strip a:hover {
+            color: var(--gold-bright);
+            border-color: var(--gold);
+        }
+
+        /* Footer */
+        .studio-footer {
+            width: 100%;
+            max-width: 1040px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(242, 239, 233, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.10em;
+            color: #70757D;
+        }
+
+        .studio-footer a {
+            color: #9A9FA8;
+            text-decoration: none;
+        }
+        .studio-footer a:hover {
+            color: var(--gold-bright);
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --u: 1.04vw;
+            }
+            .studio-folio {
+                display: none;
+            }
+            .side-hint {
+                display: none;
+            }
+            .action-bar {
+                width: 100%;
+            }
+            .action-btn {
+                flex: 1 1 calc(50% - 10px);
+                font-size: 12.5px;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="studio-header">
+        <a class="studio-back-link" href="./index.html">
+            <span>←</span>
+            <span>返回 8 頁完整簡報 · FULL DECK</span>
+        </a>
+        <div class="studio-header-right">
+            <div class="studio-folio">DEBBIE YANG, PMP® · 90 × 54 MM SIGNATURE CARD</div>
+            <a class="lang-switch" href="./card-en.html" hreflang="en" title="Switch to English Business Card">EN</a>
+        </div>
+    </header>
+
+    <main class="stage-main">
+        <div class="side-indicator">
+            <span class="side-pill" id="sideLabel">FRONT · 正面</span>
+            <span class="side-hint">點擊卡片或按空白鍵翻面 · CLICK OR PRESS SPACE TO FLIP</span>
+        </div>
+
+        <div class="card-scene" id="cardScene" role="button" tabindex="0" aria-label="點擊翻轉名片正反面" aria-pressed="false">
+            <div class="card-tilt" id="cardTilt">
+                <div class="card-flipper" id="cardFlipper">
+                    <div class="card-face card-face--front">
+                        <div class="card-sheen"></div>
+                        
+        <article class="bc-card bc-card--front" aria-label="楊舒婷 Debbie Yang 名片正面">
+            <span class="bc-vf bc-vf--tl" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--tr" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--bl" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--br" aria-hidden="true"></span>
+
+            <div class="bc-front-inner">
+                <header class="bc-front-top">
+                    <span class="bc-origin"><span class="bc-origin-dot"></span>TAIPEI, TAIWAN · U.S. CITIZEN</span>
+                    <span class="bc-pmi-id">PMI #3990728</span>
+                </header>
+
+                <section class="bc-front-hero">
+                    <div class="bc-name-row">
+                        <h1 class="bc-name-zh">楊舒婷</h1>
+                        <span class="bc-name-en">Debbie Yang</span>
+                        <span class="bc-pmp-badge">PMP®</span>
+                    </div>
+                    <p class="bc-title-zh">專案管理顧問 · 後期統籌 · 視覺特效製片管理</p>
+                    <p class="bc-title-en">Program &amp; VFX Project Manager · Creative Operations</p>
+                </section>
+
+                <footer class="bc-front-footer">
+                    <div class="bc-contact-col">
+                        <div class="bc-contact-line">
+                            <span class="bc-contact-key">M</span>
+                            <span class="bc-contact-val">+886 933-811-730</span>
+                        </div>
+                        <div class="bc-contact-line">
+                            <span class="bc-contact-key">E</span>
+                            <span class="bc-contact-val bc-contact-val--soft">debbieyc2005@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <div class="bc-meta-col">
+                        <span class="bc-sector-tag">FILM · VFX · OTT</span>
+                        <span class="bc-work-auth">台美雙重工作資格</span>
+                    </div>
+                </footer>
+            </div>
+        </article>
+
+                    </div>
+                    <div class="card-face card-face--back">
+                        <div class="card-sheen"></div>
+                        
+        <article class="bc-card bc-card--back" aria-label="楊舒婷 Debbie Yang 名片背面">
+            <span class="bc-vf bc-vf--tl" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--tr" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--bl" aria-hidden="true"></span>
+            <span class="bc-vf bc-vf--br" aria-hidden="true"></span>
+
+            <div class="bc-back-inner">
+                <div class="bc-back-left">
+                    <div>
+                        <div class="bc-back-kicker">CREATIVE CRAFT × PRECISION DELIVERY</div>
+                        <p class="bc-tagline-zh">以創作者的實戰視野，<br>駕馭跨國影視專案的精準交付。</p>
+                        <p class="bc-tagline-en">Bridging Creative Craft and Precision Program Delivery.</p>
+                    </div>
+
+                    <div class="bc-links-list">
+                        <div class="bc-link-row">
+                            <span class="bc-link-label">LINKEDIN</span>
+                            <span class="bc-link-url">linkedin.com/in/debbiey-961836b9</span>
+                        </div>
+                        <div class="bc-link-row">
+                            <span class="bc-link-label">PORTFOLIO</span>
+                            <span class="bc-link-url">papiin.com/debbieee/work</span>
+                        </div>
+                        <div class="bc-link-row">
+                            <span class="bc-link-label">SHOWREEL</span>
+                            <span class="bc-link-url">debbieyc2005.wixsite.com/website</span>
+                        </div>
+                    </div>
+
+                    <div class="bc-motto-wrap">
+                        <p class="bc-motto-quote">“Nothing is impossible, the word itself says I’M POSSIBLE.”</p>
+                        <p class="bc-motto-attr">— AUDREY HEPBURN</p>
+                    </div>
+                </div>
+
+                <aside class="bc-back-right">
+                    <span class="bc-film-code">FRAME 08 · 1.66:1</span>
+
+                    <div class="bc-qr-plate">
+                        <svg class="bc-qr-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR Code for Debbie Yang Interactive Profile Deck">
+  <rect width="41" height="41" fill="#FAF9F5"/>
+  <path d="M4,4h7v1h-7zM13,4h6v1h-6zM20,4h5v1h-5zM27,4h1v1h-1zM30,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM17,5h3v1h-3zM21,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM30,5h1v1h-1zM36,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM12,6h2v1h-2zM17,6h1v1h-1zM19,6h1v1h-1zM21,6h2v1h-2zM24,6h2v1h-2zM28,6h1v1h-1zM30,6h1v1h-1zM32,6h3v1h-3zM36,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h2v1h-2zM15,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM23,7h1v1h-1zM26,7h3v1h-3zM30,7h1v1h-1zM32,7h3v1h-3zM36,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM12,8h1v1h-1zM16,8h1v1h-1zM19,8h1v1h-1zM22,8h1v1h-1zM25,8h1v1h-1zM27,8h1v1h-1zM30,8h1v1h-1zM32,8h3v1h-3zM36,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h3v1h-3zM18,9h5v1h-5zM24,9h3v1h-3zM30,9h1v1h-1zM36,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h7v1h-7zM12,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM18,11h2v1h-2zM22,11h5v1h-5zM28,11h1v1h-1zM4,12h1v1h-1zM6,12h5v1h-5zM13,12h1v1h-1zM17,12h3v1h-3zM21,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM28,12h1v1h-1zM30,12h5v1h-5zM4,13h4v1h-4zM11,13h1v1h-1zM13,13h4v1h-4zM20,13h1v1h-1zM22,13h2v1h-2zM25,13h3v1h-3zM30,13h2v1h-2zM33,13h2v1h-2zM36,13h1v1h-1zM4,14h3v1h-3zM8,14h1v1h-1zM10,14h3v1h-3zM16,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM32,14h1v1h-1zM34,14h2v1h-2zM4,15h2v1h-2zM7,15h1v1h-1zM11,15h2v1h-2zM15,15h1v1h-1zM18,15h3v1h-3zM24,15h5v1h-5zM30,15h1v1h-1zM32,15h4v1h-4zM4,16h1v1h-1zM7,16h2v1h-2zM10,16h1v1h-1zM12,16h2v1h-2zM15,16h2v1h-2zM19,16h1v1h-1zM22,16h1v1h-1zM28,16h2v1h-2zM31,16h3v1h-3zM36,16h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM13,17h2v1h-2zM16,17h6v1h-6zM23,17h1v1h-1zM27,17h1v1h-1zM30,17h1v1h-1zM33,17h1v1h-1zM35,17h2v1h-2zM5,18h1v1h-1zM7,18h2v1h-2zM10,18h3v1h-3zM15,18h1v1h-1zM17,18h2v1h-2zM22,18h1v1h-1zM25,18h1v1h-1zM29,18h5v1h-5zM35,18h1v1h-1zM4,19h1v1h-1zM6,19h2v1h-2zM11,19h1v1h-1zM17,19h1v1h-1zM20,19h1v1h-1zM24,19h3v1h-3zM28,19h4v1h-4zM34,19h1v1h-1zM5,20h2v1h-2zM10,20h1v1h-1zM12,20h2v1h-2zM15,20h1v1h-1zM17,20h2v1h-2zM20,20h2v1h-2zM24,20h1v1h-1zM26,20h4v1h-4zM31,20h2v1h-2zM36,20h1v1h-1zM7,21h2v1h-2zM12,21h2v1h-2zM15,21h1v1h-1zM17,21h2v1h-2zM20,21h2v1h-2zM23,21h1v1h-1zM27,21h1v1h-1zM30,21h2v1h-2zM33,21h2v1h-2zM36,21h1v1h-1zM4,22h3v1h-3zM8,22h1v1h-1zM10,22h2v1h-2zM14,22h3v1h-3zM18,22h4v1h-4zM25,22h2v1h-2zM28,22h1v1h-1zM30,22h3v1h-3zM34,22h2v1h-2zM6,23h2v1h-2zM11,23h4v1h-4zM17,23h3v1h-3zM21,23h2v1h-2zM25,23h5v1h-5zM31,23h4v1h-4zM36,23h1v1h-1zM4,24h1v1h-1zM7,24h1v1h-1zM9,24h2v1h-2zM14,24h4v1h-4zM20,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM31,24h3v1h-3zM35,24h2v1h-2zM4,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM13,25h1v1h-1zM17,25h1v1h-1zM19,25h1v1h-1zM22,25h4v1h-4zM27,25h1v1h-1zM30,25h1v1h-1zM33,25h1v1h-1zM36,25h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM9,26h3v1h-3zM13,26h1v1h-1zM15,26h3v1h-3zM19,26h2v1h-2zM29,26h1v1h-1zM33,26h1v1h-1zM35,26h1v1h-1zM4,27h1v1h-1zM6,27h2v1h-2zM12,27h2v1h-2zM15,27h2v1h-2zM19,27h1v1h-1zM22,27h2v1h-2zM25,27h2v1h-2zM33,27h2v1h-2zM4,28h1v1h-1zM6,28h2v1h-2zM10,28h2v1h-2zM13,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM21,28h2v1h-2zM24,28h1v1h-1zM27,28h6v1h-6zM35,28h1v1h-1zM12,29h1v1h-1zM14,29h2v1h-2zM17,29h2v1h-2zM20,29h1v1h-1zM22,29h2v1h-2zM25,29h2v1h-2zM28,29h1v1h-1zM32,29h1v1h-1zM34,29h1v1h-1zM36,29h1v1h-1zM4,30h7v1h-7zM13,30h1v1h-1zM16,30h1v1h-1zM19,30h2v1h-2zM22,30h1v1h-1zM27,30h2v1h-2zM30,30h1v1h-1zM32,30h1v1h-1zM34,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM17,31h2v1h-2zM20,31h1v1h-1zM25,31h4v1h-4zM32,31h3v1h-3zM36,31h1v1h-1zM4,32h1v1h-1zM6,32h3v1h-3zM10,32h1v1h-1zM12,32h1v1h-1zM14,32h2v1h-2zM18,32h2v1h-2zM22,32h1v1h-1zM24,32h1v1h-1zM26,32h1v1h-1zM28,32h6v1h-6zM4,33h1v1h-1zM6,33h3v1h-3zM10,33h1v1h-1zM12,33h1v1h-1zM14,33h1v1h-1zM17,33h1v1h-1zM19,33h3v1h-3zM23,33h3v1h-3zM27,33h3v1h-3zM32,33h5v1h-5zM4,34h1v1h-1zM6,34h3v1h-3zM10,34h1v1h-1zM12,34h2v1h-2zM15,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM27,34h2v1h-2zM30,34h2v1h-2zM34,34h1v1h-1zM4,35h1v1h-1zM10,35h1v1h-1zM17,35h2v1h-2zM20,35h1v1h-1zM22,35h1v1h-1zM25,35h1v1h-1zM29,35h1v1h-1zM32,35h3v1h-3zM4,36h7v1h-7zM12,36h2v1h-2zM16,36h1v1h-1zM18,36h1v1h-1zM21,36h1v1h-1zM24,36h1v1h-1zM28,36h2v1h-2zM31,36h1v1h-1zM35,36h1v1h-1z" fill="#141517"/>
+</svg>
+                    </div>
+
+                    <div class="bc-qr-caption">
+                        <span class="bc-qr-cta">SCAN FOR FULL DECK</span>
+                        <span class="bc-qr-sub">8-SLIDE INTERACTIVE CARD</span>
+                    </div>
+
+                    <span class="bc-back-pmi">PMP® · #3990728</span>
+                </aside>
+            </div>
+        </article>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="action-bar" aria-label="名片快捷操作">
+            <button class="action-btn action-btn--primary" id="flipBtn" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
+                <span>翻轉名片（正／背面）</span>
+            </button>
+
+            <a class="action-btn action-btn--sage" href="./business_card/Debbie_Yang.vcf" download="Debbie_Yang.vcf">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                <span>下載通訊錄 (.vcf)</span>
+            </a>
+
+            <a class="action-btn" href="./business_card/Debbie_Yang_Business_Card_90x54mm.pdf" download="Debbie_Yang_Business_Card_90x54mm.pdf">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                <span>下載印刷版 PDF (90×54mm)</span>
+            </a>
+
+            <a class="action-btn" href="./business_card/Debbie_Yang_Card_Showcase.png" download="Debbie_Yang_Card_Showcase.png">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>下載高畫質圖檔</span>
+            </a>
+
+            <a class="action-btn" href="./index.html">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>返回 8 頁完整簡報</span>
+            </a>
+        </nav>
+
+        <div class="asset-strip" aria-label="印刷廠與高解析獨立檔案下載">
+            <span>PRINT &amp; HI-RES FILES:</span>
+            <a href="./business_card/Debbie_Yang_Business_Card_Print_Bleed_96x60mm.pdf" download>印刷廠出血含裁切線 PDF (96×60mm)</a>
+            <a href="./business_card/Debbie_Yang_Card_Front.png" download>正面 600DPI PNG</a>
+            <a href="./business_card/Debbie_Yang_Card_Back.png" download>背面 600DPI PNG</a>
+        </div>
+    </main>
+
+    <footer class="studio-footer">
+        <span>TAIPEI, TAIWAN · U.S. CITIZEN · PMI #3990728</span>
+        <span>
+            <a href="mailto:debbieyc2005@gmail.com">debbieyc2005@gmail.com</a>
+            &nbsp;·&nbsp;
+            <a href="tel:+886933811730">+886 933-811-730</a>
+        </span>
+    </footer>
+
+    <script>
+        (function () {
+            const scene = document.getElementById('cardScene');
+            const tilt = document.getElementById('cardTilt');
+            const flipBtn = document.getElementById('flipBtn');
+            const sideLabel = document.getElementById('sideLabel');
+            let isFlipped = false;
+
+            function setFlipped(next) {
+                isFlipped = Boolean(next);
+                scene.classList.toggle('is-flipped', isFlipped);
+                scene.setAttribute('aria-pressed', String(isFlipped));
+                sideLabel.textContent = isFlipped ? 'BACK · 背面（含可掃描 QR CODE）' : 'FRONT · 正面';
+            }
+
+            function toggleFlip() {
+                setFlipped(!isFlipped);
+            }
+
+            // Support ?side=back query param for direct preview or QA screenshot
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('side') === 'back') {
+                setFlipped(true);
+            }
+
+            scene.addEventListener('click', toggleFlip);
+            flipBtn.addEventListener('click', toggleFlip);
+
+            scene.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFlip();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.target && ['INPUT', 'TEXTAREA', 'A', 'BUTTON'].includes(e.target.tagName)) return;
+                if (e.key === ' ' || e.key === 'f' || e.key === 'F') {
+                    e.preventDefault();
+                    toggleFlip();
+                }
+            });
+
+            // Subtle 3D perspective tilt & specular paper sheen on pointer move
+            scene.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                const rect = scene.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                const rotY = (px - 0.5) * 11;
+                const rotX = (0.5 - py) * 9;
+                tilt.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+                scene.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+                scene.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            });
+
+            scene.addEventListener('pointerleave', () => {
+                tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        })();
+    </script>
+</body>
+</html>

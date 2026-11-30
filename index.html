@@ -2252,6 +2252,26 @@
             color: var(--muted-on-dark);
             margin-top: 6px;
         }
+        .s8-card-suite-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 9px 16px;
+            border: 1px solid rgba(196, 146, 74, 0.42);
+            background: rgba(196, 146, 74, 0.08);
+            color: var(--accent-gold-bright);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            letter-spacing: 0.09em;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .s8-card-suite-link:hover {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: #141517;
+        }
 
         /* ===========================================
            PRESENTATION CHROME (OUTSIDE SLIDE STAGE)
@@ -3375,6 +3395,10 @@
                             <div class="s8-cta-block">
                                 <p class="s8-cta-zh">歡迎隨時聯繫交流，<br>期待與您的團隊攜手打造下一個精彩作品。</p>
                                 <p class="s8-cta-en">Let’s build your next story — on vision, on budget, on time.</p>
+                                <a class="s8-card-suite-link" href="./card.html">
+                                    <span>雙面名片 / 印刷版下載</span>
+                                    <span>3D CARD &amp; PRINT PDF →</span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -3391,6 +3415,7 @@
         <span class="ctrl-counter" id="slideCounter">01 / 08</span>
         <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Next slide">NEXT</button>
         <button class="ctrl-btn" id="gridBtn" type="button" title="總覽格狀檢視 (G)">GRID (G)</button>
+        <a class="ctrl-btn" href="./en.html" title="Switch to English Edition" style="text-decoration:none">EN</a>
     </nav>
 
     <!-- 8-Slide Overview Light-Table Overlay (Toggle with G) -->
@@ -3432,7 +3457,7 @@
                 this.setupWheelNav();
                 this.setupCopyButtons();
                 this.setupCardTilt();
-                this.setupInlineEditing();
+                /* Inline text & photo studio editing is handled by ./editor.js */
 
                 const initialIndex = this.getInitialSlideFromURL();
                 this.showSlide(initialIndex, false);
@@ -3767,5 +3792,6 @@
 
         new SlidePresentation();
     </script>
+    <script src="./editor.js"></script>
 </body>
 </html>

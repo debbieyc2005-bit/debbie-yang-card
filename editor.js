@@ -18,12 +18,14 @@
     const I18N = IS_EN ? {
         hudEdit: '✎ Edit Mode (E)',
         hudDone: '✓ Done Editing (E)',
-        toolbarStatus: 'EDIT MODE · Click text to edit · Click or drop photo to replace',
+        toolbarStatus: 'EDIT MODE · Click text to edit · Select text or click photo to add link',
+        btnLink: 'Link (⌘K)',
         btnSaveHtml: 'Save HTML',
         btnPrintPdf: 'Print PDF',
         btnResetAll: 'Reset All',
         btnDone: 'Done',
-        hoverPhoto: 'Click to Replace / Crop · Drop Image',
+        hoverPhoto: 'Click to Replace / Crop / Link · Drop Image',
+        hoverPhotoLinked: 'Linked · Click to Edit Photo or URL',
         dropPhoto: 'Drop Image to Replace',
         studioTitle: 'Photo Studio',
         btnReplace: 'Replace Photo',
@@ -34,27 +36,42 @@
         labelFit: 'Display Fit',
         fitCover: 'Cover (Crop)',
         fitContain: 'Contain (Full)',
+        labelPhotoLink: 'Photo Link URL (Optional)',
+        linkPlaceholder: 'https://example.com or #slide-5',
+        btnApplyLink: 'Apply',
+        btnRemoveLink: 'Remove',
+        btnResetLink: 'Reset',
+        btnOpenLink: 'Open link',
+        pillAddLink: 'Add Link',
+        pillEditLink: 'Edit Link',
         btnResetPhoto: 'Reset Photo',
         btnClose: 'Done',
-        confirmResetAll: 'Reset all text edits and replaced photos back to default? This clears saved browser edits for this deck.',
-        toastSavedHtml: 'Clean HTML downloaded with all text & photo edits.',
-        toastResetAll: 'Restored all text and photos to default.',
+        confirmResetAll: 'Reset all text edits, links, and replaced photos back to default? This clears saved browser edits for this deck.',
+        toastSavedHtml: 'Clean HTML downloaded with all text, link & photo edits.',
+        toastResetAll: 'Restored all text, links, and photos to default.',
         toastResetPhoto: 'Photo restored to default.',
         toastPhotoApplied: 'Photo updated and optimized.',
+        toastLinkApplied: 'Hyperlink applied.',
+        toastLinkRemoved: 'Hyperlink removed.',
+        toastLinkReset: 'Hyperlink restored to default.',
+        toastInvalidUrl: 'Please enter a valid URL (e.g. https://...).',
+        toastSelectTextFirst: 'Select some text first, or click inside an existing link.',
         toastQuotaWarn: 'Applied to page, but browser storage is full — click "Save HTML" to keep your changes.',
-        toastEditOn: 'Edit Mode ON — click any text or photo to customize.',
-        toastEditOff: 'Edit Mode OFF — presentation controls restored.',
+        toastEditOn: 'Edit Mode ON — click text/photo to edit, or select text to add a link.',
+        toastEditOff: 'Edit Mode OFF — presentation controls & links active.',
         toastInvalidImage: 'Please select or drop a valid image file.',
         exportFilename: 'Debbie_Yang_Personal_Card_Deck_EN_Edited.html'
     } : {
         hudEdit: '✎ 編輯文字與照片 (E)',
         hudDone: '✓ 完成編輯 (E)',
-        toolbarStatus: '編輯模式 · 點擊文字直接修改 · 點擊或拖放圖片替換',
+        toolbarStatus: '編輯模式 · 點文字修改 · 選取文字或點照片可加超連結',
+        btnLink: '超連結 (⌘K)',
         btnSaveHtml: '儲存修改版 HTML',
         btnPrintPdf: '匯出 PDF',
         btnResetAll: '還原全部預設',
         btnDone: '完成編輯',
-        hoverPhoto: '點擊更換／調整照片 · 支援拖放圖片',
+        hoverPhoto: '點擊更換／調整／加連結 · 支援拖放圖片',
+        hoverPhotoLinked: '已設超連結 · 點擊編輯照片或網址',
         dropPhoto: '放開滑鼠立即替換照片',
         studioTitle: 'Photo Studio 照片編輯',
         btnReplace: '更換照片',
@@ -65,16 +82,29 @@
         labelFit: '顯示模式',
         fitCover: '滿版裁切 (Cover)',
         fitContain: '完整顯示 (Contain)',
+        labelPhotoLink: '照片超連結（選填）',
+        linkPlaceholder: '貼上網址，如 https://... 或 #slide-5',
+        btnApplyLink: '套用',
+        btnRemoveLink: '移除',
+        btnResetLink: '還原',
+        btnOpenLink: '開啟連結',
+        pillAddLink: '加入超連結',
+        pillEditLink: '編輯連結',
         btnResetPhoto: '還原此張照片',
         btnClose: '完成',
-        confirmResetAll: '確定要還原所有文字修改與照片替換嗎？這將清除此版本在瀏覽器中的暫存變更。',
-        toastSavedHtml: '已打包下載乾淨的修改版 HTML（含所有文字與照片變更）。',
-        toastResetAll: '已還原全部文字與照片為初始預設。',
+        confirmResetAll: '確定要還原所有文字修改、超連結與照片替換嗎？這將清除此版本在瀏覽器中的暫存變更。',
+        toastSavedHtml: '已打包下載乾淨的修改版 HTML（含所有文字、超連結與照片變更）。',
+        toastResetAll: '已還原全部文字、超連結與照片為初始預設。',
         toastResetPhoto: '已還原此張照片為預設狀態。',
         toastPhotoApplied: '照片已最佳化並套用。',
-        toastQuotaWarn: '照片已套用於目前畫面，但瀏覽器暫存空間已滿，請點擊「儲存修改版 HTML」永久保存。',
-        toastEditOn: '已進入編輯模式：點擊文字修改，點擊或拖放照片替換。',
-        toastEditOff: '已退出編輯模式，恢復簡報播放控制。',
+        toastLinkApplied: '已套用超連結。',
+        toastLinkRemoved: '已移除超連結。',
+        toastLinkReset: '已還原為預設連結。',
+        toastInvalidUrl: '請輸入有效的網址（例如 https://...）。',
+        toastSelectTextFirst: '請先反白選取要加連結的文字，或點擊既有連結。',
+        toastQuotaWarn: '已套用於目前畫面，但瀏覽器暫存空間已滿，請點擊「儲存修改版 HTML」永久保存。',
+        toastEditOn: '已進入編輯模式：點文字修改、選取文字或點照片可加入超連結。',
+        toastEditOff: '已退出編輯模式，恢復簡報播放與超連結點擊。',
         toastInvalidImage: '請選擇或拖放有效的圖片檔案。',
         exportFilename: 'Debbie_Yang_Personal_Card_Deck_ZH_Edited.html'
     };
@@ -551,6 +581,220 @@
             color: #F8DFB4;
         }
 
+        /* User-Added Text & Photo Hyperlinks (View + Edit Modes) */
+        .slide a.dde-text-link {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: rgba(196, 146, 74, 0.78);
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+            cursor: pointer;
+            transition: color 0.16s ease, text-decoration-color 0.16s ease;
+        }
+        .slide--dark a.dde-text-link:hover {
+            color: #D7A863;
+            text-decoration-color: #D7A863;
+        }
+        .slide--paper a.dde-text-link:hover {
+            color: #966828;
+            text-decoration-color: #966828;
+        }
+        .slide a.dde-img-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .slide a.dde-img-link--inline {
+            display: inline-block;
+            width: auto;
+            height: auto;
+            line-height: 0;
+            overflow: visible;
+        }
+        .slide a.dde-img-link::after {
+            content: '↗';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 6;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(18, 19, 22, 0.84);
+            border: 1px solid rgba(215, 168, 99, 0.78);
+            color: #F7E1BA;
+            font-family: var(--font-mono, monospace);
+            font-size: 14px;
+            line-height: 1;
+            opacity: 0;
+            transform: translateY(3px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        body:not(.dde-editing) .slide a.dde-img-link:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        body:not(.dde-editing) .slide a.dde-img-link:hover img {
+            filter: brightness(1.06);
+        }
+        body.dde-editing .slide a.dde-img-link::after {
+            opacity: 0.92;
+            transform: none;
+        }
+        .dde-hover-frame.has-link {
+            border-color: #E7BE7C;
+        }
+
+        /* Photo Studio Link Input */
+        .dde-pp-divider {
+            height: 1px;
+            background: rgba(242, 239, 233, 0.12);
+            margin: 2px 0;
+        }
+        .dde-pp-link-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dde-pp-input {
+            flex: 1;
+            min-width: 0;
+            background: rgba(10, 11, 14, 0.82);
+            border: 1px solid rgba(242, 239, 233, 0.22);
+            color: #F2EFE9;
+            font-family: var(--font-mono, monospace);
+            font-size: 11.5px;
+            padding: 7px 9px;
+            outline: none;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .dde-pp-input:focus {
+            border-color: #D7A863;
+            background: rgba(14, 15, 19, 0.96);
+        }
+        .dde-pp-input::placeholder {
+            color: #777C84;
+            font-family: var(--font-body, sans-serif);
+        }
+        .dde-pp-mini-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(242, 239, 233, 0.22);
+            color: #F2EFE9;
+            font-family: var(--font-body, sans-serif);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 7px 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .dde-pp-mini-btn:hover {
+            border-color: #D7A863;
+            color: #F8DFB4;
+            background: rgba(196, 146, 74, 0.16);
+        }
+        .dde-pp-mini-btn--gold {
+            background: rgba(196, 146, 74, 0.22);
+            border-color: rgba(215, 168, 99, 0.72);
+            color: #F8DFB4;
+        }
+        .dde-pp-mini-btn--gold:hover {
+            background: #C4924A;
+            color: #141517;
+        }
+        .dde-pp-mini-btn--danger {
+            border-color: rgba(218, 108, 96, 0.42);
+            color: #F1B3AC;
+        }
+        .dde-pp-mini-btn--danger:hover {
+            background: rgba(194, 72, 60, 0.26);
+            border-color: #E57E73;
+            color: #FFE0DC;
+        }
+        .dde-pp-link-status {
+            font-family: var(--font-mono, monospace);
+            font-size: 10.5px;
+            color: #7CA084;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Floating Text Link Popover */
+        .dde-link-popover {
+            position: fixed;
+            z-index: 10065;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            background: rgba(18, 19, 23, 0.96);
+            border: 1px solid rgba(215, 168, 99, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            color: #F2EFE9;
+            font-family: var(--font-body, 'Instrument Sans', -apple-system, sans-serif);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(4px) scale(0.98);
+            transition: opacity 0.14s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.14s ease;
+            max-width: calc(100vw - 24px);
+        }
+        .dde-link-popover.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+        .dde-lp-form,
+        .dde-lp-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dde-lp-form[hidden],
+        .dde-lp-pill[hidden] {
+            display: none;
+        }
+        .dde-lp-input {
+            width: 248px;
+            max-width: 52vw;
+        }
+        .dde-lp-preview {
+            font-family: var(--font-mono, monospace);
+            font-size: 11px;
+            color: #C9C3B8;
+            max-width: 170px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 4px;
+        }
+        @media (max-width: 1120px) {
+            .dde-toolbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .dde-tb-status {
+                border-right: none;
+                padding-right: 0;
+            }
+        }
+
         /* Editor Toast */
         .dde-toast {
             position: fixed;
@@ -582,9 +826,11 @@
             [data-dde-ui="true"],
             .dde-toolbar,
             .dde-photo-panel,
+            .dde-link-popover,
             .dde-hover-frame,
             .dde-toast,
-            .dde-hud-btn {
+            .dde-hud-btn,
+            .slide a.dde-img-link::after {
                 display: none !important;
             }
             body.dde-editing .slide [contenteditable="true"],
@@ -596,6 +842,7 @@
         body.no-hud [data-dde-ui="true"],
         body.no-hud .dde-toolbar,
         body.no-hud .dde-photo-panel,
+        body.no-hud .dde-link-popover,
         body.no-hud .dde-hover-frame,
         body.no-hud .dde-toast,
         body.no-hud .dde-hud-btn {
@@ -660,6 +907,46 @@
         if (el.isContentEditable) return true;
         if (el.closest && el.closest('[contenteditable="true"]')) return true;
         return false;
+    }
+
+    function normalizeUrl(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return { ok: true, url: '' };
+        if (/^(javascript|vbscript|data|file):/i.test(trimmed)) {
+            return { ok: false, url: '' };
+        }
+        if (/^(mailto:|tel:|#|\/|\.\/|\.\.\/)/i.test(trimmed)) {
+            return { ok: true, url: trimmed };
+        }
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+            return { ok: true, url: `mailto:${trimmed}` };
+        }
+        const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        try {
+            const parsed = new URL(candidate);
+            if (!parsed.hostname || !parsed.hostname.includes('.')) {
+                return { ok: false, url: '' };
+            }
+            return { ok: true, url: candidate };
+        } catch (_) {
+            return { ok: false, url: '' };
+        }
+    }
+
+    function isExternalUrl(url) {
+        return /^https?:\/\//i.test(String(url || ''));
+    }
+
+    function applyAnchorHref(anchor, url) {
+        anchor.setAttribute('href', url);
+        if (isExternalUrl(url)) {
+            anchor.setAttribute('target', '_blank');
+            anchor.setAttribute('rel', 'noopener noreferrer');
+        } else {
+            anchor.removeAttribute('target');
+            anchor.removeAttribute('rel');
+        }
+        anchor.setAttribute('title', url);
     }
 
     function optimizeImageFile(file) {
@@ -734,13 +1021,22 @@
             this.isEditing = false;
             this.editableNodes = [];
             this.imageNodes = [];
+            this.linkNodes = [];
             this.initialTexts = {};
             this.initialImages = {};
-            this.state = { texts: {}, images: {} };
+            this.initialLinks = {};
+            this.state = { texts: {}, images: {}, links: {} };
             this.activeImg = null;
             this.hoveredImg = null;
+            this.linkPopoverOpen = false;
+            this.linkPopoverMode = 'pill';
+            this.savedLinkRange = null;
+            this.savedLinkEditable = null;
+            this.savedLinkAnchor = null;
+            this.savedLinkIsStructural = false;
             this.saveTimer = null;
             this.toastTimer = null;
+            this.selectionTimer = null;
 
             this.injectStyles();
             this.indexDeckElements();
@@ -792,12 +1088,30 @@
             this.imageNodes.forEach((img, idx) => {
                 const id = `img-${idx}`;
                 img.dataset.ddeImgId = id;
+                const linkWrap = this.getImageLinkWrapper(img);
                 this.initialImages[id] = {
                     src: img.getAttribute('src') || '',
                     objectPosition: img.style.objectPosition || '',
                     objectFit: img.style.objectFit || '',
                     transform: img.style.transform || '',
-                    transformOrigin: img.style.transformOrigin || ''
+                    transformOrigin: img.style.transformOrigin || '',
+                    href: linkWrap ? (linkWrap.getAttribute('href') || '') : ''
+                };
+            });
+
+            // Collect structural/pre-existing anchor tags (outside inline user links & image wrappers)
+            this.linkNodes = Array.from(stage.querySelectorAll('.slide a')).filter((a) => {
+                if (a.closest('[data-dde-ui="true"]')) return false;
+                if (a.classList.contains('dde-img-link') || a.classList.contains('dde-text-link')) return false;
+                return true;
+            });
+            this.linkNodes.forEach((a, idx) => {
+                const id = `lnk-${idx}`;
+                a.dataset.ddeLinkId = id;
+                this.initialLinks[id] = {
+                    href: a.getAttribute('href') || '',
+                    target: a.getAttribute('target') || '',
+                    rel: a.getAttribute('rel') || ''
                 };
             });
         }
@@ -833,6 +1147,7 @@
                     <span>${I18N.toolbarStatus}</span>
                 </div>
                 <div class="dde-tb-actions">
+                    <button type="button" class="dde-tb-btn" data-act="link">🔗 ${I18N.btnLink}</button>
                     <button type="button" class="dde-tb-btn dde-tb-btn--gold" data-act="save">${I18N.btnSaveHtml}</button>
                     <button type="button" class="dde-tb-btn" data-act="print">${I18N.btnPrintPdf}</button>
                     <button type="button" class="dde-tb-btn dde-tb-btn--danger" data-act="reset">${I18N.btnResetAll}</button>
@@ -842,6 +1157,9 @@
             document.body.appendChild(toolbar);
             this.toolbar = toolbar;
 
+            const tbLinkBtn = toolbar.querySelector('[data-act="link"]');
+            tbLinkBtn.addEventListener('mousedown', (e) => e.preventDefault());
+            tbLinkBtn.addEventListener('click', () => this.openTextLinkFromSelectionOrAnchor(true));
             toolbar.querySelector('[data-act="save"]').addEventListener('click', () => this.exportCleanHTML());
             toolbar.querySelector('[data-act="print"]').addEventListener('click', () => window.print());
             toolbar.querySelector('[data-act="reset"]').addEventListener('click', () => this.resetAll());
@@ -930,6 +1248,22 @@
                         </div>
                     </div>
 
+                    <div class="dde-pp-divider"></div>
+
+                    <div class="dde-pp-control">
+                        <div class="dde-pp-label-row">
+                            <label for="ddePhotoLinkInput">🔗 ${I18N.labelPhotoLink}</label>
+                        </div>
+                        <div class="dde-pp-link-row">
+                            <input id="ddePhotoLinkInput" class="dde-pp-input" type="url" placeholder="${I18N.linkPlaceholder}" autocomplete="off">
+                            <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddePhotoLinkApply">${I18N.btnApplyLink}</button>
+                        </div>
+                        <div class="dde-pp-link-row" id="ddePhotoLinkActions" hidden>
+                            <a class="dde-pp-mini-btn" id="ddePhotoLinkOpen" href="#" target="_blank" rel="noopener noreferrer">↗ ${I18N.btnOpenLink}</a>
+                            <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddePhotoLinkRemove">${I18N.btnRemoveLink}</button>
+                        </div>
+                    </div>
+
                     <div class="dde-pp-footer">
                         <button type="button" class="dde-pp-reset-btn" id="ddeResetPhotoBtn">${I18N.btnResetPhoto}</button>
                         <button type="button" class="dde-pp-done-btn" id="ddeDonePhotoBtn">${I18N.btnClose}</button>
@@ -947,11 +1281,29 @@
             this.valY = panel.querySelector('#ddeValY');
             this.valZoom = panel.querySelector('#ddeValZoom');
             this.fitButtons = Array.from(panel.querySelectorAll('.dde-pp-fit-btn'));
+            this.photoLinkInput = panel.querySelector('#ddePhotoLinkInput');
+            this.photoLinkApply = panel.querySelector('#ddePhotoLinkApply');
+            this.photoLinkActions = panel.querySelector('#ddePhotoLinkActions');
+            this.photoLinkOpen = panel.querySelector('#ddePhotoLinkOpen');
+            this.photoLinkRemove = panel.querySelector('#ddePhotoLinkRemove');
 
             panel.querySelector('#ddePanelClose').addEventListener('click', () => this.closePhotoStudio());
             panel.querySelector('#ddeDonePhotoBtn').addEventListener('click', () => this.closePhotoStudio());
             panel.querySelector('#ddeReplaceBtn').addEventListener('click', () => this.fileInput.click());
             panel.querySelector('#ddeResetPhotoBtn').addEventListener('click', () => this.resetActivePhoto());
+
+            this.photoLinkApply.addEventListener('click', () => this.submitActivePhotoLink());
+            this.photoLinkInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.submitActivePhotoLink();
+                }
+            });
+            this.photoLinkRemove.addEventListener('click', () => {
+                this.photoLinkInput.value = '';
+                this.submitActivePhotoLink();
+            });
 
             const onSliderInput = () => this.applySlidersToActiveImage();
             this.rangeX.addEventListener('input', onSliderInput);
@@ -988,7 +1340,61 @@
 
             this.setupPanelDragging(panel.querySelector('#ddePanelDragHandle'));
 
-            // 6. Editor Toast
+            // 6. Floating Text Link Popover (Pill trigger + URL form)
+            const linkPop = document.createElement('div');
+            linkPop.id = 'ddeLinkPopover';
+            linkPop.className = 'dde-link-popover';
+            linkPop.setAttribute('data-dde-ui', 'true');
+            linkPop.setAttribute('role', 'dialog');
+            linkPop.innerHTML = `
+                <div class="dde-lp-pill" id="ddeLpPill">
+                    <span class="dde-lp-preview" id="ddeLpPreview" hidden></span>
+                    <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeLpTriggerBtn">🔗 ${I18N.pillAddLink}</button>
+                    <a class="dde-pp-mini-btn" id="ddeLpPillOpen" href="#" target="_blank" rel="noopener noreferrer" title="${I18N.btnOpenLink}" hidden>↗</a>
+                    <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddeLpPillRemove" hidden>${I18N.btnRemoveLink}</button>
+                </div>
+                <div class="dde-lp-form" id="ddeLpForm" hidden>
+                    <input id="ddeTextLinkInput" class="dde-pp-input dde-lp-input" type="url" placeholder="${I18N.linkPlaceholder}" autocomplete="off">
+                    <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeLpApplyBtn">${I18N.btnApplyLink}</button>
+                    <a class="dde-pp-mini-btn" id="ddeLpOpenBtn" href="#" target="_blank" rel="noopener noreferrer" title="${I18N.btnOpenLink}" hidden>↗</a>
+                    <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddeLpRemoveBtn" hidden>${I18N.btnRemoveLink}</button>
+                    <button type="button" class="dde-pp-mini-btn" id="ddeLpCloseBtn" aria-label="Close">×</button>
+                </div>
+            `;
+            document.body.appendChild(linkPop);
+            this.linkPop = linkPop;
+            this.lpPill = linkPop.querySelector('#ddeLpPill');
+            this.lpPreview = linkPop.querySelector('#ddeLpPreview');
+            this.lpTriggerBtn = linkPop.querySelector('#ddeLpTriggerBtn');
+            this.lpPillOpen = linkPop.querySelector('#ddeLpPillOpen');
+            this.lpPillRemove = linkPop.querySelector('#ddeLpPillRemove');
+            this.lpForm = linkPop.querySelector('#ddeLpForm');
+            this.textLinkInput = linkPop.querySelector('#ddeTextLinkInput');
+            this.lpApplyBtn = linkPop.querySelector('#ddeLpApplyBtn');
+            this.lpOpenBtn = linkPop.querySelector('#ddeLpOpenBtn');
+            this.lpRemoveBtn = linkPop.querySelector('#ddeLpRemoveBtn');
+            this.lpCloseBtn = linkPop.querySelector('#ddeLpCloseBtn');
+
+            // Preserve text selection when clicking popover buttons (but allow input focus)
+            linkPop.addEventListener('mousedown', (e) => {
+                if (e.target !== this.textLinkInput) {
+                    e.preventDefault();
+                }
+            });
+            this.lpTriggerBtn.addEventListener('click', () => this.showLinkPopoverForm());
+            this.lpApplyBtn.addEventListener('click', () => this.submitTextLink());
+            this.lpRemoveBtn.addEventListener('click', () => this.removeTextLink());
+            this.lpPillRemove.addEventListener('click', () => this.removeTextLink());
+            this.lpCloseBtn.addEventListener('click', () => this.closeLinkPopover(true));
+            this.textLinkInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.submitTextLink();
+                }
+            });
+
+            // 7. Editor Toast
             const toast = document.createElement('div');
             toast.id = 'ddeToast';
             toast.className = 'dde-toast';
@@ -1051,7 +1457,8 @@
                 if (!parsed || typeof parsed !== 'object') return;
                 this.state = {
                     texts: parsed.texts && typeof parsed.texts === 'object' ? parsed.texts : {},
-                    images: parsed.images && typeof parsed.images === 'object' ? parsed.images : {}
+                    images: parsed.images && typeof parsed.images === 'object' ? parsed.images : {},
+                    links: parsed.links && typeof parsed.links === 'object' ? parsed.links : {}
                 };
 
                 Object.entries(this.state.texts).forEach(([id, html]) => {
@@ -1069,7 +1476,17 @@
                     if (rec.transformOrigin) img.style.transformOrigin = rec.transformOrigin;
                     if (rec.transform) img.style.transform = rec.transform;
                     if (rec.objectFit) img.style.objectFit = rec.objectFit;
+                    if (typeof rec.href === 'string') {
+                        this.applyImageLink(img, rec.href);
+                    }
                     this.ensureContainerClips(img);
+                });
+
+                Object.entries(this.state.links).forEach(([id, href]) => {
+                    const a = document.querySelector(`a[data-dde-link-id="${id}"]`);
+                    if (a && typeof href === 'string' && href) {
+                        applyAnchorHref(a, href);
+                    }
                 });
             } catch (_) {
                 // Ignore corrupted storage gracefully
@@ -1101,12 +1518,14 @@
             const id = img.dataset.ddeImgId;
             if (!id) return;
             const init = this.initialImages[id];
+            const linkWrap = this.getImageLinkWrapper(img);
             const rec = {
                 src: img.getAttribute('src') || '',
                 objectPosition: img.style.objectPosition || '',
                 objectFit: img.style.objectFit || '',
                 transform: img.style.transform || '',
-                transformOrigin: img.style.transformOrigin || ''
+                transformOrigin: img.style.transformOrigin || '',
+                href: linkWrap ? (linkWrap.getAttribute('href') || '') : ''
             };
             const unchanged =
                 init &&
@@ -1114,7 +1533,8 @@
                 rec.objectPosition === init.objectPosition &&
                 rec.objectFit === init.objectFit &&
                 rec.transform === init.transform &&
-                rec.transformOrigin === init.transformOrigin;
+                rec.transformOrigin === init.transformOrigin &&
+                rec.href === (init.href || '');
 
             if (unchanged) {
                 delete this.state.images[id];
@@ -1150,6 +1570,7 @@
 
             if (!this.isEditing) {
                 this.closePhotoStudio();
+                this.closeLinkPopover(false);
                 this.hideHoverFrame();
             }
 
@@ -1178,7 +1599,29 @@
                     return;
                 }
 
+                // Cmd/Ctrl + K to add/edit hyperlink while editing
+                if (this.isEditing && (e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey) {
+                    if (e.target && e.target.closest && e.target.closest('#ddePhotoPanel')) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        if (this.photoLinkInput) this.photoLinkInput.focus();
+                        return;
+                    }
+                    if (typing || (e.target && e.target.closest && e.target.closest('.slide'))) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        this.openTextLinkFromSelectionOrAnchor(true);
+                        return;
+                    }
+                }
+
                 if (e.key === 'Escape') {
+                    if (this.linkPopoverOpen) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        this.closeLinkPopover(true);
+                        return;
+                    }
                     if (this.activeImg) {
                         e.preventDefault();
                         e.stopImmediatePropagation();
@@ -1218,10 +1661,26 @@
                 });
             });
 
-            // Prevent anchor navigation when editing text inside a link
+            // Prevent anchor navigation when editing text inside a link;
+            // in view mode, support #slide-N internal jumps smoothly.
             document.addEventListener('click', (e) => {
-                if (!this.isEditing) return;
                 const link = e.target && e.target.closest ? e.target.closest('.slide a') : null;
+                if (!this.isEditing) {
+                    if (link && !link.closest('[data-dde-ui="true"]')) {
+                        const rawHref = (link.getAttribute('href') || '').trim();
+                        const slideMatch = rawHref.match(/^#slide-(\d+)$/i);
+                        if (slideMatch) {
+                            const idx = parseInt(slideMatch[1], 10) - 1;
+                            const dots = document.querySelectorAll('#ctrlDots .ctrl-dot');
+                            if (dots[idx]) {
+                                e.preventDefault();
+                                dots[idx].click();
+                            }
+                        }
+                    }
+                    return;
+                }
+
                 if (link && !link.closest('[data-dde-ui="true"]')) {
                     e.preventDefault();
                 }
@@ -1230,10 +1689,30 @@
                 if (this.activeImg && !e.target.closest('#ddePhotoPanel') && !e.target.closest('.slide img')) {
                     this.closePhotoStudio();
                 }
+
+                // Close Link Popover when clicking outside popover and toolbar link button
+                // (in pill mode, allow clicks inside contenteditable so selectionchange can update it)
+                if (this.linkPopoverOpen && !e.target.closest('#ddeLinkPopover') && !e.target.closest('[data-act="link"]')) {
+                    if (this.linkPopoverMode === 'form' || !e.target.closest('.slide [contenteditable="true"]')) {
+                        this.closeLinkPopover(false);
+                    }
+                }
             }, true);
+
+            // Detect text selection or cursor inside an existing link to show floating link pill
+            document.addEventListener('selectionchange', () => {
+                if (!this.isEditing) return;
+                // Don't react while user is typing in the URL popover itself
+                if (document.activeElement === this.textLinkInput) return;
+                clearTimeout(this.selectionTimer);
+                this.selectionTimer = setTimeout(() => this.handleSelectionChange(), 90);
+            });
 
             // Reposition hover/selected frame on resize or slide switch
             const syncFrame = () => {
+                if (this.linkPopoverOpen && this.savedLinkEditable && !this.isElementInActiveSlide(this.savedLinkEditable)) {
+                    this.closeLinkPopover(false);
+                }
                 if (this.activeImg) {
                     if (!this.isElementInActiveSlide(this.activeImg)) {
                         this.closePhotoStudio();
@@ -1270,7 +1749,9 @@
                     if (!this.isEditing) return;
                     this.hoveredImg = img;
                     if (this.activeImg !== img) {
-                        this.hoverPill.textContent = I18N.hoverPhoto;
+                        const hasLink = Boolean(this.getImageLinkWrapper(img));
+                        this.hoverPill.textContent = hasLink ? I18N.hoverPhotoLinked : I18N.hoverPhoto;
+                        this.hoverFrame.classList.toggle('has-link', hasLink);
                         this.positionHoverFrame(img, false);
                     }
                 });
@@ -1326,8 +1807,15 @@
             });
         }
 
+        getImageLinkWrapper(img) {
+            if (!img || !img.parentElement) return null;
+            return img.parentElement.classList.contains('dde-img-link') ? img.parentElement : null;
+        }
+
         getImageDropTarget(img) {
-            const parent = img.parentElement;
+            if (!img) return img;
+            const linkWrap = this.getImageLinkWrapper(img);
+            const parent = linkWrap ? linkWrap.parentElement : img.parentElement;
             if (!parent) return img;
             const wrapperClasses = [
                 's1-right', 's2-photo-wrap', 's3-bts-frame', 's4-photo-thumb',
@@ -1338,6 +1826,66 @@
                 return parent;
             }
             return img;
+        }
+
+        applyImageLink(img, url) {
+            if (!img) return;
+            const existing = this.getImageLinkWrapper(img);
+            const cleanUrl = String(url || '').trim();
+            if (!cleanUrl) {
+                if (existing && existing.parentNode) {
+                    existing.parentNode.insertBefore(img, existing);
+                    existing.remove();
+                }
+                return;
+            }
+            let a = existing;
+            if (!a) {
+                a = document.createElement('a');
+                a.className = 'dde-img-link';
+                const target = this.getImageDropTarget(img);
+                if (target === img) {
+                    a.classList.add('dde-img-link--inline');
+                    a.setAttribute('style', 'display:inline-block;line-height:0;text-decoration:none;color:inherit;position:relative;');
+                } else if (target.classList.contains('s6-still-box--anim')) {
+                    a.setAttribute('style', 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-decoration:none;color:inherit;position:relative;overflow:hidden;');
+                } else {
+                    a.setAttribute('style', 'display:block;width:100%;height:100%;text-decoration:none;color:inherit;position:relative;overflow:hidden;');
+                }
+                if (img.parentNode) {
+                    img.parentNode.insertBefore(a, img);
+                    a.appendChild(img);
+                }
+            }
+            applyAnchorHref(a, cleanUrl);
+        }
+
+        syncPhotoLinkUI(img) {
+            const wrap = this.getImageLinkWrapper(img);
+            const href = wrap ? (wrap.getAttribute('href') || '') : '';
+            this.photoLinkInput.value = href;
+            if (href) {
+                this.photoLinkActions.hidden = false;
+                this.photoLinkOpen.setAttribute('href', href);
+            } else {
+                this.photoLinkActions.hidden = true;
+                this.photoLinkOpen.setAttribute('href', '#');
+            }
+            this.hoverFrame.classList.toggle('has-link', Boolean(href));
+        }
+
+        submitActivePhotoLink() {
+            if (!this.activeImg) return;
+            const res = normalizeUrl(this.photoLinkInput.value);
+            if (!res.ok) {
+                this.showToast(I18N.toastInvalidUrl);
+                return;
+            }
+            this.applyImageLink(this.activeImg, res.url);
+            this.syncPhotoLinkUI(this.activeImg);
+            this.recordImageState(this.activeImg);
+            this.persistToStorage();
+            this.showToast(res.url ? I18N.toastLinkApplied : I18N.toastLinkRemoved);
         }
 
         ensureContainerClips(img) {
@@ -1360,12 +1908,13 @@
         }
 
         hideHoverFrame() {
-            this.hoverFrame.classList.remove('show', 'drag-over', 'selected');
+            this.hoverFrame.classList.remove('show', 'drag-over', 'selected', 'has-link');
         }
 
         openPhotoStudio(img) {
             if (!img) return;
             if (!this.isEditing) this.setEditMode(true, true);
+            this.closeLinkPopover(false);
 
             if (this.activeImg) {
                 this.activeImg.classList.remove('dde-img-selected');
@@ -1387,6 +1936,7 @@
             this.valY.textContent = `${pos.y}%`;
             this.valZoom.textContent = `${zoom}%`;
             this.syncFitButtons(fit);
+            this.syncPhotoLinkUI(img);
 
             this.positionHoverFrame(img, true);
             this.positionPhotoPanel(img);
@@ -1493,6 +2043,7 @@
             this.activeImg.style.objectFit = init.objectFit;
             this.activeImg.style.transform = init.transform;
             this.activeImg.style.transformOrigin = init.transformOrigin;
+            this.applyImageLink(this.activeImg, init.href || '');
 
             delete this.state.images[id];
             this.persistToStorage();
@@ -1500,6 +2051,267 @@
             // Refresh Photo Studio controls to match restored defaults
             this.openPhotoStudio(this.activeImg);
             this.showToast(I18N.toastResetPhoto);
+        }
+
+        /* ==================================================================
+           TEXT HYPERLINK POPOVER & SELECTION ACTIONS
+           ================================================================== */
+        inspectCurrentTextSelection() {
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0) return null;
+            const range = sel.getRangeAt(0);
+            const common = range.commonAncestorContainer;
+            const el = common.nodeType === 1 ? common : common.parentElement;
+            if (!el || el.closest('[data-dde-ui="true"]')) return null;
+
+            const editable = el.closest('.slide [contenteditable="true"]');
+            if (!editable) return null;
+
+            const anchor = el.closest('.slide a');
+            const isCollapsed = range.collapsed;
+            const hasText = !isCollapsed && range.toString().trim().length > 0;
+
+            if (anchor) {
+                const isStructural = anchor === editable || !editable.contains(anchor) || Boolean(anchor.dataset.ddeLinkId);
+                return { editable, range, anchor, isStructural, hasText };
+            }
+            if (hasText) {
+                return { editable, range, anchor: null, isStructural: false, hasText: true };
+            }
+            return null;
+        }
+
+        handleSelectionChange() {
+            if (this.linkPopoverOpen && this.linkPopoverMode === 'form') return;
+            const info = this.inspectCurrentTextSelection();
+            if (!info) {
+                if (this.linkPopoverOpen && this.linkPopoverMode === 'pill') {
+                    this.closeLinkPopover(false);
+                }
+                return;
+            }
+            this.captureLinkTarget(info);
+            this.showLinkPopoverPill();
+        }
+
+        captureLinkTarget(info) {
+            this.savedLinkEditable = info.editable;
+            this.savedLinkRange = info.range.cloneRange();
+            this.savedLinkAnchor = info.anchor || null;
+            this.savedLinkIsStructural = Boolean(info.isStructural);
+        }
+
+        openTextLinkFromSelectionOrAnchor(showToastIfEmpty) {
+            const info = this.inspectCurrentTextSelection();
+            if (!info) {
+                if (showToastIfEmpty) this.showToast(I18N.toastSelectTextFirst);
+                return;
+            }
+            this.closePhotoStudio();
+            this.captureLinkTarget(info);
+            this.showLinkPopoverForm();
+        }
+
+        getLinkAnchorRect() {
+            if (this.savedLinkRange) {
+                const rect = this.savedLinkRange.getBoundingClientRect();
+                if (rect && (rect.width > 0 || rect.height > 0)) return rect;
+            }
+            if (this.savedLinkAnchor) {
+                return this.savedLinkAnchor.getBoundingClientRect();
+            }
+            if (this.savedLinkEditable) {
+                return this.savedLinkEditable.getBoundingClientRect();
+            }
+            return null;
+        }
+
+        positionLinkPopover() {
+            const rect = this.getLinkAnchorRect();
+            if (!rect) return;
+            const pw = this.linkPop.offsetWidth || 320;
+            const ph = this.linkPop.offsetHeight || 42;
+            const margin = 12;
+            const topSafe = 68;
+            const bottomSafe = 74;
+
+            let left = rect.left + (rect.width - pw) / 2;
+            left = clamp(left, margin, Math.max(margin, window.innerWidth - pw - margin));
+
+            let top = rect.top - ph - 10;
+            if (top < topSafe) {
+                top = rect.bottom + 10;
+            }
+            top = clamp(top, topSafe, Math.max(topSafe, window.innerHeight - ph - bottomSafe));
+
+            this.linkPop.style.left = `${Math.round(left)}px`;
+            this.linkPop.style.top = `${Math.round(top)}px`;
+        }
+
+        showLinkPopoverPill() {
+            const anchor = this.savedLinkAnchor;
+            this.linkPopoverMode = 'pill';
+            this.lpForm.hidden = true;
+            this.lpPill.hidden = false;
+
+            if (anchor) {
+                const href = anchor.getAttribute('href') || '';
+                this.lpPreview.textContent = href.replace(/^https?:\/\//i, '');
+                this.lpPreview.hidden = !href;
+                this.lpTriggerBtn.textContent = `🔗 ${I18N.pillEditLink}`;
+                this.lpPillOpen.setAttribute('href', href || '#');
+                this.lpPillOpen.hidden = !href;
+                this.lpPillRemove.textContent = this.savedLinkIsStructural ? I18N.btnResetLink : I18N.btnRemoveLink;
+                this.lpPillRemove.hidden = false;
+            } else {
+                this.lpPreview.hidden = true;
+                this.lpTriggerBtn.textContent = `🔗 ${I18N.pillAddLink}`;
+                this.lpPillOpen.hidden = true;
+                this.lpPillRemove.hidden = true;
+            }
+
+            this.linkPop.classList.add('open');
+            this.linkPopoverOpen = true;
+            this.positionLinkPopover();
+        }
+
+        showLinkPopoverForm() {
+            const anchor = this.savedLinkAnchor;
+            const href = anchor ? (anchor.getAttribute('href') || '') : '';
+            this.linkPopoverMode = 'form';
+            this.lpPill.hidden = true;
+            this.lpForm.hidden = false;
+
+            this.textLinkInput.value = href;
+            this.lpOpenBtn.setAttribute('href', href || '#');
+            this.lpOpenBtn.hidden = !href;
+            this.lpRemoveBtn.textContent = this.savedLinkIsStructural ? I18N.btnResetLink : I18N.btnRemoveLink;
+            this.lpRemoveBtn.hidden = !anchor;
+
+            this.linkPop.classList.add('open');
+            this.linkPopoverOpen = true;
+            this.positionLinkPopover();
+
+            setTimeout(() => {
+                this.textLinkInput.focus();
+                this.textLinkInput.select();
+            }, 0);
+        }
+
+        closeLinkPopover(restoreFocus) {
+            this.linkPop.classList.remove('open');
+            this.linkPopoverOpen = false;
+            if (restoreFocus && this.savedLinkEditable && this.isEditing) {
+                this.savedLinkEditable.focus({ preventScroll: true });
+            }
+        }
+
+        submitTextLink() {
+            const res = normalizeUrl(this.textLinkInput.value);
+            if (!res.ok) {
+                this.showToast(I18N.toastInvalidUrl);
+                return;
+            }
+            if (!res.url) {
+                this.removeTextLink();
+                return;
+            }
+
+            const editable = this.savedLinkEditable;
+            const anchor = this.savedLinkAnchor;
+
+            if (anchor) {
+                applyAnchorHref(anchor, res.url);
+                if (this.savedLinkIsStructural && anchor.dataset.ddeLinkId) {
+                    const id = anchor.dataset.ddeLinkId;
+                    const init = this.initialLinks[id];
+                    if (init && init.href === res.url) {
+                        delete this.state.links[id];
+                    } else {
+                        this.state.links[id] = res.url;
+                    }
+                    this.persistToStorage();
+                } else if (editable) {
+                    this.scheduleTextSave(editable);
+                    this.persistToStorage();
+                }
+                this.showToast(I18N.toastLinkApplied);
+                this.closeLinkPopover(true);
+                return;
+            }
+
+            const range = this.savedLinkRange;
+            if (!editable || !range || range.collapsed || !editable.contains(range.commonAncestorContainer)) {
+                this.showToast(I18N.toastSelectTextFirst);
+                this.closeLinkPopover(false);
+                return;
+            }
+
+            const a = document.createElement('a');
+            a.className = 'dde-text-link';
+            a.setAttribute('style', 'color:inherit;text-decoration:underline;text-decoration-color:#C4924A;text-underline-offset:3px;');
+            applyAnchorHref(a, res.url);
+
+            const frag = range.extractContents();
+            // Avoid nested <a> tags inside extracted fragment
+            frag.querySelectorAll('a').forEach((inner) => {
+                while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
+                inner.remove();
+            });
+            a.appendChild(frag);
+            range.insertNode(a);
+
+            this.scheduleTextSave(editable);
+            this.persistToStorage();
+            this.showToast(I18N.toastLinkApplied);
+            this.closeLinkPopover(false);
+
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+        }
+
+        removeTextLink() {
+            const anchor = this.savedLinkAnchor;
+            const editable = this.savedLinkEditable;
+            if (!anchor) {
+                this.closeLinkPopover(true);
+                return;
+            }
+
+            if (this.savedLinkIsStructural && anchor.dataset.ddeLinkId) {
+                const id = anchor.dataset.ddeLinkId;
+                const init = this.initialLinks[id];
+                if (init) {
+                    if (init.href) anchor.setAttribute('href', init.href);
+                    else anchor.removeAttribute('href');
+                    if (init.target) anchor.setAttribute('target', init.target);
+                    else anchor.removeAttribute('target');
+                    if (init.rel) anchor.setAttribute('rel', init.rel);
+                    else anchor.removeAttribute('rel');
+                    anchor.removeAttribute('title');
+                }
+                delete this.state.links[id];
+                this.persistToStorage();
+                this.showToast(I18N.toastLinkReset);
+                this.closeLinkPopover(true);
+                return;
+            }
+
+            // Unwrap inline user-created anchor
+            const parent = anchor.parentNode;
+            if (parent) {
+                while (anchor.firstChild) {
+                    parent.insertBefore(anchor.firstChild, anchor);
+                }
+                anchor.remove();
+            }
+            if (editable) {
+                this.scheduleTextSave(editable);
+                this.persistToStorage();
+            }
+            this.savedLinkAnchor = null;
+            this.showToast(I18N.toastLinkRemoved);
+            this.closeLinkPopover(true);
         }
 
         /* ==================================================================
@@ -1513,7 +2325,7 @@
             } catch (_) {
                 // Ignore storage errors
             }
-            this.state = { texts: {}, images: {} };
+            this.state = { texts: {}, images: {}, links: {} };
 
             this.editableNodes.forEach((el) => {
                 const id = el.dataset.ddeTextId;
@@ -1531,9 +2343,24 @@
                 img.style.objectFit = init.objectFit;
                 img.style.transform = init.transform;
                 img.style.transformOrigin = init.transformOrigin;
+                this.applyImageLink(img, init.href || '');
+            });
+
+            this.linkNodes.forEach((a) => {
+                const id = a.dataset.ddeLinkId;
+                const init = this.initialLinks[id];
+                if (!init) return;
+                if (init.href) a.setAttribute('href', init.href);
+                else a.removeAttribute('href');
+                if (init.target) a.setAttribute('target', init.target);
+                else a.removeAttribute('target');
+                if (init.rel) a.setAttribute('rel', init.rel);
+                else a.removeAttribute('rel');
+                a.removeAttribute('title');
             });
 
             this.closePhotoStudio();
+            this.closeLinkPopover(false);
             this.showToast(I18N.toastResetAll);
         }
 
@@ -1544,8 +2371,8 @@
             // Clone entire document cleanly without disrupting active session
             const clone = document.documentElement.cloneNode(true);
 
-            // 1. Remove all editor-injected UI elements and styles
-            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput').forEach((node) => {
+            // 1. Remove all editor-injected UI elements, styles, and browser-extension artifacts
+            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeLinkPopover, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput, grammarly-extension, grammarly-desktop-integration, grammarly-popups, #aiFabShadowRoot').forEach((node) => {
                 node.remove();
             });
 
@@ -1555,11 +2382,12 @@
                 cloneBody.classList.remove('dde-editing', 'editing-mode', 'no-hud');
             }
 
-            // 3. Remove contenteditable, spellcheck, and editor data attributes while preserving edited content & image styles
+            // 3. Remove contenteditable, spellcheck, and editor data attributes while preserving edited content, links & image styles
             clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
             clone.querySelectorAll('[spellcheck]').forEach((el) => el.removeAttribute('spellcheck'));
             clone.querySelectorAll('[data-dde-text-id]').forEach((el) => el.removeAttribute('data-dde-text-id'));
             clone.querySelectorAll('[data-dde-img-id]').forEach((el) => el.removeAttribute('data-dde-img-id'));
+            clone.querySelectorAll('[data-dde-link-id]').forEach((el) => el.removeAttribute('data-dde-link-id'));
             clone.querySelectorAll('.dde-img-selected').forEach((el) => el.classList.remove('dde-img-selected'));
 
             // 4. Reset overview overlay & set Slide 1 as initial active slide

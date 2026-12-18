@@ -18,8 +18,9 @@
     const I18N = IS_EN ? {
         hudEdit: '✎ Edit Mode (E)',
         hudDone: '✓ Done Editing (E)',
-        toolbarStatus: 'EDIT MODE · Click text to edit · Select text or click photo to add link',
+        toolbarStatus: 'EDIT MODE · Click text to edit · Link, Font & Photo tools',
         btnLink: 'Link (⌘K)',
+        btnFont: 'Fonts',
         btnSaveHtml: 'Save HTML',
         btnPrintPdf: 'Print PDF',
         btnResetAll: 'Reset All',
@@ -44,11 +45,39 @@
         btnOpenLink: 'Open link',
         pillAddLink: 'Add Link',
         pillEditLink: 'Edit Link',
+        pillFont: 'Change font',
+        fontStudioTitle: 'Font Studio',
+        fontStudioSub: 'Global deck typography & selected text',
+        fontTabGlobal: 'Whole Deck',
+        fontTabSelection: 'Selected Text',
+        fontPresetsLabel: 'Quick Pairings',
+        fontRolesLabel: 'Customize by Role',
+        fontRoleSerif: 'Display Serif',
+        fontRoleHeading: 'Headings',
+        fontRoleBody: 'Body Copy',
+        fontRoleMono: 'Labels / Mono',
+        fontCustomLabel: 'Custom Local Font (Optional)',
+        fontCustomPlaceholder: 'e.g. BiauKai, Helvetica Neue',
+        fontApply: 'Apply',
+        fontResetGlobal: 'Reset Deck Fonts',
+        fontResetBlock: 'Reset This Text',
+        fontTargetNone: 'Click or highlight any text on a slide first.',
+        fontTargetBlock: 'Editing block:',
+        fontTargetSpan: 'Editing selection:',
+        fontSelectLabel: 'Font Family',
+        fontGroupDefault: 'Default',
+        fontGroupLocal: 'Built-in / Offline-Safe',
+        fontGroupWeb: 'Google Fonts (Online)',
+        toastFontApplied: 'Font updated.',
+        toastFontReset: 'Font restored to default.',
+        toastFontPresetApplied: 'Font pairing applied to whole deck.',
+        toastFontCustomEmpty: 'Please enter a font name.',
+        toastSelectTextForFont: 'Click or select text on a slide first.',
         btnResetPhoto: 'Reset Photo',
         btnClose: 'Done',
-        confirmResetAll: 'Reset all text edits, links, and replaced photos back to default? This clears saved browser edits for this deck.',
-        toastSavedHtml: 'Clean HTML downloaded with all text, link & photo edits.',
-        toastResetAll: 'Restored all text, links, and photos to default.',
+        confirmResetAll: 'Reset all text edits, fonts, links, and replaced photos back to default? This clears saved browser edits for this deck.',
+        toastSavedHtml: 'Clean HTML downloaded with all text, font, link & photo edits.',
+        toastResetAll: 'Restored all text, fonts, links, and photos to default.',
         toastResetPhoto: 'Photo restored to default.',
         toastPhotoApplied: 'Photo updated and optimized.',
         toastLinkApplied: 'Hyperlink applied.',
@@ -64,8 +93,9 @@
     } : {
         hudEdit: '✎ 編輯文字與照片 (E)',
         hudDone: '✓ 完成編輯 (E)',
-        toolbarStatus: '編輯模式 · 點文字修改 · 選取文字或點照片可加超連結',
+        toolbarStatus: '編輯模式 · 點文字修改 · 支援超連結、字體與照片編輯',
         btnLink: '超連結 (⌘K)',
+        btnFont: '字體',
         btnSaveHtml: '儲存修改版 HTML',
         btnPrintPdf: '匯出 PDF',
         btnResetAll: '還原全部預設',
@@ -90,11 +120,39 @@
         btnOpenLink: '開啟連結',
         pillAddLink: '加入超連結',
         pillEditLink: '編輯連結',
+        pillFont: '更改字體',
+        fontStudioTitle: 'Font Studio 字體編輯',
+        fontStudioSub: '整份簡報風格或單一文字字體',
+        fontTabGlobal: '整份簡報',
+        fontTabSelection: '單一文字',
+        fontPresetsLabel: '一鍵字體風格組合',
+        fontRolesLabel: '分區細部調整',
+        fontRoleSerif: '主標襯線（Serif）',
+        fontRoleHeading: '副標／標題（Heading）',
+        fontRoleBody: '內文（Body）',
+        fontRoleMono: '標籤／數字（Mono）',
+        fontCustomLabel: '自訂電腦本機字體（選填）',
+        fontCustomPlaceholder: '例如：BiauKai、GenSenRounded TW',
+        fontApply: '套用',
+        fontResetGlobal: '還原預設字體',
+        fontResetBlock: '還原此段字體',
+        fontTargetNone: '請先點擊或反白選取簡報上的任一段文字。',
+        fontTargetBlock: '目前套用區塊：',
+        fontTargetSpan: '目前套用反白文字：',
+        fontSelectLabel: '選擇字體',
+        fontGroupDefault: '預設',
+        fontGroupLocal: '內建／離線可用',
+        fontGroupWeb: 'Google 雲端字體（需連線）',
+        toastFontApplied: '已套用新字體。',
+        toastFontReset: '已還原為預設字體。',
+        toastFontPresetApplied: '已套用整份簡報字體風格。',
+        toastFontCustomEmpty: '請輸入要套用的字體名稱。',
+        toastSelectTextForFont: '請先點擊或反白選取簡報上的文字。',
         btnResetPhoto: '還原此張照片',
         btnClose: '完成',
-        confirmResetAll: '確定要還原所有文字修改、超連結與照片替換嗎？這將清除此版本在瀏覽器中的暫存變更。',
-        toastSavedHtml: '已打包下載乾淨的修改版 HTML（含所有文字、超連結與照片變更）。',
-        toastResetAll: '已還原全部文字、超連結與照片為初始預設。',
+        confirmResetAll: '確定要還原所有文字修改、字體、超連結與照片替換嗎？這將清除此版本在瀏覽器中的暫存變更。',
+        toastSavedHtml: '已打包下載乾淨的修改版 HTML（含文字、字體、超連結與照片變更）。',
+        toastResetAll: '已還原全部文字、字體、超連結與照片為初始預設。',
         toastResetPhoto: '已還原此張照片為預設狀態。',
         toastPhotoApplied: '照片已最佳化並套用。',
         toastLinkApplied: '已套用超連結。',
@@ -108,6 +166,67 @@
         toastInvalidImage: '請選擇或拖放有效的圖片檔案。',
         exportFilename: 'Debbie_Yang_Personal_Card_Deck_ZH_Edited.html'
     };
+
+    const FONT_OPTIONS = [
+        { key: 'default', group: 'default', zh: '預設（保留原版）', en: 'Default (Original)', stack: '' },
+        // Built-in / Offline-Safe
+        { key: 'noto-sans-tc', group: 'local', zh: '思源黑體 Noto Sans TC', en: 'Noto Sans TC', stack: "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" },
+        { key: 'noto-serif-tc', group: 'local', zh: '思源宋體 Noto Serif TC', en: 'Noto Serif TC', stack: "'Noto Serif TC', 'Songti TC', 'PMingLiU', serif" },
+        { key: 'pingfang-tc', group: 'local', zh: '蘋方黑體 PingFang TC', en: 'PingFang TC (macOS)', stack: "'PingFang TC', 'Noto Sans TC', -apple-system, sans-serif" },
+        { key: 'songti-tc', group: 'local', zh: '宋體 Songti TC', en: 'Songti TC (macOS)', stack: "'Songti TC', 'Noto Serif TC', 'STSong', Georgia, serif" },
+        { key: 'kaiti-tc', group: 'local', zh: '楷體／標楷 Kaiti TC', en: 'Kaiti TC / BiauKai', stack: "'Kaiti TC', 'BiauKai', 'DFKai-SB', 'STKaiti', serif" },
+        { key: 'heiti-tc', group: 'local', zh: '黑體 Heiti TC', en: 'Heiti TC', stack: "'Heiti TC', 'STHeiti', 'Noto Sans TC', sans-serif" },
+        { key: 'instrument-serif', group: 'local', zh: 'Instrument Serif（電影襯線）', en: 'Instrument Serif (Display)', stack: "'Instrument Serif', 'Songti TC', 'Noto Serif TC', Georgia, serif" },
+        { key: 'bricolage', group: 'local', zh: 'Bricolage Grotesque（標題無襯線）', en: 'Bricolage Grotesque (Heading)', stack: "'Bricolage Grotesque', 'PingFang TC', 'Noto Sans TC', sans-serif" },
+        { key: 'instrument-sans', group: 'local', zh: 'Instrument Sans（俐落無襯線）', en: 'Instrument Sans (Body)', stack: "'Instrument Sans', 'PingFang TC', 'Noto Sans TC', sans-serif" },
+        { key: 'ibm-plex-mono', group: 'local', zh: 'IBM Plex Mono（等寬）', en: 'IBM Plex Mono (Mono)', stack: "'IBM Plex Mono', 'PingFang TC', ui-monospace, monospace" },
+        // Google Fonts (loaded lazily on demand)
+        { key: 'lxgw-wenkai', group: 'web', zh: '霞鶩文楷 LXGW WenKai TC', en: 'LXGW WenKai TC (Calligraphic)', stack: "'LXGW WenKai TC', 'Kaiti TC', 'Noto Serif TC', serif", google: 'LXGW+WenKai+TC:wght@400;700' },
+        { key: 'chocolate-sans', group: 'web', zh: '巧克力古典黑體 Chocolate Sans', en: 'Chocolate Classical Sans', stack: "'Chocolate Classical Sans', 'PingFang TC', 'Noto Sans TC', sans-serif", google: 'Chocolate+Classical+Sans' },
+        { key: 'cactus-serif', group: 'web', zh: '仙人掌古典明體 Cactus Serif', en: 'Cactus Classical Serif', stack: "'Cactus Classical Serif', 'Songti TC', 'Noto Serif TC', serif", google: 'Cactus+Classical+Serif' },
+        { key: 'zen-maru', group: 'web', zh: '圓體 Zen Maru Gothic', en: 'Zen Maru Gothic (Rounded)', stack: "'Zen Maru Gothic', 'PingFang TC', 'Noto Sans TC', sans-serif", google: 'Zen+Maru+Gothic:wght@400;500;700' },
+        { key: 'playfair', group: 'web', zh: 'Playfair Display（英文經典襯線）', en: 'Playfair Display (Editorial Serif)', stack: "'Playfair Display', 'Noto Serif TC', 'Songti TC', Georgia, serif", google: 'Playfair+Display:ital,wght@0,400;0,600;0,700;1,400' },
+        { key: 'cormorant', group: 'web', zh: 'Cormorant Garamond（英文優雅襯線）', en: 'Cormorant Garamond (Serif)', stack: "'Cormorant Garamond', 'Noto Serif TC', 'Songti TC', Georgia, serif", google: 'Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400' },
+        { key: 'inter', group: 'web', zh: 'Inter（英文現代無襯線）', en: 'Inter (Modern Sans)', stack: "'Inter', 'PingFang TC', 'Noto Sans TC', sans-serif", google: 'Inter:wght@400;500;600;700' },
+        { key: 'space-grotesk', group: 'web', zh: 'Space Grotesk（英文幾何無襯線）', en: 'Space Grotesk (Geometric)', stack: "'Space Grotesk', 'PingFang TC', 'Noto Sans TC', sans-serif", google: 'Space+Grotesk:wght@400;500;700' }
+    ];
+
+    const FONT_MAP = Object.fromEntries(FONT_OPTIONS.map((f) => [f.key, f]));
+
+    const FONT_PRESETS = [
+        {
+            key: 'default',
+            zh: '預設電影誌',
+            en: 'Default Cinema',
+            subZh: '原版襯線 × 俐落黑體',
+            subEn: 'Instrument Serif × Sans',
+            roles: { serif: 'default', heading: 'default', body: 'default', mono: 'default' }
+        },
+        {
+            key: 'modern-sans',
+            zh: '現代極簡黑體',
+            en: 'Modern Sans',
+            subZh: '思源黑體 × Inter',
+            subEn: 'Inter × Noto Sans TC',
+            roles: { serif: 'noto-sans-tc', heading: 'noto-sans-tc', body: 'inter', mono: 'ibm-plex-mono' }
+        },
+        {
+            key: 'classic-serif',
+            zh: '典雅書卷明體',
+            en: 'Classic Editorial',
+            subZh: '古典明體 × Playfair',
+            subEn: 'Playfair × Cactus Serif',
+            roles: { serif: 'playfair', heading: 'cactus-serif', body: 'noto-serif-tc', mono: 'ibm-plex-mono' }
+        },
+        {
+            key: 'warm-literary',
+            zh: '溫潤藝文手寫感',
+            en: 'Warm Literary',
+            subZh: '霞鶩文楷 × 圓體',
+            subEn: 'WenKai × Zen Maru',
+            roles: { serif: 'lxgw-wenkai', heading: 'lxgw-wenkai', body: 'zen-maru', mono: 'ibm-plex-mono' }
+        }
+    ];
 
     const EDITABLE_SELECTORS = [
         'h1', 'h2', 'h3', 'h4', 'p', 'li', 'blockquote',
@@ -795,6 +914,165 @@
             }
         }
 
+        /* Font Studio Floating Panel */
+        .dde-font-panel {
+            position: fixed;
+            top: 68px;
+            right: 22px;
+            z-index: 10062;
+            width: 344px;
+            max-height: calc(100vh - 140px);
+            display: flex;
+            flex-direction: column;
+            background: rgba(20, 21, 25, 0.95);
+            border: 1px solid rgba(196, 146, 74, 0.54);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            color: #F2EFE9;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-6px) scale(0.97);
+            transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s ease;
+        }
+        .dde-font-panel.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+        .dde-fp-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid rgba(242, 239, 233, 0.12);
+            flex-shrink: 0;
+        }
+        .dde-fp-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #9CA1A9;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 8px;
+            cursor: pointer;
+            transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+        .dde-fp-tab:hover {
+            color: #F2EFE9;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .dde-fp-tab.active {
+            color: #F8DFB4;
+            border-bottom-color: #D7A863;
+            background: rgba(196, 146, 74, 0.10);
+        }
+        .dde-fp-body {
+            padding: 14px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+        }
+        .dde-fp-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+        .dde-fp-pane[hidden] {
+            display: none;
+        }
+        .dde-fp-section-label {
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #D7A863;
+            margin-bottom: 2px;
+        }
+        .dde-fp-presets {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .dde-fp-preset-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            padding: 9px 10px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(242, 239, 233, 0.16);
+            color: #F2EFE9;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .dde-fp-preset-btn:hover {
+            border-color: rgba(215, 168, 99, 0.72);
+            background: rgba(196, 146, 74, 0.12);
+        }
+        .dde-fp-preset-btn.active {
+            border-color: #D7A863;
+            background: rgba(196, 146, 74, 0.22);
+        }
+        .dde-fp-preset-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #F7EFE2;
+        }
+        .dde-fp-preset-sub {
+            font-size: 10.5px;
+            color: #A5AAB2;
+            line-height: 1.3;
+        }
+        .dde-fp-role-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .dde-fp-role-row label {
+            font-size: 12px;
+            color: #D4CFC6;
+        }
+        .dde-fp-select {
+            width: 100%;
+            background: rgba(10, 11, 14, 0.88);
+            border: 1px solid rgba(242, 239, 233, 0.22);
+            color: #F2EFE9;
+            font-family: inherit;
+            font-size: 12.5px;
+            padding: 7px 10px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.16s ease;
+        }
+        .dde-fp-select:focus,
+        .dde-fp-select:hover {
+            border-color: #D7A863;
+        }
+        .dde-fp-select option,
+        .dde-fp-select optgroup {
+            background: #141519;
+            color: #F2EFE9;
+        }
+        .dde-fp-target-box {
+            padding: 9px 11px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(242, 239, 233, 0.14);
+            font-size: 12px;
+            color: #B9B4AB;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .dde-fp-target-box strong {
+            color: #F8DFB4;
+            font-weight: 600;
+        }
+
         /* Editor Toast */
         .dde-toast {
             position: fixed;
@@ -826,6 +1104,7 @@
             [data-dde-ui="true"],
             .dde-toolbar,
             .dde-photo-panel,
+            .dde-font-panel,
             .dde-link-popover,
             .dde-hover-frame,
             .dde-toast,
@@ -842,6 +1121,7 @@
         body.no-hud [data-dde-ui="true"],
         body.no-hud .dde-toolbar,
         body.no-hud .dde-photo-panel,
+        body.no-hud .dde-font-panel,
         body.no-hud .dde-link-popover,
         body.no-hud .dde-hover-frame,
         body.no-hud .dde-toast,
@@ -949,6 +1229,37 @@
         anchor.setAttribute('title', url);
     }
 
+    function ensureGoogleFontLoaded(key) {
+        const opt = FONT_MAP[key];
+        if (!opt || !opt.google) return;
+        const id = `dde-gf-${opt.key}`;
+        if (document.getElementById(id)) return;
+        const link = document.createElement('link');
+        link.id = id;
+        link.rel = 'stylesheet';
+        link.setAttribute('data-dde-font-link', 'true');
+        link.setAttribute('data-dde-font-key', opt.key);
+        link.href = `https://fonts.googleapis.com/css2?family=${opt.google}&display=swap`;
+        document.head.appendChild(link);
+    }
+
+    function sanitizeCustomFontName(raw) {
+        return String(raw || '').replace(/[;{}'"<>\\]/g, '').trim();
+    }
+
+    function resolveFontStack(keyOrCustom) {
+        if (!keyOrCustom || keyOrCustom === 'default') return '';
+        if (FONT_MAP[keyOrCustom]) {
+            ensureGoogleFontLoaded(keyOrCustom);
+            return FONT_MAP[keyOrCustom].stack;
+        }
+        if (String(keyOrCustom).startsWith('custom:')) {
+            const name = sanitizeCustomFontName(String(keyOrCustom).slice(7));
+            return name ? `'${name}', 'PingFang TC', 'Noto Sans TC', sans-serif` : '';
+        }
+        return '';
+    }
+
     function optimizeImageFile(file) {
         return new Promise((resolve, reject) => {
             if (!file || !file.type || !file.type.startsWith('image/')) {
@@ -1023,11 +1334,17 @@
             this.imageNodes = [];
             this.linkNodes = [];
             this.initialTexts = {};
+            this.initialTextFonts = {};
+            this.initialGlobalFonts = { serif: '', heading: '', body: '', mono: '' };
             this.initialImages = {};
             this.initialLinks = {};
-            this.state = { texts: {}, images: {}, links: {} };
+            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {} };
             this.activeImg = null;
             this.hoveredImg = null;
+            this.fontPanelOpen = false;
+            this.fontPanelTab = 'global';
+            this.savedFontEditable = null;
+            this.savedFontRange = null;
             this.linkPopoverOpen = false;
             this.linkPopoverMode = 'pill';
             this.savedLinkRange = null;
@@ -1081,7 +1398,15 @@
                 const id = `t-${idx}`;
                 el.dataset.ddeTextId = id;
                 this.initialTexts[id] = el.innerHTML;
+                this.initialTextFonts[id] = el.style.fontFamily || '';
             });
+
+            this.initialGlobalFonts = {
+                serif: stage.style.getPropertyValue('--font-serif').trim(),
+                heading: stage.style.getPropertyValue('--font-heading').trim(),
+                body: stage.style.getPropertyValue('--font-body').trim(),
+                mono: stage.style.getPropertyValue('--font-mono').trim()
+            };
 
             // Collect all slide images
             this.imageNodes = Array.from(stage.querySelectorAll('.slide img'));
@@ -1148,6 +1473,7 @@
                 </div>
                 <div class="dde-tb-actions">
                     <button type="button" class="dde-tb-btn" data-act="link">🔗 ${I18N.btnLink}</button>
+                    <button type="button" class="dde-tb-btn" data-act="font">Aa ${I18N.btnFont}</button>
                     <button type="button" class="dde-tb-btn dde-tb-btn--gold" data-act="save">${I18N.btnSaveHtml}</button>
                     <button type="button" class="dde-tb-btn" data-act="print">${I18N.btnPrintPdf}</button>
                     <button type="button" class="dde-tb-btn dde-tb-btn--danger" data-act="reset">${I18N.btnResetAll}</button>
@@ -1160,6 +1486,10 @@
             const tbLinkBtn = toolbar.querySelector('[data-act="link"]');
             tbLinkBtn.addEventListener('mousedown', (e) => e.preventDefault());
             tbLinkBtn.addEventListener('click', () => this.openTextLinkFromSelectionOrAnchor(true));
+            const tbFontBtn = toolbar.querySelector('[data-act="font"]');
+            tbFontBtn.addEventListener('mousedown', (e) => e.preventDefault());
+            tbFontBtn.addEventListener('click', () => this.toggleFontStudio());
+            this.tbFontBtn = tbFontBtn;
             toolbar.querySelector('[data-act="save"]').addEventListener('click', () => this.exportCleanHTML());
             toolbar.querySelector('[data-act="print"]').addEventListener('click', () => window.print());
             toolbar.querySelector('[data-act="reset"]').addEventListener('click', () => this.resetAll());
@@ -1338,9 +1668,156 @@
                 if (file) await this.replaceImageWithFile(this.activeImg, file);
             });
 
-            this.setupPanelDragging(panel.querySelector('#ddePanelDragHandle'));
+            this.setupPanelDragging(this.panel, panel.querySelector('#ddePanelDragHandle'));
 
-            // 6. Floating Text Link Popover (Pill trigger + URL form)
+            // 6. Font Studio Floating Panel
+            const buildFontOptionsHTML = () => {
+                const groups = [
+                    { key: 'default', label: I18N.fontGroupDefault },
+                    { key: 'local', label: I18N.fontGroupLocal },
+                    { key: 'web', label: I18N.fontGroupWeb }
+                ];
+                return groups.map((g) => {
+                    const opts = FONT_OPTIONS.filter((f) => f.group === g.key)
+                        .map((f) => `<option value="${f.key}">${IS_EN ? f.en : f.zh}</option>`)
+                        .join('');
+                    return g.key === 'default' ? opts : `<optgroup label="${g.label}">${opts}</optgroup>`;
+                }).join('');
+            };
+            const optionsHTML = buildFontOptionsHTML();
+
+            const presetsHTML = FONT_PRESETS.map((p) => `
+                <button type="button" class="dde-fp-preset-btn" data-preset="${p.key}">
+                    <span class="dde-fp-preset-name">${IS_EN ? p.en : p.zh}</span>
+                    <span class="dde-fp-preset-sub">${IS_EN ? p.subEn : p.subZh}</span>
+                </button>
+            `).join('');
+
+            const fontPanel = document.createElement('aside');
+            fontPanel.id = 'ddeFontPanel';
+            fontPanel.className = 'dde-font-panel';
+            fontPanel.setAttribute('data-dde-ui', 'true');
+            fontPanel.innerHTML = `
+                <div class="dde-pp-header" id="ddeFontDragHandle">
+                    <div class="dde-pp-title-wrap">
+                        <span class="dde-pp-title">${I18N.fontStudioTitle}</span>
+                        <span class="dde-pp-subtitle">${I18N.fontStudioSub}</span>
+                    </div>
+                    <button type="button" class="dde-pp-close" id="ddeFontClose" aria-label="Close">×</button>
+                </div>
+                <div class="dde-fp-tabs">
+                    <button type="button" class="dde-fp-tab active" data-fp-tab="global">${I18N.fontTabGlobal}</button>
+                    <button type="button" class="dde-fp-tab" data-fp-tab="selection">${I18N.fontTabSelection}</button>
+                </div>
+                <div class="dde-fp-body">
+                    <div class="dde-fp-pane" id="ddeFpGlobalPane">
+                        <div>
+                            <div class="dde-fp-section-label">${I18N.fontPresetsLabel}</div>
+                            <div class="dde-fp-presets">${presetsHTML}</div>
+                        </div>
+                        <div class="dde-pp-divider"></div>
+                        <div class="dde-fp-section-label">${I18N.fontRolesLabel}</div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontRoleSerif">${I18N.fontRoleSerif}</label>
+                            <select id="ddeFontRoleSerif" class="dde-fp-select" data-font-role="serif">${optionsHTML}</select>
+                        </div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontRoleHeading">${I18N.fontRoleHeading}</label>
+                            <select id="ddeFontRoleHeading" class="dde-fp-select" data-font-role="heading">${optionsHTML}</select>
+                        </div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontRoleBody">${I18N.fontRoleBody}</label>
+                            <select id="ddeFontRoleBody" class="dde-fp-select" data-font-role="body">${optionsHTML}</select>
+                        </div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontRoleMono">${I18N.fontRoleMono}</label>
+                            <select id="ddeFontRoleMono" class="dde-fp-select" data-font-role="mono">${optionsHTML}</select>
+                        </div>
+                        <div class="dde-pp-footer">
+                            <button type="button" class="dde-pp-reset-btn" id="ddeFontResetGlobalBtn">${I18N.fontResetGlobal}</button>
+                            <button type="button" class="dde-pp-done-btn" id="ddeFontDoneBtn1">${I18N.btnClose}</button>
+                        </div>
+                    </div>
+
+                    <div class="dde-fp-pane" id="ddeFpSelPane" hidden>
+                        <div class="dde-fp-target-box" id="ddeFpTargetBox">${I18N.fontTargetNone}</div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontSelSelect">${I18N.fontSelectLabel}</label>
+                            <select id="ddeFontSelSelect" class="dde-fp-select">${optionsHTML}</select>
+                        </div>
+                        <div class="dde-pp-divider"></div>
+                        <div class="dde-fp-role-row">
+                            <label for="ddeFontCustomInput">${I18N.fontCustomLabel}</label>
+                            <div class="dde-pp-link-row">
+                                <input id="ddeFontCustomInput" class="dde-pp-input" type="text" placeholder="${I18N.fontCustomPlaceholder}" autocomplete="off">
+                                <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeFontCustomApply">${I18N.fontApply}</button>
+                            </div>
+                        </div>
+                        <div class="dde-pp-footer">
+                            <button type="button" class="dde-pp-reset-btn" id="ddeFontResetBlockBtn">${I18N.fontResetBlock}</button>
+                            <button type="button" class="dde-pp-done-btn" id="ddeFontDoneBtn2">${I18N.btnClose}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(fontPanel);
+            this.fontPanel = fontPanel;
+            this.fpTabs = Array.from(fontPanel.querySelectorAll('.dde-fp-tab'));
+            this.fpGlobalPane = fontPanel.querySelector('#ddeFpGlobalPane');
+            this.fpSelPane = fontPanel.querySelector('#ddeFpSelPane');
+            this.fpPresetButtons = Array.from(fontPanel.querySelectorAll('.dde-fp-preset-btn'));
+            this.fpRoleSelects = {
+                serif: fontPanel.querySelector('#ddeFontRoleSerif'),
+                heading: fontPanel.querySelector('#ddeFontRoleHeading'),
+                body: fontPanel.querySelector('#ddeFontRoleBody'),
+                mono: fontPanel.querySelector('#ddeFontRoleMono')
+            };
+            this.fpTargetBox = fontPanel.querySelector('#ddeFpTargetBox');
+            this.fpSelSelect = fontPanel.querySelector('#ddeFontSelSelect');
+            this.fpCustomInput = fontPanel.querySelector('#ddeFontCustomInput');
+
+            // Preserve text selection when clicking panel buttons/tabs (allow input/select focus)
+            fontPanel.addEventListener('mousedown', (e) => {
+                const tag = (e.target.tagName || '').toUpperCase();
+                if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'OPTION') {
+                    e.preventDefault();
+                }
+            });
+            fontPanel.querySelector('#ddeFontClose').addEventListener('click', () => this.closeFontStudio());
+            fontPanel.querySelector('#ddeFontDoneBtn1').addEventListener('click', () => this.closeFontStudio());
+            fontPanel.querySelector('#ddeFontDoneBtn2').addEventListener('click', () => this.closeFontStudio());
+            fontPanel.querySelector('#ddeFontResetGlobalBtn').addEventListener('click', () => this.resetGlobalFonts());
+            fontPanel.querySelector('#ddeFontResetBlockBtn').addEventListener('click', () => this.resetSelectedTextFont());
+            fontPanel.querySelector('#ddeFontCustomApply').addEventListener('click', () => this.applyCustomSelectedFont());
+            this.fpCustomInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.applyCustomSelectedFont();
+                }
+            });
+
+            this.fpTabs.forEach((tab) => {
+                tab.addEventListener('click', () => this.switchFontTab(tab.dataset.fpTab));
+            });
+
+            this.fpPresetButtons.forEach((btn) => {
+                btn.addEventListener('click', () => this.applyFontPreset(btn.dataset.preset));
+            });
+
+            Object.entries(this.fpRoleSelects).forEach(([role, sel]) => {
+                sel.addEventListener('change', () => {
+                    this.setGlobalFontRole(role, sel.value, true);
+                });
+            });
+
+            this.fpSelSelect.addEventListener('change', () => {
+                this.applySelectedTextFont(this.fpSelSelect.value);
+            });
+
+            this.setupPanelDragging(this.fontPanel, fontPanel.querySelector('#ddeFontDragHandle'));
+
+            // 7. Floating Text Link Popover (Pill trigger + URL form)
             const linkPop = document.createElement('div');
             linkPop.id = 'ddeLinkPopover';
             linkPop.className = 'dde-link-popover';
@@ -1350,6 +1827,7 @@
                 <div class="dde-lp-pill" id="ddeLpPill">
                     <span class="dde-lp-preview" id="ddeLpPreview" hidden></span>
                     <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeLpTriggerBtn">🔗 ${I18N.pillAddLink}</button>
+                    <button type="button" class="dde-pp-mini-btn" id="ddeLpFontBtn" title="${I18N.pillFont}">Aa</button>
                     <a class="dde-pp-mini-btn" id="ddeLpPillOpen" href="#" target="_blank" rel="noopener noreferrer" title="${I18N.btnOpenLink}" hidden>↗</a>
                     <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddeLpPillRemove" hidden>${I18N.btnRemoveLink}</button>
                 </div>
@@ -1366,6 +1844,7 @@
             this.lpPill = linkPop.querySelector('#ddeLpPill');
             this.lpPreview = linkPop.querySelector('#ddeLpPreview');
             this.lpTriggerBtn = linkPop.querySelector('#ddeLpTriggerBtn');
+            this.lpFontBtn = linkPop.querySelector('#ddeLpFontBtn');
             this.lpPillOpen = linkPop.querySelector('#ddeLpPillOpen');
             this.lpPillRemove = linkPop.querySelector('#ddeLpPillRemove');
             this.lpForm = linkPop.querySelector('#ddeLpForm');
@@ -1382,6 +1861,14 @@
                 }
             });
             this.lpTriggerBtn.addEventListener('click', () => this.showLinkPopoverForm());
+            this.lpFontBtn.addEventListener('click', () => {
+                if (this.savedLinkEditable) {
+                    this.savedFontEditable = this.savedLinkEditable;
+                    this.savedFontRange = this.savedLinkRange ? this.savedLinkRange.cloneRange() : null;
+                }
+                this.closeLinkPopover(false);
+                this.openFontStudio('selection');
+            });
             this.lpApplyBtn.addEventListener('click', () => this.submitTextLink());
             this.lpRemoveBtn.addEventListener('click', () => this.removeTextLink());
             this.lpPillRemove.addEventListener('click', () => this.removeTextLink());
@@ -1405,7 +1892,7 @@
             this.toast = toast;
         }
 
-        setupPanelDragging(handle) {
+        setupPanelDragging(panelEl, handle) {
             let dragging = false;
             let startX = 0;
             let startY = 0;
@@ -1415,22 +1902,23 @@
             handle.addEventListener('mousedown', (e) => {
                 if (e.target.closest('button')) return;
                 dragging = true;
-                const rect = this.panel.getBoundingClientRect();
+                const rect = panelEl.getBoundingClientRect();
                 startX = e.clientX;
                 startY = e.clientY;
                 origLeft = rect.left;
                 origTop = rect.top;
+                panelEl.style.right = 'auto';
                 e.preventDefault();
             });
 
             window.addEventListener('mousemove', (e) => {
                 if (!dragging) return;
-                const pw = this.panel.offsetWidth || 328;
-                const ph = this.panel.offsetHeight || 420;
+                const pw = panelEl.offsetWidth || 328;
+                const ph = Math.min(panelEl.offsetHeight || 420, window.innerHeight - 90);
                 const nx = clamp(origLeft + (e.clientX - startX), 12, window.innerWidth - pw - 12);
                 const ny = clamp(origTop + (e.clientY - startY), 64, window.innerHeight - ph - 12);
-                this.panel.style.left = `${nx}px`;
-                this.panel.style.top = `${ny}px`;
+                panelEl.style.left = `${nx}px`;
+                panelEl.style.top = `${ny}px`;
             });
 
             window.addEventListener('mouseup', () => {
@@ -1450,6 +1938,11 @@
            STORAGE (PERSISTENCE PER LANGUAGE)
            ================================================================== */
         loadFromStorage() {
+            // Load any Google Fonts already embedded in an exported HTML file
+            document.querySelectorAll('.slide [data-dde-font-key]').forEach((sp) => {
+                ensureGoogleFontLoaded(sp.getAttribute('data-dde-font-key'));
+            });
+
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return;
@@ -1458,13 +1951,18 @@
                 this.state = {
                     texts: parsed.texts && typeof parsed.texts === 'object' ? parsed.texts : {},
                     images: parsed.images && typeof parsed.images === 'object' ? parsed.images : {},
-                    links: parsed.links && typeof parsed.links === 'object' ? parsed.links : {}
+                    links: parsed.links && typeof parsed.links === 'object' ? parsed.links : {},
+                    globalFonts: parsed.globalFonts && typeof parsed.globalFonts === 'object' ? parsed.globalFonts : {},
+                    textFonts: parsed.textFonts && typeof parsed.textFonts === 'object' ? parsed.textFonts : {}
                 };
 
                 Object.entries(this.state.texts).forEach(([id, html]) => {
                     const el = document.querySelector(`[data-dde-text-id="${id}"]`);
                     if (el && typeof html === 'string') {
                         el.innerHTML = html;
+                        el.querySelectorAll('[data-dde-font-key]').forEach((sp) => {
+                            ensureGoogleFontLoaded(sp.getAttribute('data-dde-font-key'));
+                        });
                     }
                 });
 
@@ -1486,6 +1984,21 @@
                     const a = document.querySelector(`a[data-dde-link-id="${id}"]`);
                     if (a && typeof href === 'string' && href) {
                         applyAnchorHref(a, href);
+                    }
+                });
+
+                ['serif', 'heading', 'body', 'mono'].forEach((role) => {
+                    const key = this.state.globalFonts[role];
+                    if (typeof key === 'string' && key && key !== 'default') {
+                        this.applyGlobalFontRoleToDOM(role, key);
+                    }
+                });
+
+                Object.entries(this.state.textFonts).forEach(([id, keyOrCustom]) => {
+                    const el = document.querySelector(`[data-dde-text-id="${id}"]`);
+                    if (el && typeof keyOrCustom === 'string' && keyOrCustom) {
+                        const stack = resolveFontStack(keyOrCustom);
+                        if (stack) el.style.fontFamily = stack;
                     }
                 });
             } catch (_) {
@@ -1570,6 +2083,7 @@
 
             if (!this.isEditing) {
                 this.closePhotoStudio();
+                this.closeFontStudio();
                 this.closeLinkPopover(false);
                 this.hideHoverFrame();
             }
@@ -1622,6 +2136,12 @@
                         this.closeLinkPopover(true);
                         return;
                     }
+                    if (this.fontPanelOpen) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        this.closeFontStudio();
+                        return;
+                    }
                     if (this.activeImg) {
                         e.preventDefault();
                         e.stopImmediatePropagation();
@@ -1638,7 +2158,7 @@
                 // Block slide-flip keys whenever typing in contenteditable/input or while Photo Studio is focused
                 const navKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'g', 'G'];
                 if (this.isEditing && navKeys.includes(e.key)) {
-                    if (typing || (this.activeImg && e.target && e.target.closest && e.target.closest('#ddePhotoPanel'))) {
+                    if (typing || (this.activeImg && e.target && e.target.closest && e.target.closest('#ddePhotoPanel')) || (this.fontPanelOpen && e.target && e.target.closest && e.target.closest('#ddeFontPanel'))) {
                         e.stopPropagation();
                     }
                 }
@@ -1651,8 +2171,12 @@
                 }
             }, { capture: true, passive: true });
 
-            // Save text edits on input / blur
+            // Save text edits on input / blur, and track active text block for Font Studio
             this.editableNodes.forEach((el) => {
+                el.addEventListener('focus', () => {
+                    if (!this.isEditing) return;
+                    this.captureFontTargetFromDOM(el);
+                });
                 el.addEventListener('input', () => {
                     if (this.isEditing) this.scheduleTextSave(el);
                 });
@@ -1702,8 +2226,9 @@
             // Detect text selection or cursor inside an existing link to show floating link pill
             document.addEventListener('selectionchange', () => {
                 if (!this.isEditing) return;
-                // Don't react while user is typing in the URL popover itself
-                if (document.activeElement === this.textLinkInput) return;
+                // Don't react while user is typing in the URL popover or Font Studio inputs
+                if (document.activeElement === this.textLinkInput || document.activeElement === this.fpCustomInput || document.activeElement === this.fpSelSelect) return;
+                this.captureFontTargetFromDOM();
                 clearTimeout(this.selectionTimer);
                 this.selectionTimer = setTimeout(() => this.handleSelectionChange(), 90);
             });
@@ -1915,6 +2440,7 @@
             if (!img) return;
             if (!this.isEditing) this.setEditMode(true, true);
             this.closeLinkPopover(false);
+            this.closeFontStudio();
 
             if (this.activeImg) {
                 this.activeImg.classList.remove('dde-img-selected');
@@ -2315,6 +2841,291 @@
         }
 
         /* ==================================================================
+           FONT STUDIO (GLOBAL TYPOGRAPHY & PER-ELEMENT / SELECTION FONTS)
+           ================================================================== */
+        toggleFontStudio() {
+            if (this.fontPanelOpen) {
+                this.closeFontStudio();
+            } else {
+                this.captureFontTargetFromDOM();
+                const sel = window.getSelection();
+                const hasSelection = sel && sel.rangeCount > 0 && !sel.getRangeAt(0).collapsed && this.savedFontEditable;
+                this.openFontStudio(hasSelection ? 'selection' : 'global');
+            }
+        }
+
+        openFontStudio(tabName) {
+            if (!this.isEditing) this.setEditMode(true, true);
+            this.closePhotoStudio();
+            if (tabName === 'global' || tabName === 'selection') {
+                this.fontPanelTab = tabName;
+            }
+            this.switchFontTab(this.fontPanelTab);
+            this.syncFontStudioUI();
+            this.fontPanel.classList.add('open');
+            this.fontPanelOpen = true;
+            if (this.tbFontBtn) this.tbFontBtn.classList.add('dde-tb-btn--gold');
+        }
+
+        closeFontStudio() {
+            this.fontPanel.classList.remove('open');
+            this.fontPanelOpen = false;
+            if (this.tbFontBtn) this.tbFontBtn.classList.remove('dde-tb-btn--gold');
+        }
+
+        switchFontTab(tabName) {
+            this.fontPanelTab = tabName === 'selection' ? 'selection' : 'global';
+            this.fpTabs.forEach((t) => t.classList.toggle('active', t.dataset.fpTab === this.fontPanelTab));
+            this.fpGlobalPane.hidden = this.fontPanelTab !== 'global';
+            this.fpSelPane.hidden = this.fontPanelTab !== 'selection';
+            this.syncFontStudioUI();
+        }
+
+        captureFontTargetFromDOM(explicitEditable) {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0) {
+                const range = sel.getRangeAt(0);
+                const common = range.commonAncestorContainer;
+                const el = common.nodeType === 1 ? common : common.parentElement;
+                if (el && !el.closest('[data-dde-ui="true"]')) {
+                    const editable = el.closest('.slide [contenteditable="true"]');
+                    if (editable) {
+                        this.savedFontEditable = editable;
+                        this.savedFontRange = !range.collapsed && range.toString().trim() ? range.cloneRange() : null;
+                        if (this.fontPanelOpen && this.fontPanelTab === 'selection') {
+                            this.syncFontSelectionUI();
+                        }
+                        return;
+                    }
+                }
+            }
+            if (explicitEditable) {
+                this.savedFontEditable = explicitEditable;
+                this.savedFontRange = null;
+                if (this.fontPanelOpen && this.fontPanelTab === 'selection') {
+                    this.syncFontSelectionUI();
+                }
+            }
+        }
+
+        applyGlobalFontRoleToDOM(role, key) {
+            const varName = `--font-${role}`;
+            const stage = document.getElementById('deckStage') || document.body;
+            const overview = document.getElementById('overviewGrid');
+            const stack = resolveFontStack(key);
+            const applyTo = (node) => {
+                if (!node) return;
+                if (stack) {
+                    node.style.setProperty(varName, stack);
+                    if (role === 'serif') {
+                        node.style.setProperty('--font-serif-cjk', stack);
+                    }
+                } else {
+                    const orig = this.initialGlobalFonts[role];
+                    if (orig) node.style.setProperty(varName, orig);
+                    else node.style.removeProperty(varName);
+                    if (role === 'serif') node.style.removeProperty('--font-serif-cjk');
+                }
+            };
+            applyTo(stage);
+            applyTo(overview);
+        }
+
+        setGlobalFontRole(role, key, showFeedback) {
+            const normalized = key && key !== 'default' ? key : 'default';
+            if (normalized === 'default') {
+                delete this.state.globalFonts[role];
+            } else {
+                this.state.globalFonts[role] = normalized;
+            }
+            this.applyGlobalFontRoleToDOM(role, normalized);
+            this.persistToStorage();
+            this.syncFontStudioUI();
+            if (showFeedback) {
+                this.showToast(normalized === 'default' ? I18N.toastFontReset : I18N.toastFontApplied);
+            }
+        }
+
+        applyFontPreset(presetKey) {
+            const preset = FONT_PRESETS.find((p) => p.key === presetKey);
+            if (!preset) return;
+            ['serif', 'heading', 'body', 'mono'].forEach((role) => {
+                this.setGlobalFontRole(role, preset.roles[role], false);
+            });
+            this.showToast(presetKey === 'default' ? I18N.toastFontReset : I18N.toastFontPresetApplied);
+        }
+
+        resetGlobalFonts() {
+            this.applyFontPreset('default');
+        }
+
+        applySelectedTextFont(keyOrCustom) {
+            const editable = this.savedFontEditable;
+            if (!editable || !document.contains(editable)) {
+                this.showToast(I18N.toastSelectTextForFont);
+                return;
+            }
+            const id = editable.dataset.ddeTextId;
+            const isDefault = !keyOrCustom || keyOrCustom === 'default';
+            const stack = isDefault ? '' : resolveFontStack(keyOrCustom);
+            const range = this.savedFontRange;
+
+            if (range && !range.collapsed && editable.contains(range.commonAncestorContainer)) {
+                if (isDefault) {
+                    // Unwrap any .dde-font-span inside the selection or wrapping it
+                    const commonEl = range.commonAncestorContainer.nodeType === 1
+                        ? range.commonAncestorContainer
+                        : range.commonAncestorContainer.parentElement;
+                    const parentSpan = commonEl && commonEl.closest ? commonEl.closest('span.dde-font-span') : null;
+                    if (parentSpan && editable.contains(parentSpan)) {
+                        while (parentSpan.firstChild) parentSpan.parentNode.insertBefore(parentSpan.firstChild, parentSpan);
+                        parentSpan.remove();
+                    } else {
+                        const frag = range.extractContents();
+                        frag.querySelectorAll('span.dde-font-span').forEach((sp) => {
+                            while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
+                            sp.remove();
+                        });
+                        range.insertNode(frag);
+                    }
+                    this.savedFontRange = null;
+                } else {
+                    const span = document.createElement('span');
+                    span.className = 'dde-font-span';
+                    span.style.fontFamily = stack;
+                    if (FONT_MAP[keyOrCustom]) {
+                        span.setAttribute('data-dde-font-key', keyOrCustom);
+                    } else if (String(keyOrCustom).startsWith('custom:')) {
+                        span.setAttribute('data-dde-font-key', keyOrCustom);
+                    }
+                    const frag = range.extractContents();
+                    frag.querySelectorAll('span.dde-font-span').forEach((inner) => {
+                        while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
+                        inner.remove();
+                    });
+                    span.appendChild(frag);
+                    range.insertNode(span);
+
+                    // Select the span node itself so switching fonts repeatedly replaces it without nesting
+                    const nextRange = document.createRange();
+                    nextRange.selectNode(span);
+                    this.savedFontRange = nextRange;
+                }
+                this.scheduleTextSave(editable);
+                this.persistToStorage();
+            } else {
+                if (isDefault) {
+                    editable.style.fontFamily = (id && this.initialTextFonts[id]) || '';
+                    if (id) delete this.state.textFonts[id];
+                } else {
+                    editable.style.fontFamily = stack;
+                    if (id) this.state.textFonts[id] = keyOrCustom;
+                }
+                this.persistToStorage();
+            }
+
+            this.syncFontSelectionUI();
+            this.showToast(isDefault ? I18N.toastFontReset : I18N.toastFontApplied);
+        }
+
+        applyCustomSelectedFont() {
+            const name = sanitizeCustomFontName(this.fpCustomInput.value);
+            if (!name) {
+                this.showToast(I18N.toastFontCustomEmpty);
+                return;
+            }
+            this.applySelectedTextFont(`custom:${name}`);
+        }
+
+        resetSelectedTextFont() {
+            const editable = this.savedFontEditable;
+            if (!editable || !document.contains(editable)) {
+                this.showToast(I18N.toastSelectTextForFont);
+                return;
+            }
+            const id = editable.dataset.ddeTextId;
+            editable.style.fontFamily = (id && this.initialTextFonts[id]) || '';
+            if (id) delete this.state.textFonts[id];
+
+            // Unwrap any inline .dde-font-span inside the block
+            let changed = false;
+            editable.querySelectorAll('span.dde-font-span').forEach((sp) => {
+                while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
+                sp.remove();
+                changed = true;
+            });
+            if (changed) this.scheduleTextSave(editable);
+            this.savedFontRange = null;
+            this.fpCustomInput.value = '';
+            this.persistToStorage();
+            this.syncFontSelectionUI();
+            this.showToast(I18N.toastFontReset);
+        }
+
+        syncFontStudioUI() {
+            ['serif', 'heading', 'body', 'mono'].forEach((role) => {
+                const sel = this.fpRoleSelects[role];
+                if (sel) sel.value = this.state.globalFonts[role] || 'default';
+            });
+
+            this.fpPresetButtons.forEach((btn) => {
+                const preset = FONT_PRESETS.find((p) => p.key === btn.dataset.preset);
+                if (!preset) return;
+                const match = ['serif', 'heading', 'body', 'mono'].every(
+                    (r) => (this.state.globalFonts[r] || 'default') === preset.roles[r]
+                );
+                btn.classList.toggle('active', match);
+            });
+
+            this.syncFontSelectionUI();
+        }
+
+        syncFontSelectionUI() {
+            const editable = this.savedFontEditable;
+            if (!editable || !document.contains(editable)) {
+                this.fpTargetBox.textContent = I18N.fontTargetNone;
+                this.fpSelSelect.value = 'default';
+                return;
+            }
+            const range = this.savedFontRange;
+            const hasSpan = range && !range.collapsed && editable.contains(range.commonAncestorContainer);
+            const rawText = (hasSpan ? range.toString() : editable.textContent || '').replace(/\s+/g, ' ').trim();
+            const snippet = rawText.length > 28 ? `${rawText.slice(0, 28)}…` : (rawText || '…');
+            this.fpTargetBox.textContent = '';
+            const labelNode = document.createTextNode(`${hasSpan ? I18N.fontTargetSpan : I18N.fontTargetBlock} `);
+            const strong = document.createElement('strong');
+            strong.textContent = `「${snippet}」`;
+            this.fpTargetBox.appendChild(labelNode);
+            this.fpTargetBox.appendChild(strong);
+
+            const id = editable.dataset.ddeTextId;
+            let activeKey = 'default';
+            if (hasSpan) {
+                const commonEl = range.commonAncestorContainer.nodeType === 1
+                    ? range.commonAncestorContainer
+                    : range.commonAncestorContainer.parentElement;
+                const directNode = range.startContainer.nodeType === 1
+                    ? range.startContainer.childNodes[range.startOffset]
+                    : null;
+                const sp = (commonEl && commonEl.closest ? commonEl.closest('span.dde-font-span') : null)
+                    || (directNode && directNode.nodeType === 1 && directNode.matches('span.dde-font-span') ? directNode : null);
+                if (sp) activeKey = sp.getAttribute('data-dde-font-key') || 'default';
+            } else if (id && this.state.textFonts[id]) {
+                activeKey = this.state.textFonts[id];
+            }
+
+            if (FONT_MAP[activeKey]) {
+                this.fpSelSelect.value = activeKey;
+                this.fpCustomInput.value = '';
+            } else if (String(activeKey).startsWith('custom:')) {
+                this.fpSelSelect.value = 'default';
+                this.fpCustomInput.value = String(activeKey).slice(7);
+            } else {
+                this.fpSelSelect.value = 'default';
+            }
+        }
+
+        /* ==================================================================
            RESET ALL & EXPORT CLEAN STANDALONE HTML
            ================================================================== */
         resetAll() {
@@ -2325,13 +3136,18 @@
             } catch (_) {
                 // Ignore storage errors
             }
-            this.state = { texts: {}, images: {}, links: {} };
+            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {} };
 
             this.editableNodes.forEach((el) => {
                 const id = el.dataset.ddeTextId;
                 if (id && Object.prototype.hasOwnProperty.call(this.initialTexts, id)) {
                     el.innerHTML = this.initialTexts[id];
                 }
+                el.style.fontFamily = (id && this.initialTextFonts[id]) || '';
+            });
+
+            ['serif', 'heading', 'body', 'mono'].forEach((role) => {
+                this.applyGlobalFontRoleToDOM(role, 'default');
             });
 
             this.imageNodes.forEach((img) => {
@@ -2360,6 +3176,7 @@
             });
 
             this.closePhotoStudio();
+            this.closeFontStudio();
             this.closeLinkPopover(false);
             this.showToast(I18N.toastResetAll);
         }
@@ -2372,8 +3189,22 @@
             const clone = document.documentElement.cloneNode(true);
 
             // 1. Remove all editor-injected UI elements, styles, and browser-extension artifacts
-            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeLinkPopover, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput, grammarly-extension, grammarly-desktop-integration, grammarly-popups, #aiFabShadowRoot').forEach((node) => {
+            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeFontPanel, #ddeLinkPopover, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput, grammarly-extension, grammarly-desktop-integration, grammarly-popups, #aiFabShadowRoot').forEach((node) => {
                 node.remove();
+            });
+
+            // 1b. Keep only dynamically loaded Google Fonts that are actually used
+            const usedFontKeys = new Set([
+                ...Object.values(this.state.globalFonts || {}),
+                ...Object.values(this.state.textFonts || {})
+            ]);
+            clone.querySelectorAll('[data-dde-font-key]').forEach((el) => {
+                if (el.tagName !== 'LINK') usedFontKeys.add(el.getAttribute('data-dde-font-key'));
+            });
+            clone.querySelectorAll('link[data-dde-font-link="true"]').forEach((lnk) => {
+                if (!usedFontKeys.has(lnk.getAttribute('data-dde-font-key'))) {
+                    lnk.remove();
+                }
             });
 
             // 2. Clean body state classes

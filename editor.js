@@ -25,12 +25,13 @@
         btnPrintPdf: 'Print PDF',
         btnResetAll: 'Reset All',
         btnDone: 'Done',
-        hoverPhoto: 'Click to Replace / Crop / Link · Drop Image',
+        hoverPhoto: 'Click to Replace / Crop / Link / Video · Drop Media',
         hoverPhotoLinked: 'Linked · Click to Edit Photo or URL',
-        dropPhoto: 'Drop Image to Replace',
-        studioTitle: 'Photo Studio',
+        hoverPhotoVideo: 'Video Embedded · Click to Edit Media',
+        dropPhoto: 'Drop Image or Video to Apply',
+        studioTitle: 'Photo & Video Studio',
         btnReplace: 'Replace Photo',
-        dropHint: 'or drag & drop an image file here',
+        dropHint: 'or drag & drop an image / video file here',
         labelX: 'Focus X',
         labelY: 'Focus Y',
         labelZoom: 'Zoom',
@@ -39,15 +40,37 @@
         fitContain: 'Contain (Full)',
         labelPhotoLink: 'Photo Link URL (Optional)',
         linkPlaceholder: 'https://example.com or #slide-5',
+        labelPhotoVideo: 'Embed Video (YouTube / Vimeo / Drive / MP4)',
+        videoPlaceholder: 'Paste YouTube, Vimeo, Drive or .mp4 URL',
+        btnApplyVideo: 'Embed',
+        btnUploadVideo: 'Upload Video',
+        btnRemoveVideo: 'Remove Video',
+        labelVideoLoop: 'Autoplay muted loop (Showreel mode)',
+        videoStatusYoutube: 'YouTube video embedded',
+        videoStatusVimeo: 'Vimeo video embedded',
+        videoStatusGdrive: 'Google Drive video embedded',
+        videoStatusDirect: 'Direct video embedded',
+        videoStatusLocal: 'Local video embedded',
+        videoPlayLabel: 'Play Video',
+        videoExpandLabel: 'Expand Theater View',
+        videoCloseLabel: 'Stop Video',
+        toastVideoApplied: 'Video embedded — exit Edit Mode to play.',
+        toastVideoRemoved: 'Embedded video removed.',
+        toastInvalidVideoUrl: 'Enter a valid YouTube, Vimeo, Google Drive, or direct .mp4/.webm URL.',
+        toastVideoTooLarge: 'Video file is over 25 MB. Please use a YouTube / Vimeo link or a smaller clip.',
+        toastInvalidMedia: 'Please select or drop a valid image or video file.',
         btnApplyLink: 'Apply',
         btnRemoveLink: 'Remove',
         btnResetLink: 'Reset',
         btnOpenLink: 'Open link',
         pillAddLink: 'Add Link',
         pillEditLink: 'Edit Link',
-        pillFont: 'Change font',
-        fontStudioTitle: 'Font Studio',
-        fontStudioSub: 'Global deck typography & selected text',
+        pillBold: 'Bold (⌘B)',
+        pillSizeDown: 'Decrease font size',
+        pillSizeUp: 'Increase font size',
+        pillFont: 'Font & size',
+        fontStudioTitle: 'Font & Typography Studio',
+        fontStudioSub: 'Deck fonts, size & bold styling',
         fontTabGlobal: 'Whole Deck',
         fontTabSelection: 'Selected Text',
         fontPresetsLabel: 'Quick Pairings',
@@ -56,11 +79,18 @@
         fontRoleHeading: 'Headings',
         fontRoleBody: 'Body Copy',
         fontRoleMono: 'Labels / Mono',
+        fontSizeLabel: 'Font Size',
+        fontSizeDefault: 'Default',
+        fontSizeReset: 'Reset',
+        fontWeightLabel: 'Weight / Bold',
+        fontWeightDefault: 'Default',
+        fontWeightNormal: 'Regular',
+        fontWeightBold: 'Bold',
         fontCustomLabel: 'Custom Local Font (Optional)',
         fontCustomPlaceholder: 'e.g. BiauKai, Helvetica Neue',
         fontApply: 'Apply',
         fontResetGlobal: 'Reset Deck Fonts',
-        fontResetBlock: 'Reset This Text',
+        fontResetBlock: 'Reset Text Style',
         fontTargetNone: 'Click or highlight any text on a slide first.',
         fontTargetBlock: 'Editing block:',
         fontTargetSpan: 'Editing selection:',
@@ -68,12 +98,12 @@
         fontGroupDefault: 'Default',
         fontGroupLocal: 'Built-in / Offline-Safe',
         fontGroupWeb: 'Google Fonts (Online)',
-        toastFontApplied: 'Font updated.',
-        toastFontReset: 'Font restored to default.',
+        toastFontApplied: 'Text style updated.',
+        toastFontReset: 'Text style restored to default.',
         toastFontPresetApplied: 'Font pairing applied to whole deck.',
         toastFontCustomEmpty: 'Please enter a font name.',
         toastSelectTextForFont: 'Click or select text on a slide first.',
-        btnResetPhoto: 'Reset Photo',
+        btnResetPhoto: 'Reset Slot',
         btnClose: 'Done',
         confirmResetAll: 'Reset all text edits, fonts, links, and replaced photos back to default? This clears saved browser edits for this deck.',
         toastSavedHtml: 'Clean HTML downloaded with all text, font, link & photo edits.',
@@ -100,12 +130,13 @@
         btnPrintPdf: '匯出 PDF',
         btnResetAll: '還原全部預設',
         btnDone: '完成編輯',
-        hoverPhoto: '點擊更換／調整／加連結 · 支援拖放圖片',
+        hoverPhoto: '點擊更換／調整／加連結或影片 · 支援拖放檔案',
         hoverPhotoLinked: '已設超連結 · 點擊編輯照片或網址',
-        dropPhoto: '放開滑鼠立即替換照片',
-        studioTitle: 'Photo Studio 照片編輯',
-        btnReplace: '更換照片',
-        dropHint: '或直接將圖片拖曳至此面板／照片上',
+        hoverPhotoVideo: '已嵌入影像 · 點擊編輯封面或影片',
+        dropPhoto: '放開滑鼠立即套用圖片或影片',
+        studioTitle: 'Photo & Video 照片與影像',
+        btnReplace: '更換封面照片',
+        dropHint: '或直接將圖片／影片拖曳至此面板或照片上',
         labelX: '焦點水平 X',
         labelY: '焦點垂直 Y',
         labelZoom: '縮放倍率 Zoom',
@@ -114,15 +145,37 @@
         fitContain: '完整顯示 (Contain)',
         labelPhotoLink: '照片超連結（選填）',
         linkPlaceholder: '貼上網址，如 https://... 或 #slide-5',
+        labelPhotoVideo: '嵌入影像（YouTube / Vimeo / 雲端 / MP4）',
+        videoPlaceholder: '貼上 YouTube、Vimeo、Drive 或 MP4 網址',
+        btnApplyVideo: '嵌入',
+        btnUploadVideo: '上傳影片檔',
+        btnRemoveVideo: '移除影像',
+        labelVideoLoop: '靜音自動循環播放（Showreel 動態封面）',
+        videoStatusYoutube: '已嵌入 YouTube 影像',
+        videoStatusVimeo: '已嵌入 Vimeo 影像',
+        videoStatusGdrive: '已嵌入 Google Drive 影像',
+        videoStatusDirect: '已嵌入直連影片',
+        videoStatusLocal: '已嵌入本機影片檔',
+        videoPlayLabel: '播放影像',
+        videoExpandLabel: '放大劇院模式播放',
+        videoCloseLabel: '停止並回到封面',
+        toastVideoApplied: '已嵌入影像，退出編輯模式後點擊即可播放。',
+        toastVideoRemoved: '已移除嵌入影像。',
+        toastInvalidVideoUrl: '請輸入有效的 YouTube、Vimeo、Google Drive 或 .mp4/.webm 影片網址。',
+        toastVideoTooLarge: '影片檔超過 25 MB，建議改貼 YouTube / Vimeo 網址或壓縮後上傳。',
+        toastInvalidMedia: '請選擇或拖放有效的圖片或影片檔案。',
         btnApplyLink: '套用',
         btnRemoveLink: '移除',
         btnResetLink: '還原',
         btnOpenLink: '開啟連結',
         pillAddLink: '加入超連結',
         pillEditLink: '編輯連結',
-        pillFont: '更改字體',
-        fontStudioTitle: 'Font Studio 字體編輯',
-        fontStudioSub: '整份簡報風格或單一文字字體',
+        pillBold: '粗體 (⌘B)',
+        pillSizeDown: '縮小字體',
+        pillSizeUp: '放大字體',
+        pillFont: '字體與大小',
+        fontStudioTitle: 'Font Studio 字體與排版',
+        fontStudioSub: '字體風格、字體大小與粗體調整',
         fontTabGlobal: '整份簡報',
         fontTabSelection: '單一文字',
         fontPresetsLabel: '一鍵字體風格組合',
@@ -131,11 +184,18 @@
         fontRoleHeading: '副標／標題（Heading）',
         fontRoleBody: '內文（Body）',
         fontRoleMono: '標籤／數字（Mono）',
+        fontSizeLabel: '字體大小',
+        fontSizeDefault: '預設',
+        fontSizeReset: '重設',
+        fontWeightLabel: '字重／粗體',
+        fontWeightDefault: '預設',
+        fontWeightNormal: '標準',
+        fontWeightBold: '粗體 B',
         fontCustomLabel: '自訂電腦本機字體（選填）',
         fontCustomPlaceholder: '例如：BiauKai、GenSenRounded TW',
         fontApply: '套用',
         fontResetGlobal: '還原預設字體',
-        fontResetBlock: '還原此段字體',
+        fontResetBlock: '還原此段樣式',
         fontTargetNone: '請先點擊或反白選取簡報上的任一段文字。',
         fontTargetBlock: '目前套用區塊：',
         fontTargetSpan: '目前套用反白文字：',
@@ -143,12 +203,12 @@
         fontGroupDefault: '預設',
         fontGroupLocal: '內建／離線可用',
         fontGroupWeb: 'Google 雲端字體（需連線）',
-        toastFontApplied: '已套用新字體。',
-        toastFontReset: '已還原為預設字體。',
+        toastFontApplied: '已套用文字樣式。',
+        toastFontReset: '已還原為預設樣式。',
         toastFontPresetApplied: '已套用整份簡報字體風格。',
         toastFontCustomEmpty: '請輸入要套用的字體名稱。',
         toastSelectTextForFont: '請先點擊或反白選取簡報上的文字。',
-        btnResetPhoto: '還原此張照片',
+        btnResetPhoto: '還原此格預設',
         btnClose: '完成',
         confirmResetAll: '確定要還原所有文字修改、字體、超連結與照片替換嗎？這將清除此版本在瀏覽器中的暫存變更。',
         toastSavedHtml: '已打包下載乾淨的修改版 HTML（含文字、字體、超連結與照片變更）。',
@@ -461,14 +521,17 @@
         .dde-photo-panel {
             position: fixed;
             z-index: 10060;
-            width: 328px;
+            width: 344px;
+            max-height: calc(100vh - 110px);
+            display: flex;
+            flex-direction: column;
             background: rgba(20, 21, 25, 0.94);
             border: 1px solid rgba(196, 146, 74, 0.52);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
             color: #F2EFE9;
-            font-family: var(--font-body, 'Instrument Sans', -apple-system, sans-serif);
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -539,7 +602,8 @@
             padding: 15px 16px 16px 16px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 13px;
+            overflow-y: auto;
         }
         .dde-pp-upload-row {
             display: flex;
@@ -1072,6 +1136,314 @@
             color: #F8DFB4;
             font-weight: 600;
         }
+        .dde-fp-size-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dde-fp-step-btn {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(242, 239, 233, 0.22);
+            color: #F2EFE9;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+        }
+        .dde-fp-step-btn:hover {
+            border-color: #D7A863;
+            color: #F8DFB4;
+            background: rgba(196, 146, 74, 0.16);
+        }
+        .dde-fp-weight-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .dde-fp-size-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dde-fp-inline-reset {
+            background: transparent;
+            border: none;
+            color: #9CA1A9;
+            font-size: 11px;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .dde-fp-inline-reset:hover {
+            color: #F8DFB4;
+        }
+        .dde-pp-mini-btn.active {
+            background: #C4924A;
+            border-color: #D7A863;
+            color: #141517;
+        }
+
+        /* Embedded Video Host inside Photo Frames */
+        .slide .dde-video-host {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #0F1113;
+        }
+        .slide .dde-video-host--inline {
+            display: inline-block;
+            width: auto;
+            height: auto;
+            line-height: 0;
+        }
+        .slide .dde-video-host.is-playing {
+            z-index: 9;
+        }
+        .slide .dde-video-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(12, 13, 16, 0.16) 0%, rgba(12, 13, 16, 0.42) 100%);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .slide .dde-video-overlay:hover {
+            background: radial-gradient(circle at center, rgba(12, 13, 16, 0.10) 0%, rgba(12, 13, 16, 0.28) 100%);
+        }
+        body.dde-editing .slide .dde-video-overlay {
+            pointer-events: none;
+            background: rgba(12, 13, 16, 0.22);
+        }
+        .slide .dde-video-host.is-playing .dde-video-overlay {
+            display: none;
+        }
+        .slide .dde-video-play-btn {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: rgba(18, 19, 23, 0.84);
+            border: 1.5px solid rgba(215, 168, 99, 0.88);
+            color: #F7E1BA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            padding-left: 4px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
+        }
+        .slide .dde-video-overlay:hover .dde-video-play-btn {
+            transform: scale(1.08);
+            background: #C4924A;
+            color: #141517;
+        }
+        .slide .dde-video-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 6;
+            padding: 3px 9px;
+            background: rgba(18, 19, 23, 0.84);
+            border: 1px solid rgba(215, 168, 99, 0.65);
+            color: #F7E1BA;
+            font-family: var(--font-mono, monospace);
+            font-size: 11px;
+            letter-spacing: 0.10em;
+            pointer-events: none;
+        }
+        .slide .dde-video-expand-corner {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 7;
+            width: 32px;
+            height: 32px;
+            background: rgba(18, 19, 23, 0.84);
+            border: 1px solid rgba(215, 168, 99, 0.72);
+            color: #F7E1BA;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+        }
+        .slide .dde-video-host:hover .dde-video-expand-corner {
+            opacity: 1;
+        }
+        .slide .dde-video-expand-corner:hover {
+            background: #C4924A;
+            color: #141517;
+        }
+        body.dde-editing .slide .dde-video-expand-corner {
+            display: none;
+        }
+        .slide .dde-video-loop-el {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 3;
+            background: #0D0E10;
+        }
+        body.dde-editing .slide .dde-video-loop-el {
+            pointer-events: none;
+        }
+        .slide .dde-video-host.is-loop-mode .dde-video-overlay {
+            background: transparent;
+        }
+        .slide .dde-video-host.is-loop-mode .dde-video-play-btn {
+            opacity: 0;
+            transform: scale(0.92);
+        }
+        .slide .dde-video-host.is-loop-mode:hover .dde-video-play-btn {
+            opacity: 0.92;
+            transform: scale(1);
+        }
+        .slide .dde-video-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide .dde-video-stage iframe,
+        .slide .dde-video-stage video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #000;
+        }
+        .slide .dde-video-bar {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .slide .dde-video-bar-btn {
+            width: 30px;
+            height: 30px;
+            background: rgba(16, 17, 21, 0.86);
+            border: 1px solid rgba(215, 168, 99, 0.72);
+            color: #F7E1BA;
+            font-size: 14px;
+            line-height: 1;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease;
+        }
+        .slide .dde-video-bar-btn:hover {
+            background: #C4924A;
+            color: #141517;
+        }
+
+        /* Photo Studio Video Controls */
+        .dde-pp-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #D4CFC6;
+            cursor: pointer;
+            user-select: none;
+        }
+        .dde-pp-checkbox input {
+            accent-color: #C4924A;
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .dde-pp-video-status {
+            font-family: var(--font-mono, monospace);
+            font-size: 11px;
+            color: #8FC09A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Cinema Video Lightbox Modal */
+        .dde-video-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10080;
+            background: rgba(8, 9, 12, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+        }
+        .dde-video-modal.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .dde-vm-frame {
+            width: min(1180px, 92vw);
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border: 1px solid rgba(215, 168, 99, 0.45);
+            box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72);
+            position: relative;
+            overflow: hidden;
+        }
+        .dde-vm-frame iframe,
+        .dde-vm-frame video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #000;
+        }
+        .dde-vm-top {
+            width: min(1180px, 92vw);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #F2EFE9;
+            font-family: var(--font-mono, monospace);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+        }
+        .dde-vm-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         /* Editor Toast */
         .dde-toast {
@@ -1109,7 +1481,12 @@
             .dde-hover-frame,
             .dde-toast,
             .dde-hud-btn,
-            .slide a.dde-img-link::after {
+            .dde-video-modal,
+            .slide a.dde-img-link::after,
+            .slide .dde-video-overlay,
+            .slide .dde-video-stage,
+            .slide .dde-video-loop-el,
+            .slide .dde-video-expand-corner {
                 display: none !important;
             }
             body.dde-editing .slide [contenteditable="true"],
@@ -1125,7 +1502,8 @@
         body.no-hud .dde-link-popover,
         body.no-hud .dde-hover-frame,
         body.no-hud .dde-toast,
-        body.no-hud .dde-hud-btn {
+        body.no-hud .dde-hud-btn,
+        body.no-hud .dde-video-modal {
             display: none !important;
         }
     `;
@@ -1260,6 +1638,165 @@
         return '';
     }
 
+    function parseYouTubeStartSeconds(rawTime) {
+        if (!rawTime) return 0;
+        const s = String(rawTime).trim();
+        if (/^\d+$/.test(s)) return parseInt(s, 10);
+        let total = 0;
+        const h = s.match(/(\d+)h/i);
+        const m = s.match(/(\d+)m/i);
+        const sec = s.match(/(\d+)s/i);
+        if (h) total += parseInt(h[1], 10) * 3600;
+        if (m) total += parseInt(m[1], 10) * 60;
+        if (sec) total += parseInt(sec[1], 10);
+        return total;
+    }
+
+    function parseVideoUrl(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return { ok: true, video: null };
+        if (/^(javascript|vbscript|file):/i.test(trimmed)) {
+            return { ok: false, video: null };
+        }
+        if (/^data:video\//i.test(trimmed)) {
+            return {
+                ok: true,
+                video: { rawUrl: '', embedType: 'video', provider: 'local', embedUrl: trimmed, autoplayLoop: false }
+            };
+        }
+        const candidate = /^https?:\/\//i.test(trimmed) || /^(\/|\.\/|\.\.\/)/.test(trimmed)
+            ? trimmed
+            : `https://${trimmed}`;
+
+        // Relative direct video file path
+        if (/^(\/|\.\/|\.\.\/)/.test(candidate) && /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i.test(candidate)) {
+            return {
+                ok: true,
+                video: { rawUrl: candidate, embedType: 'video', provider: 'direct', embedUrl: candidate, autoplayLoop: false }
+            };
+        }
+
+        let parsed;
+        try {
+            parsed = new URL(candidate);
+        } catch (_) {
+            return { ok: false, video: null };
+        }
+
+        const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+        const path = parsed.pathname || '';
+
+        // YouTube
+        if (host === 'youtu.be' || host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+            let vid = '';
+            if (host === 'youtu.be') {
+                vid = path.split('/').filter(Boolean)[0] || '';
+            } else if (path.startsWith('/watch')) {
+                vid = parsed.searchParams.get('v') || '';
+            } else if (path.startsWith('/embed/') || path.startsWith('/shorts/') || path.startsWith('/live/')) {
+                vid = path.split('/').filter(Boolean)[1] || '';
+            }
+            if (/^[a-zA-Z0-9_-]{6,20}$/.test(vid)) {
+                const start = parseYouTubeStartSeconds(parsed.searchParams.get('t') || parsed.searchParams.get('start'));
+                const startParam = start > 0 ? `&start=${start}` : '';
+                return {
+                    ok: true,
+                    video: {
+                        rawUrl: candidate,
+                        embedType: 'iframe',
+                        provider: 'youtube',
+                        embedUrl: `https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1&autoplay=1${startParam}`,
+                        autoplayLoop: false
+                    }
+                };
+            }
+            return { ok: false, video: null };
+        }
+
+        // Vimeo
+        if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+            const parts = path.split('/').filter(Boolean);
+            let vid = '';
+            let hash = parsed.searchParams.get('h') || '';
+            if (host === 'player.vimeo.com' && parts[0] === 'video' && /^\d+$/.test(parts[1] || '')) {
+                vid = parts[1];
+            } else if (/^\d+$/.test(parts[0] || '')) {
+                vid = parts[0];
+                if (parts[1] && /^[a-zA-Z0-9]+$/.test(parts[1])) hash = parts[1];
+            } else {
+                const idx = parts.findIndex((p) => /^\d+$/.test(p));
+                if (idx >= 0) vid = parts[idx];
+            }
+            if (vid) {
+                const q = hash ? `?h=${encodeURIComponent(hash)}&autoplay=1` : '?autoplay=1';
+                return {
+                    ok: true,
+                    video: {
+                        rawUrl: candidate,
+                        embedType: 'iframe',
+                        provider: 'vimeo',
+                        embedUrl: `https://player.vimeo.com/video/${vid}${q}`,
+                        autoplayLoop: false
+                    }
+                };
+            }
+            return { ok: false, video: null };
+        }
+
+        // Google Drive
+        if (host === 'drive.google.com') {
+            const m = path.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const fid = (m && m[1]) || parsed.searchParams.get('id') || '';
+            if (fid) {
+                return {
+                    ok: true,
+                    video: {
+                        rawUrl: candidate,
+                        embedType: 'iframe',
+                        provider: 'gdrive',
+                        embedUrl: `https://drive.google.com/file/d/${fid}/preview`,
+                        autoplayLoop: false
+                    }
+                };
+            }
+            return { ok: false, video: null };
+        }
+
+        // Direct video URL
+        if (/\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i.test(path)) {
+            return {
+                ok: true,
+                video: {
+                    rawUrl: candidate,
+                    embedType: 'video',
+                    provider: 'direct',
+                    embedUrl: candidate,
+                    autoplayLoop: false
+                }
+            };
+        }
+
+        return { ok: false, video: null };
+    }
+
+    function readVideoFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+            if (!file || !file.type || !file.type.startsWith('video/')) {
+                reject(new Error('Invalid video file'));
+                return;
+            }
+            const maxBytes = 25 * 1024 * 1024;
+            if (file.size > maxBytes) {
+                reject(new Error('VIDEO_TOO_LARGE'));
+                return;
+            }
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Read error'));
+            reader.onload = () => resolve(String(reader.result || ''));
+            reader.readAsDataURL(file);
+        });
+    }
+
     function optimizeImageFile(file) {
         return new Promise((resolve, reject) => {
             if (!file || !file.type || !file.type.startsWith('image/')) {
@@ -1335,12 +1872,14 @@
             this.linkNodes = [];
             this.initialTexts = {};
             this.initialTextFonts = {};
+            this.initialTextStyles = {};
             this.initialGlobalFonts = { serif: '', heading: '', body: '', mono: '' };
             this.initialImages = {};
             this.initialLinks = {};
-            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {} };
+            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {}, textStyles: {} };
             this.activeImg = null;
             this.hoveredImg = null;
+            this.videoModalOpen = false;
             this.fontPanelOpen = false;
             this.fontPanelTab = 'global';
             this.savedFontEditable = null;
@@ -1399,6 +1938,10 @@
                 el.dataset.ddeTextId = id;
                 this.initialTexts[id] = el.innerHTML;
                 this.initialTextFonts[id] = el.style.fontFamily || '';
+                this.initialTextStyles[id] = {
+                    fontSize: el.style.fontSize || '',
+                    fontWeight: el.style.fontWeight || ''
+                };
             });
 
             this.initialGlobalFonts = {
@@ -1414,13 +1957,15 @@
                 const id = `img-${idx}`;
                 img.dataset.ddeImgId = id;
                 const linkWrap = this.getImageLinkWrapper(img);
+                const videoHost = this.getImageVideoHost(img);
                 this.initialImages[id] = {
                     src: img.getAttribute('src') || '',
                     objectPosition: img.style.objectPosition || '',
                     objectFit: img.style.objectFit || '',
                     transform: img.style.transform || '',
                     transformOrigin: img.style.transformOrigin || '',
-                    href: linkWrap ? (linkWrap.getAttribute('href') || '') : ''
+                    href: linkWrap ? (linkWrap.getAttribute('href') || '') : '',
+                    video: videoHost ? this.readVideoHostConfig(videoHost) : null
                 };
             });
 
@@ -1522,6 +2067,23 @@
                 await this.replaceImageWithFile(this.activeImg, file);
             });
 
+            // 4b. Hidden File Input for Uploading Video
+            const videoFileInput = document.createElement('input');
+            videoFileInput.id = 'ddeVideoFileInput';
+            videoFileInput.type = 'file';
+            videoFileInput.accept = 'video/mp4,video/webm,video/quicktime,video/*';
+            videoFileInput.style.display = 'none';
+            videoFileInput.setAttribute('data-dde-ui', 'true');
+            document.body.appendChild(videoFileInput);
+            this.videoFileInput = videoFileInput;
+
+            videoFileInput.addEventListener('change', async () => {
+                const file = videoFileInput.files && videoFileInput.files[0];
+                videoFileInput.value = '';
+                if (!file || !this.activeImg) return;
+                await this.embedVideoWithFile(this.activeImg, file);
+            });
+
             // 5. Photo Studio Floating Panel
             const panel = document.createElement('aside');
             panel.id = 'ddePhotoPanel';
@@ -1594,6 +2156,27 @@
                         </div>
                     </div>
 
+                    <div class="dde-pp-divider"></div>
+
+                    <div class="dde-pp-control">
+                        <div class="dde-pp-label-row">
+                            <label for="ddePhotoVideoInput">🎬 ${I18N.labelPhotoVideo}</label>
+                        </div>
+                        <div class="dde-pp-link-row">
+                            <input id="ddePhotoVideoInput" class="dde-pp-input" type="url" placeholder="${I18N.videoPlaceholder}" autocomplete="off">
+                            <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddePhotoVideoApply">${I18N.btnApplyVideo}</button>
+                        </div>
+                        <div class="dde-pp-link-row">
+                            <button type="button" class="dde-pp-mini-btn" id="ddePhotoVideoUpload">⬆ ${I18N.btnUploadVideo}</button>
+                            <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddePhotoVideoRemove" hidden>${I18N.btnRemoveVideo}</button>
+                        </div>
+                        <div class="dde-pp-video-status" id="ddePhotoVideoStatus" hidden></div>
+                        <label class="dde-pp-checkbox" id="ddePhotoVideoLoopWrap" hidden>
+                            <input type="checkbox" id="ddePhotoVideoLoop">
+                            <span>${I18N.labelVideoLoop}</span>
+                        </label>
+                    </div>
+
                     <div class="dde-pp-footer">
                         <button type="button" class="dde-pp-reset-btn" id="ddeResetPhotoBtn">${I18N.btnResetPhoto}</button>
                         <button type="button" class="dde-pp-done-btn" id="ddeDonePhotoBtn">${I18N.btnClose}</button>
@@ -1616,6 +2199,13 @@
             this.photoLinkActions = panel.querySelector('#ddePhotoLinkActions');
             this.photoLinkOpen = panel.querySelector('#ddePhotoLinkOpen');
             this.photoLinkRemove = panel.querySelector('#ddePhotoLinkRemove');
+            this.photoVideoInput = panel.querySelector('#ddePhotoVideoInput');
+            this.photoVideoApply = panel.querySelector('#ddePhotoVideoApply');
+            this.photoVideoUpload = panel.querySelector('#ddePhotoVideoUpload');
+            this.photoVideoRemove = panel.querySelector('#ddePhotoVideoRemove');
+            this.photoVideoStatus = panel.querySelector('#ddePhotoVideoStatus');
+            this.photoVideoLoopWrap = panel.querySelector('#ddePhotoVideoLoopWrap');
+            this.photoVideoLoop = panel.querySelector('#ddePhotoVideoLoop');
 
             panel.querySelector('#ddePanelClose').addEventListener('click', () => this.closePhotoStudio());
             panel.querySelector('#ddeDonePhotoBtn').addEventListener('click', () => this.closePhotoStudio());
@@ -1635,6 +2225,18 @@
                 this.submitActivePhotoLink();
             });
 
+            this.photoVideoApply.addEventListener('click', () => this.submitActivePhotoVideo());
+            this.photoVideoInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.submitActivePhotoVideo();
+                }
+            });
+            this.photoVideoUpload.addEventListener('click', () => this.videoFileInput.click());
+            this.photoVideoRemove.addEventListener('click', () => this.removeActivePhotoVideo());
+            this.photoVideoLoop.addEventListener('change', () => this.toggleActivePhotoVideoLoop());
+
             const onSliderInput = () => this.applySlidersToActiveImage();
             this.rangeX.addEventListener('input', onSliderInput);
             this.rangeY.addEventListener('input', onSliderInput);
@@ -1645,6 +2247,9 @@
                     if (!this.activeImg) return;
                     const fit = btn.dataset.fit;
                     this.activeImg.style.objectFit = fit;
+                    const host = this.getImageVideoHost(this.activeImg);
+                    const loopEl = host && host.querySelector('.dde-video-loop-el');
+                    if (loopEl) loopEl.style.objectFit = fit;
                     this.syncFitButtons(fit);
                     this.recordImageState(this.activeImg);
                     this.persistToStorage();
@@ -1665,7 +2270,12 @@
                 panel.classList.remove('panel-drag-over');
                 if (!this.activeImg) return;
                 const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-                if (file) await this.replaceImageWithFile(this.activeImg, file);
+                if (!file) return;
+                if (file.type && file.type.startsWith('video/')) {
+                    await this.embedVideoWithFile(this.activeImg, file);
+                } else {
+                    await this.replaceImageWithFile(this.activeImg, file);
+                }
             });
 
             this.setupPanelDragging(this.panel, panel.querySelector('#ddePanelDragHandle'));
@@ -1745,6 +2355,30 @@
                             <label for="ddeFontSelSelect">${I18N.fontSelectLabel}</label>
                             <select id="ddeFontSelSelect" class="dde-fp-select">${optionsHTML}</select>
                         </div>
+                        <div class="dde-pp-control">
+                            <div class="dde-pp-label-row">
+                                <label for="ddeFontSizeRange">${I18N.fontSizeLabel}</label>
+                                <div class="dde-fp-size-meta">
+                                    <span class="dde-pp-val" id="ddeFontSizeVal">${I18N.fontSizeDefault}</span>
+                                    <button type="button" class="dde-fp-inline-reset" id="ddeFontSizeReset">${I18N.fontSizeReset}</button>
+                                </div>
+                            </div>
+                            <div class="dde-fp-size-row">
+                                <button type="button" class="dde-fp-step-btn" id="ddeFontSizeDec" aria-label="${I18N.pillSizeDown}">−</button>
+                                <input id="ddeFontSizeRange" class="dde-pp-slider" type="range" min="10" max="120" step="1" value="20">
+                                <button type="button" class="dde-fp-step-btn" id="ddeFontSizeInc" aria-label="${I18N.pillSizeUp}">+</button>
+                            </div>
+                        </div>
+                        <div class="dde-pp-control">
+                            <div class="dde-pp-label-row">
+                                <span>${I18N.fontWeightLabel}</span>
+                            </div>
+                            <div class="dde-fp-weight-row">
+                                <button type="button" class="dde-pp-fit-btn" data-weight="default">${I18N.fontWeightDefault}</button>
+                                <button type="button" class="dde-pp-fit-btn" data-weight="400">${I18N.fontWeightNormal}</button>
+                                <button type="button" class="dde-pp-fit-btn" data-weight="700" style="font-weight:700">${I18N.fontWeightBold}</button>
+                            </div>
+                        </div>
                         <div class="dde-pp-divider"></div>
                         <div class="dde-fp-role-row">
                             <label for="ddeFontCustomInput">${I18N.fontCustomLabel}</label>
@@ -1774,6 +2408,9 @@
             };
             this.fpTargetBox = fontPanel.querySelector('#ddeFpTargetBox');
             this.fpSelSelect = fontPanel.querySelector('#ddeFontSelSelect');
+            this.fpSizeRange = fontPanel.querySelector('#ddeFontSizeRange');
+            this.fpSizeVal = fontPanel.querySelector('#ddeFontSizeVal');
+            this.fpWeightButtons = Array.from(fontPanel.querySelectorAll('[data-weight]'));
             this.fpCustomInput = fontPanel.querySelector('#ddeFontCustomInput');
 
             // Preserve text selection when clicking panel buttons/tabs (allow input/select focus)
@@ -1812,7 +2449,22 @@
             });
 
             this.fpSelSelect.addEventListener('change', () => {
-                this.applySelectedTextFont(this.fpSelSelect.value);
+                this.applySelectedTextStyle({ fontKey: this.fpSelSelect.value });
+            });
+            this.fpSizeRange.addEventListener('input', () => {
+                const px = clamp(parseInt(this.fpSizeRange.value, 10) || 18, 10, 120);
+                this.applySelectedTextStyle({ fontSize: `${px}px` }, false);
+            });
+            fontPanel.querySelector('#ddeFontSizeDec').addEventListener('click', () => this.stepSelectedFontSize(-2));
+            fontPanel.querySelector('#ddeFontSizeInc').addEventListener('click', () => this.stepSelectedFontSize(2));
+            fontPanel.querySelector('#ddeFontSizeReset').addEventListener('click', () => {
+                this.applySelectedTextStyle({ fontSize: '' }, true);
+            });
+            this.fpWeightButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const w = btn.dataset.weight;
+                    this.applySelectedTextStyle({ fontWeight: w === 'default' ? '' : w }, true);
+                });
             });
 
             this.setupPanelDragging(this.fontPanel, fontPanel.querySelector('#ddeFontDragHandle'));
@@ -1827,6 +2479,9 @@
                 <div class="dde-lp-pill" id="ddeLpPill">
                     <span class="dde-lp-preview" id="ddeLpPreview" hidden></span>
                     <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeLpTriggerBtn">🔗 ${I18N.pillAddLink}</button>
+                    <button type="button" class="dde-pp-mini-btn" id="ddeLpBoldBtn" title="${I18N.pillBold}" style="font-weight:700">B</button>
+                    <button type="button" class="dde-pp-mini-btn" id="ddeLpSizeDownBtn" title="${I18N.pillSizeDown}">A−</button>
+                    <button type="button" class="dde-pp-mini-btn" id="ddeLpSizeUpBtn" title="${I18N.pillSizeUp}">A+</button>
                     <button type="button" class="dde-pp-mini-btn" id="ddeLpFontBtn" title="${I18N.pillFont}">Aa</button>
                     <a class="dde-pp-mini-btn" id="ddeLpPillOpen" href="#" target="_blank" rel="noopener noreferrer" title="${I18N.btnOpenLink}" hidden>↗</a>
                     <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--danger" id="ddeLpPillRemove" hidden>${I18N.btnRemoveLink}</button>
@@ -1844,6 +2499,9 @@
             this.lpPill = linkPop.querySelector('#ddeLpPill');
             this.lpPreview = linkPop.querySelector('#ddeLpPreview');
             this.lpTriggerBtn = linkPop.querySelector('#ddeLpTriggerBtn');
+            this.lpBoldBtn = linkPop.querySelector('#ddeLpBoldBtn');
+            this.lpSizeDownBtn = linkPop.querySelector('#ddeLpSizeDownBtn');
+            this.lpSizeUpBtn = linkPop.querySelector('#ddeLpSizeUpBtn');
             this.lpFontBtn = linkPop.querySelector('#ddeLpFontBtn');
             this.lpPillOpen = linkPop.querySelector('#ddeLpPillOpen');
             this.lpPillRemove = linkPop.querySelector('#ddeLpPillRemove');
@@ -1861,11 +2519,32 @@
                 }
             });
             this.lpTriggerBtn.addEventListener('click', () => this.showLinkPopoverForm());
-            this.lpFontBtn.addEventListener('click', () => {
+            const syncPillFontTarget = () => {
                 if (this.savedLinkEditable) {
                     this.savedFontEditable = this.savedLinkEditable;
-                    this.savedFontRange = this.savedLinkRange ? this.savedLinkRange.cloneRange() : null;
+                    this.savedFontRange = this.savedLinkRange && !this.savedLinkRange.collapsed
+                        ? this.savedLinkRange.cloneRange()
+                        : null;
                 }
+            };
+            this.lpBoldBtn.addEventListener('click', () => {
+                syncPillFontTarget();
+                this.toggleBoldOnTarget();
+                if (this.savedFontRange) this.savedLinkRange = this.savedFontRange.cloneRange();
+                this.syncLinkPillStyleButtons();
+            });
+            this.lpSizeDownBtn.addEventListener('click', () => {
+                syncPillFontTarget();
+                this.stepSelectedFontSize(-2);
+                if (this.savedFontRange) this.savedLinkRange = this.savedFontRange.cloneRange();
+            });
+            this.lpSizeUpBtn.addEventListener('click', () => {
+                syncPillFontTarget();
+                this.stepSelectedFontSize(2);
+                if (this.savedFontRange) this.savedLinkRange = this.savedFontRange.cloneRange();
+            });
+            this.lpFontBtn.addEventListener('click', () => {
+                syncPillFontTarget();
                 this.closeLinkPopover(false);
                 this.openFontStudio('selection');
             });
@@ -1881,7 +2560,33 @@
                 }
             });
 
-            // 7. Editor Toast
+            // 8. Cinema Video Lightbox Modal
+            const videoModal = document.createElement('div');
+            videoModal.id = 'ddeVideoModal';
+            videoModal.className = 'dde-video-modal';
+            videoModal.setAttribute('data-dde-ui', 'true');
+            videoModal.setAttribute('aria-hidden', 'true');
+            videoModal.innerHTML = `
+                <div class="dde-vm-top">
+                    <span id="ddeVmTitle">VIDEO PREVIEW</span>
+                    <div class="dde-vm-actions">
+                        <a class="dde-pp-mini-btn" id="ddeVmOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>↗ ${I18N.btnOpenLink}</a>
+                        <button type="button" class="dde-pp-mini-btn dde-pp-mini-btn--gold" id="ddeVmCloseBtn">${I18N.btnClose} (ESC)</button>
+                    </div>
+                </div>
+                <div class="dde-vm-frame" id="ddeVmFrame"></div>
+            `;
+            document.body.appendChild(videoModal);
+            this.videoModal = videoModal;
+            this.vmTitle = videoModal.querySelector('#ddeVmTitle');
+            this.vmOpenLink = videoModal.querySelector('#ddeVmOpenLink');
+            this.vmFrame = videoModal.querySelector('#ddeVmFrame');
+            videoModal.querySelector('#ddeVmCloseBtn').addEventListener('click', () => this.closeVideoModal());
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) this.closeVideoModal();
+            });
+
+            // 9. Editor Toast
             const toast = document.createElement('div');
             toast.id = 'ddeToast';
             toast.className = 'dde-toast';
@@ -1953,7 +2658,8 @@
                     images: parsed.images && typeof parsed.images === 'object' ? parsed.images : {},
                     links: parsed.links && typeof parsed.links === 'object' ? parsed.links : {},
                     globalFonts: parsed.globalFonts && typeof parsed.globalFonts === 'object' ? parsed.globalFonts : {},
-                    textFonts: parsed.textFonts && typeof parsed.textFonts === 'object' ? parsed.textFonts : {}
+                    textFonts: parsed.textFonts && typeof parsed.textFonts === 'object' ? parsed.textFonts : {},
+                    textStyles: parsed.textStyles && typeof parsed.textStyles === 'object' ? parsed.textStyles : {}
                 };
 
                 Object.entries(this.state.texts).forEach(([id, html]) => {
@@ -1974,7 +2680,9 @@
                     if (rec.transformOrigin) img.style.transformOrigin = rec.transformOrigin;
                     if (rec.transform) img.style.transform = rec.transform;
                     if (rec.objectFit) img.style.objectFit = rec.objectFit;
-                    if (typeof rec.href === 'string') {
+                    if (rec.video && rec.video.embedUrl) {
+                        this.applyImageVideo(img, rec.video);
+                    } else if (typeof rec.href === 'string') {
                         this.applyImageLink(img, rec.href);
                     }
                     this.ensureContainerClips(img);
@@ -2000,6 +2708,13 @@
                         const stack = resolveFontStack(keyOrCustom);
                         if (stack) el.style.fontFamily = stack;
                     }
+                });
+
+                Object.entries(this.state.textStyles).forEach(([id, st]) => {
+                    const el = document.querySelector(`[data-dde-text-id="${id}"]`);
+                    if (!el || !st || typeof st !== 'object') return;
+                    if (st.fontSize) el.style.fontSize = st.fontSize;
+                    if (st.fontWeight) el.style.fontWeight = st.fontWeight;
                 });
             } catch (_) {
                 // Ignore corrupted storage gracefully
@@ -2032,13 +2747,16 @@
             if (!id) return;
             const init = this.initialImages[id];
             const linkWrap = this.getImageLinkWrapper(img);
+            const videoHost = this.getImageVideoHost(img);
+            const videoCfg = videoHost ? this.readVideoHostConfig(videoHost) : null;
             const rec = {
                 src: img.getAttribute('src') || '',
                 objectPosition: img.style.objectPosition || '',
                 objectFit: img.style.objectFit || '',
                 transform: img.style.transform || '',
                 transformOrigin: img.style.transformOrigin || '',
-                href: linkWrap ? (linkWrap.getAttribute('href') || '') : ''
+                href: linkWrap ? (linkWrap.getAttribute('href') || '') : '',
+                video: videoCfg
             };
             const unchanged =
                 init &&
@@ -2047,7 +2765,8 @@
                 rec.objectFit === init.objectFit &&
                 rec.transform === init.transform &&
                 rec.transformOrigin === init.transformOrigin &&
-                rec.href === (init.href || '');
+                rec.href === (init.href || '') &&
+                JSON.stringify(rec.video || null) === JSON.stringify(init.video || null);
 
             if (unchanged) {
                 delete this.state.images[id];
@@ -2081,7 +2800,10 @@
                 }
             });
 
-            if (!this.isEditing) {
+            if (this.isEditing) {
+                this.stopAllInlineVideos();
+                this.closeVideoModal();
+            } else {
                 this.closePhotoStudio();
                 this.closeFontStudio();
                 this.closeLinkPopover(false);
@@ -2129,7 +2851,25 @@
                     }
                 }
 
+                // Cmd/Ctrl + B to toggle bold while editing text
+                if (this.isEditing && (e.key === 'b' || e.key === 'B') && (e.metaKey || e.ctrlKey) && !e.altKey) {
+                    const activeEditable = e.target && e.target.closest ? e.target.closest('.slide [contenteditable="true"]') : null;
+                    if (activeEditable) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        this.captureFontTargetFromDOM(activeEditable);
+                        this.toggleBoldOnTarget();
+                        return;
+                    }
+                }
+
                 if (e.key === 'Escape') {
+                    if (this.videoModalOpen) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        this.closeVideoModal();
+                        return;
+                    }
                     if (this.linkPopoverOpen) {
                         e.preventDefault();
                         e.stopImmediatePropagation();
@@ -2155,8 +2895,12 @@
                     }
                 }
 
-                // Block slide-flip keys whenever typing in contenteditable/input or while Photo Studio is focused
+                // Block slide-flip keys whenever typing in contenteditable/input, inside panels, or while video modal is open
                 const navKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'g', 'G'];
+                if (this.videoModalOpen && navKeys.includes(e.key)) {
+                    e.stopPropagation();
+                    return;
+                }
                 if (this.isEditing && navKeys.includes(e.key)) {
                     if (typing || (this.activeImg && e.target && e.target.closest && e.target.closest('#ddePhotoPanel')) || (this.fontPanelOpen && e.target && e.target.closest && e.target.closest('#ddeFontPanel'))) {
                         e.stopPropagation();
@@ -2190,6 +2934,31 @@
             document.addEventListener('click', (e) => {
                 const link = e.target && e.target.closest ? e.target.closest('.slide a') : null;
                 if (!this.isEditing) {
+                    // Handle embedded video playback in view mode
+                    const vHost = e.target && e.target.closest ? e.target.closest('.slide .dde-video-host') : null;
+                    if (vHost) {
+                        const expandBtn = e.target.closest('.dde-video-expand-corner, [data-vid-act="expand"]');
+                        if (expandBtn) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            this.openVideoModal(vHost);
+                            return;
+                        }
+                        const closeBtn = e.target.closest('[data-vid-act="close"]');
+                        if (closeBtn) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            this.stopInlineVideo(vHost);
+                            return;
+                        }
+                        if (!vHost.classList.contains('is-playing') && !e.target.closest('a')) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            this.startInlineVideo(vHost);
+                            return;
+                        }
+                    }
+
                     if (link && !link.closest('[data-dde-ui="true"]')) {
                         const rawHref = (link.getAttribute('href') || '').trim();
                         const slideMatch = rawHref.match(/^#slide-(\d+)$/i);
@@ -2209,8 +2978,8 @@
                     e.preventDefault();
                 }
 
-                // Close Photo Studio when clicking outside panel and outside images
-                if (this.activeImg && !e.target.closest('#ddePhotoPanel') && !e.target.closest('.slide img')) {
+                // Close Photo Studio when clicking outside panel and outside images/video hosts
+                if (this.activeImg && !e.target.closest('#ddePhotoPanel') && !e.target.closest('.slide img') && !e.target.closest('.slide .dde-video-host')) {
                     this.closePhotoStudio();
                 }
 
@@ -2226,15 +2995,23 @@
             // Detect text selection or cursor inside an existing link to show floating link pill
             document.addEventListener('selectionchange', () => {
                 if (!this.isEditing) return;
-                // Don't react while user is typing in the URL popover or Font Studio inputs
-                if (document.activeElement === this.textLinkInput || document.activeElement === this.fpCustomInput || document.activeElement === this.fpSelSelect) return;
+                // Don't react while user is typing or sliding inside popovers / Font Studio
+                if (
+                    document.activeElement === this.textLinkInput ||
+                    document.activeElement === this.fpCustomInput ||
+                    document.activeElement === this.fpSelSelect ||
+                    document.activeElement === this.fpSizeRange
+                ) return;
                 this.captureFontTargetFromDOM();
                 clearTimeout(this.selectionTimer);
                 this.selectionTimer = setTimeout(() => this.handleSelectionChange(), 90);
             });
 
-            // Reposition hover/selected frame on resize or slide switch
+            // Reposition hover/selected frame on resize or slide switch, and stop off-slide videos
             const syncFrame = () => {
+                document.querySelectorAll('.slide .dde-video-host.is-playing').forEach((h) => {
+                    if (!this.isElementInActiveSlide(h)) this.stopInlineVideo(h);
+                });
                 if (this.linkPopoverOpen && this.savedLinkEditable && !this.isElementInActiveSlide(this.savedLinkEditable)) {
                     this.closeLinkPopover(false);
                 }
@@ -2274,9 +3051,12 @@
                     if (!this.isEditing) return;
                     this.hoveredImg = img;
                     if (this.activeImg !== img) {
+                        const hasVideo = Boolean(this.getImageVideoHost(img));
                         const hasLink = Boolean(this.getImageLinkWrapper(img));
-                        this.hoverPill.textContent = hasLink ? I18N.hoverPhotoLinked : I18N.hoverPhoto;
-                        this.hoverFrame.classList.toggle('has-link', hasLink);
+                        this.hoverPill.textContent = hasVideo
+                            ? I18N.hoverPhotoVideo
+                            : (hasLink ? I18N.hoverPhotoLinked : I18N.hoverPhoto);
+                        this.hoverFrame.classList.toggle('has-link', hasLink || hasVideo);
                         this.positionHoverFrame(img, false);
                     }
                 });
@@ -2326,7 +3106,11 @@
                     this.hoverFrame.classList.remove('drag-over');
                     const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
                     if (!file) return;
-                    await this.replaceImageWithFile(img, file);
+                    if (file.type && file.type.startsWith('video/')) {
+                        await this.embedVideoWithFile(img, file);
+                    } else {
+                        await this.replaceImageWithFile(img, file);
+                    }
                     this.openPhotoStudio(img);
                 });
             });
@@ -2337,10 +3121,30 @@
             return img.parentElement.classList.contains('dde-img-link') ? img.parentElement : null;
         }
 
+        getImageVideoHost(img) {
+            if (!img || !img.parentElement) return null;
+            return img.parentElement.classList.contains('dde-video-host') ? img.parentElement : null;
+        }
+
+        readVideoHostConfig(host) {
+            if (!host) return null;
+            const embedUrl = host.getAttribute('data-dde-video-embed') || '';
+            if (!embedUrl) return null;
+            return {
+                rawUrl: host.getAttribute('data-dde-video-raw') || '',
+                embedType: host.getAttribute('data-dde-video-type') || 'iframe',
+                provider: host.getAttribute('data-dde-video-provider') || 'youtube',
+                embedUrl,
+                autoplayLoop: host.getAttribute('data-dde-video-loop') === '1'
+            };
+        }
+
         getImageDropTarget(img) {
             if (!img) return img;
-            const linkWrap = this.getImageLinkWrapper(img);
-            const parent = linkWrap ? linkWrap.parentElement : img.parentElement;
+            let parent = img.parentElement;
+            while (parent && (parent.classList.contains('dde-img-link') || parent.classList.contains('dde-video-host'))) {
+                parent = parent.parentElement;
+            }
             if (!parent) return img;
             const wrapperClasses = [
                 's1-right', 's2-photo-wrap', 's3-bts-frame', 's4-photo-thumb',
@@ -2351,6 +3155,296 @@
                 return parent;
             }
             return img;
+        }
+
+        applyImageVideo(img, videoCfg) {
+            if (!img) return;
+            const existingHost = this.getImageVideoHost(img);
+            if (!videoCfg || !videoCfg.embedUrl) {
+                if (existingHost && existingHost.parentNode) {
+                    this.stopInlineVideo(existingHost);
+                    existingHost.parentNode.insertBefore(img, existingHost);
+                    existingHost.remove();
+                }
+                return;
+            }
+
+            // Video embed takes precedence over photo anchor wrapper so click plays the video cleanly
+            this.applyImageLink(img, '');
+
+            let host = existingHost;
+            if (!host) {
+                host = document.createElement('div');
+                host.className = 'dde-video-host';
+                const target = this.getImageDropTarget(img);
+                if (target === img) {
+                    host.classList.add('dde-video-host--inline');
+                }
+                if (img.parentNode) {
+                    img.parentNode.insertBefore(host, img);
+                    host.appendChild(img);
+                }
+            }
+
+            host.setAttribute('data-dde-video-type', videoCfg.embedType || 'iframe');
+            host.setAttribute('data-dde-video-provider', videoCfg.provider || 'direct');
+            host.setAttribute('data-dde-video-embed', videoCfg.embedUrl);
+            host.setAttribute('data-dde-video-raw', videoCfg.rawUrl || '');
+            host.setAttribute('data-dde-video-loop', videoCfg.autoplayLoop ? '1' : '0');
+
+            // Rebuild overlay / loop preview
+            host.querySelectorAll('.dde-video-overlay, .dde-video-loop-el, .dde-video-expand-corner').forEach((n) => n.remove());
+            this.stopInlineVideo(host);
+
+            const isLoop = videoCfg.embedType === 'video' && Boolean(videoCfg.autoplayLoop);
+            host.classList.toggle('is-loop-mode', isLoop);
+
+            if (isLoop) {
+                const loopVid = document.createElement('video');
+                loopVid.className = 'dde-video-loop-el';
+                loopVid.src = videoCfg.embedUrl;
+                loopVid.autoplay = true;
+                loopVid.muted = true;
+                loopVid.loop = true;
+                loopVid.playsInline = true;
+                loopVid.setAttribute('autoplay', '');
+                loopVid.setAttribute('muted', '');
+                loopVid.setAttribute('loop', '');
+                loopVid.setAttribute('playsinline', '');
+                if (img.src) loopVid.poster = img.src;
+                if (img.style.objectFit) loopVid.style.objectFit = img.style.objectFit;
+                if (img.style.objectPosition) loopVid.style.objectPosition = img.style.objectPosition;
+                host.appendChild(loopVid);
+                loopVid.play().catch(() => {});
+            }
+
+            const overlay = document.createElement('div');
+            overlay.className = 'dde-video-overlay';
+            overlay.setAttribute('title', I18N.videoPlayLabel);
+            const providerLabel = videoCfg.provider === 'youtube' ? 'YOUTUBE'
+                : (videoCfg.provider === 'vimeo' ? 'VIMEO'
+                    : (videoCfg.provider === 'gdrive' ? 'DRIVE' : 'VIDEO'));
+            overlay.innerHTML = `
+                <span class="dde-video-badge">▶ ${providerLabel}</span>
+                <button type="button" class="dde-video-play-btn" aria-label="${I18N.videoPlayLabel}">▶</button>
+            `;
+            host.appendChild(overlay);
+
+            const expandBtn = document.createElement('button');
+            expandBtn.type = 'button';
+            expandBtn.className = 'dde-video-expand-corner';
+            expandBtn.setAttribute('title', I18N.videoExpandLabel);
+            expandBtn.setAttribute('aria-label', I18N.videoExpandLabel);
+            expandBtn.textContent = '⤢';
+            host.appendChild(expandBtn);
+        }
+
+        startInlineVideo(host) {
+            if (!host) return;
+            const cfg = this.readVideoHostConfig(host);
+            if (!cfg) return;
+            this.stopAllInlineVideos(host);
+
+            const stage = document.createElement('div');
+            stage.className = 'dde-video-stage';
+
+            if (cfg.embedType === 'video') {
+                const vid = document.createElement('video');
+                vid.src = cfg.embedUrl;
+                vid.controls = true;
+                vid.autoplay = true;
+                vid.playsInline = true;
+                const coverImg = host.querySelector('img');
+                if (coverImg && coverImg.src) vid.poster = coverImg.src;
+                stage.appendChild(vid);
+                vid.play().catch(() => {});
+            } else {
+                const iframe = document.createElement('iframe');
+                iframe.src = cfg.embedUrl;
+                iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                stage.appendChild(iframe);
+            }
+
+            const bar = document.createElement('div');
+            bar.className = 'dde-video-bar';
+            const openBtnHtml = cfg.rawUrl && isExternalUrl(cfg.rawUrl)
+                ? `<a class="dde-video-bar-btn" href="${cfg.rawUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer" title="${I18N.btnOpenLink}">↗</a>`
+                : '';
+            bar.innerHTML = `
+                <button type="button" class="dde-video-bar-btn" data-vid-act="expand" title="${I18N.videoExpandLabel}">⤢</button>
+                ${openBtnHtml}
+                <button type="button" class="dde-video-bar-btn" data-vid-act="close" title="${I18N.videoCloseLabel}">×</button>
+            `;
+            stage.appendChild(bar);
+
+            const loopEl = host.querySelector('.dde-video-loop-el');
+            if (loopEl && loopEl.pause) loopEl.pause();
+
+            host.appendChild(stage);
+            host.classList.add('is-playing');
+        }
+
+        stopInlineVideo(host) {
+            if (!host) return;
+            host.querySelectorAll('.dde-video-stage').forEach((s) => {
+                const v = s.querySelector('video');
+                if (v && v.pause) v.pause();
+                s.remove();
+            });
+            host.classList.remove('is-playing');
+            const loopEl = host.querySelector('.dde-video-loop-el');
+            if (loopEl && loopEl.play) loopEl.play().catch(() => {});
+        }
+
+        stopAllInlineVideos(exceptHost) {
+            document.querySelectorAll('.slide .dde-video-host.is-playing').forEach((h) => {
+                if (h !== exceptHost) this.stopInlineVideo(h);
+            });
+        }
+
+        openVideoModal(host) {
+            const cfg = this.readVideoHostConfig(host);
+            if (!cfg) return;
+            this.stopAllInlineVideos();
+
+            const coverImg = host.querySelector('img');
+            this.vmTitle.textContent = (coverImg && coverImg.getAttribute('alt')) || 'VIDEO';
+            if (cfg.rawUrl && isExternalUrl(cfg.rawUrl)) {
+                this.vmOpenLink.hidden = false;
+                this.vmOpenLink.setAttribute('href', cfg.rawUrl);
+            } else {
+                this.vmOpenLink.hidden = true;
+            }
+
+            this.vmFrame.innerHTML = '';
+            if (cfg.embedType === 'video') {
+                const vid = document.createElement('video');
+                vid.src = cfg.embedUrl;
+                vid.controls = true;
+                vid.autoplay = true;
+                vid.playsInline = true;
+                this.vmFrame.appendChild(vid);
+                vid.play().catch(() => {});
+            } else {
+                const iframe = document.createElement('iframe');
+                iframe.src = cfg.embedUrl;
+                iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                this.vmFrame.appendChild(iframe);
+            }
+
+            this.videoModal.classList.add('open');
+            this.videoModal.setAttribute('aria-hidden', 'false');
+            this.videoModalOpen = true;
+        }
+
+        closeVideoModal() {
+            if (!this.videoModal) return;
+            const v = this.vmFrame.querySelector('video');
+            if (v && v.pause) v.pause();
+            this.vmFrame.innerHTML = '';
+            this.videoModal.classList.remove('open');
+            this.videoModal.setAttribute('aria-hidden', 'true');
+            this.videoModalOpen = false;
+        }
+
+        syncPhotoVideoUI(img) {
+            const host = this.getImageVideoHost(img);
+            const cfg = host ? this.readVideoHostConfig(host) : null;
+            if (!cfg) {
+                this.photoVideoInput.value = '';
+                this.photoVideoRemove.hidden = true;
+                this.photoVideoStatus.hidden = true;
+                this.photoVideoLoopWrap.hidden = true;
+                this.photoVideoLoop.checked = false;
+                return;
+            }
+            this.photoVideoInput.value = cfg.provider === 'local' ? '' : (cfg.rawUrl || '');
+            this.photoVideoRemove.hidden = false;
+            const statusMap = {
+                youtube: I18N.videoStatusYoutube,
+                vimeo: I18N.videoStatusVimeo,
+                gdrive: I18N.videoStatusGdrive,
+                direct: I18N.videoStatusDirect,
+                local: I18N.videoStatusLocal
+            };
+            const extra = cfg.provider === 'local' && cfg.rawUrl ? ` (${cfg.rawUrl})` : '';
+            this.photoVideoStatus.textContent = `✓ ${statusMap[cfg.provider] || I18N.videoStatusDirect}${extra}`;
+            this.photoVideoStatus.hidden = false;
+            const isDirect = cfg.embedType === 'video';
+            this.photoVideoLoopWrap.hidden = !isDirect;
+            this.photoVideoLoop.checked = Boolean(cfg.autoplayLoop);
+            this.hoverFrame.classList.add('has-link');
+        }
+
+        submitActivePhotoVideo() {
+            if (!this.activeImg) return;
+            const raw = this.photoVideoInput.value.trim();
+            if (!raw) {
+                this.removeActivePhotoVideo();
+                return;
+            }
+            const res = parseVideoUrl(raw);
+            if (!res.ok || !res.video) {
+                this.showToast(I18N.toastInvalidVideoUrl);
+                return;
+            }
+            this.applyImageVideo(this.activeImg, res.video);
+            this.syncPhotoLinkUI(this.activeImg);
+            this.syncPhotoVideoUI(this.activeImg);
+            this.recordImageState(this.activeImg);
+            this.persistToStorage();
+            this.showToast(I18N.toastVideoApplied);
+        }
+
+        async embedVideoWithFile(img, file) {
+            try {
+                const dataUrl = await readVideoFileAsDataUrl(file);
+                this.applyImageVideo(img, {
+                    rawUrl: file.name || 'video',
+                    embedType: 'video',
+                    provider: 'local',
+                    embedUrl: dataUrl,
+                    autoplayLoop: false
+                });
+                if (this.activeImg === img) {
+                    this.syncPhotoLinkUI(img);
+                    this.syncPhotoVideoUI(img);
+                }
+                this.recordImageState(img);
+                this.persistToStorage();
+                this.showToast(I18N.toastVideoApplied);
+            } catch (err) {
+                if (err && err.message === 'VIDEO_TOO_LARGE') {
+                    this.showToast(I18N.toastVideoTooLarge);
+                } else {
+                    this.showToast(I18N.toastInvalidMedia);
+                }
+            }
+        }
+
+        removeActivePhotoVideo() {
+            if (!this.activeImg) return;
+            this.applyImageVideo(this.activeImg, null);
+            this.syncPhotoVideoUI(this.activeImg);
+            this.recordImageState(this.activeImg);
+            this.persistToStorage();
+            this.showToast(I18N.toastVideoRemoved);
+        }
+
+        toggleActivePhotoVideoLoop() {
+            if (!this.activeImg) return;
+            const host = this.getImageVideoHost(this.activeImg);
+            const cfg = host ? this.readVideoHostConfig(host) : null;
+            if (!cfg || cfg.embedType !== 'video') return;
+            cfg.autoplayLoop = Boolean(this.photoVideoLoop.checked);
+            this.applyImageVideo(this.activeImg, cfg);
+            this.syncPhotoVideoUI(this.activeImg);
+            this.recordImageState(this.activeImg);
+            this.persistToStorage();
         }
 
         applyImageLink(img, url) {
@@ -2405,6 +3499,10 @@
             if (!res.ok) {
                 this.showToast(I18N.toastInvalidUrl);
                 return;
+            }
+            if (res.url) {
+                this.applyImageVideo(this.activeImg, null);
+                this.syncPhotoVideoUI(this.activeImg);
             }
             this.applyImageLink(this.activeImg, res.url);
             this.syncPhotoLinkUI(this.activeImg);
@@ -2463,6 +3561,7 @@
             this.valZoom.textContent = `${zoom}%`;
             this.syncFitButtons(fit);
             this.syncPhotoLinkUI(img);
+            this.syncPhotoVideoUI(img);
 
             this.positionHoverFrame(img, true);
             this.positionPhotoPanel(img);
@@ -2524,6 +3623,9 @@
             this.activeImg.style.objectPosition = `${x}% ${y}%`;
             this.activeImg.style.transformOrigin = `${x}% ${y}%`;
             this.activeImg.style.transform = `scale(${(zoom / 100).toFixed(2)})`;
+            const host = this.getImageVideoHost(this.activeImg);
+            const loopEl = host && host.querySelector('.dde-video-loop-el');
+            if (loopEl) loopEl.style.objectPosition = `${x}% ${y}%`;
 
             this.recordImageState(this.activeImg);
             clearTimeout(this.saveTimer);
@@ -2539,6 +3641,9 @@
                 img.style.transformOrigin = '50% 50%';
                 img.style.transform = 'scale(1)';
                 this.ensureContainerClips(img);
+                const host = this.getImageVideoHost(img);
+                const loopEl = host && host.querySelector('.dde-video-loop-el');
+                if (loopEl) loopEl.poster = optimizedUrl;
 
                 if (this.activeImg === img) {
                     this.thumbImg.src = optimizedUrl;
@@ -2569,6 +3674,7 @@
             this.activeImg.style.objectFit = init.objectFit;
             this.activeImg.style.transform = init.transform;
             this.activeImg.style.transformOrigin = init.transformOrigin;
+            this.applyImageVideo(this.activeImg, init.video || null);
             this.applyImageLink(this.activeImg, init.href || '');
 
             delete this.state.images[id];
@@ -2698,7 +3804,19 @@
 
             this.linkPop.classList.add('open');
             this.linkPopoverOpen = true;
+            this.syncLinkPillStyleButtons();
             this.positionLinkPopover();
+        }
+
+        syncLinkPillStyleButtons() {
+            if (!this.lpBoldBtn) return;
+            const targetEl = this.getStyleReferenceElement(this.savedLinkEditable, this.savedLinkRange);
+            if (!targetEl) {
+                this.lpBoldBtn.classList.remove('active');
+                return;
+            }
+            const cw = parseInt(window.getComputedStyle(targetEl).fontWeight, 10) || 400;
+            this.lpBoldBtn.classList.toggle('active', cw >= 600);
         }
 
         showLinkPopoverForm() {
@@ -2959,73 +4077,216 @@
             this.applyFontPreset('default');
         }
 
-        applySelectedTextFont(keyOrCustom) {
+        findActiveFontSpan(editable, range) {
+            if (!editable || !range || range.collapsed || !editable.contains(range.commonAncestorContainer)) {
+                return null;
+            }
+            const commonEl = range.commonAncestorContainer.nodeType === 1
+                ? range.commonAncestorContainer
+                : range.commonAncestorContainer.parentElement;
+            const directNode = range.startContainer.nodeType === 1
+                ? range.startContainer.childNodes[range.startOffset]
+                : null;
+            if (directNode && directNode.nodeType === 1 && directNode.matches('span.dde-font-span') && range.endOffset === range.startOffset + 1) {
+                return directNode;
+            }
+            const closest = commonEl && commonEl.closest ? commonEl.closest('span.dde-font-span') : null;
+            if (closest && editable.contains(closest) && closest.textContent.trim() === range.toString().trim()) {
+                return closest;
+            }
+            return null;
+        }
+
+        getStyleReferenceElement(editable, range) {
+            if (!editable || !document.contains(editable)) return null;
+            if (range && !range.collapsed && editable.contains(range.commonAncestorContainer)) {
+                const sp = this.findActiveFontSpan(editable, range);
+                if (sp) return sp;
+                const node = range.startContainer;
+                return node.nodeType === 1 ? node : (node.parentElement || editable);
+            }
+            return editable;
+        }
+
+        applySelectedTextStyle(patch, showFeedback = true) {
             const editable = this.savedFontEditable;
             if (!editable || !document.contains(editable)) {
                 this.showToast(I18N.toastSelectTextForFont);
                 return;
             }
             const id = editable.dataset.ddeTextId;
-            const isDefault = !keyOrCustom || keyOrCustom === 'default';
-            const stack = isDefault ? '' : resolveFontStack(keyOrCustom);
             const range = this.savedFontRange;
+            const hasFontKey = Object.prototype.hasOwnProperty.call(patch, 'fontKey');
+            const hasSize = Object.prototype.hasOwnProperty.call(patch, 'fontSize');
+            const hasWeight = Object.prototype.hasOwnProperty.call(patch, 'fontWeight');
 
             if (range && !range.collapsed && editable.contains(range.commonAncestorContainer)) {
-                if (isDefault) {
-                    // Unwrap any .dde-font-span inside the selection or wrapping it
-                    const commonEl = range.commonAncestorContainer.nodeType === 1
-                        ? range.commonAncestorContainer
-                        : range.commonAncestorContainer.parentElement;
-                    const parentSpan = commonEl && commonEl.closest ? commonEl.closest('span.dde-font-span') : null;
-                    if (parentSpan && editable.contains(parentSpan)) {
-                        while (parentSpan.firstChild) parentSpan.parentNode.insertBefore(parentSpan.firstChild, parentSpan);
-                        parentSpan.remove();
-                    } else {
-                        const frag = range.extractContents();
-                        frag.querySelectorAll('span.dde-font-span').forEach((sp) => {
-                            while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
-                            sp.remove();
-                        });
-                        range.insertNode(frag);
-                    }
-                    this.savedFontRange = null;
-                } else {
-                    const span = document.createElement('span');
+                let span = this.findActiveFontSpan(editable, range);
+                const wantsRemoveOnly =
+                    (!hasFontKey || !patch.fontKey || patch.fontKey === 'default') &&
+                    (!hasSize || !patch.fontSize) &&
+                    (!hasWeight || !patch.fontWeight || patch.fontWeight === 'default');
+
+                if (!span && !wantsRemoveOnly) {
+                    span = document.createElement('span');
                     span.className = 'dde-font-span';
-                    span.style.fontFamily = stack;
-                    if (FONT_MAP[keyOrCustom]) {
-                        span.setAttribute('data-dde-font-key', keyOrCustom);
-                    } else if (String(keyOrCustom).startsWith('custom:')) {
-                        span.setAttribute('data-dde-font-key', keyOrCustom);
-                    }
                     const frag = range.extractContents();
                     frag.querySelectorAll('span.dde-font-span').forEach((inner) => {
-                        while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
-                        inner.remove();
+                        if (hasFontKey) {
+                            inner.style.fontFamily = '';
+                            inner.removeAttribute('data-dde-font-key');
+                        }
+                        if (hasSize) inner.style.fontSize = '';
+                        if (hasWeight) inner.style.fontWeight = '';
+                        if (!inner.style.fontFamily && !inner.style.fontSize && !inner.style.fontWeight) {
+                            while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
+                            inner.remove();
+                        }
                     });
                     span.appendChild(frag);
                     range.insertNode(span);
+                } else if (!span && wantsRemoveOnly) {
+                    // Reset matching properties on any inner spans inside selection
+                    const frag = range.extractContents();
+                    frag.querySelectorAll('span.dde-font-span').forEach((inner) => {
+                        if (hasFontKey) {
+                            inner.style.fontFamily = '';
+                            inner.removeAttribute('data-dde-font-key');
+                        }
+                        if (hasSize) inner.style.fontSize = '';
+                        if (hasWeight) inner.style.fontWeight = '';
+                        if (!inner.style.fontFamily && !inner.style.fontSize && !inner.style.fontWeight) {
+                            while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
+                            inner.remove();
+                        }
+                    });
+                    range.insertNode(frag);
+                    this.savedFontRange = null;
+                }
 
-                    // Select the span node itself so switching fonts repeatedly replaces it without nesting
-                    const nextRange = document.createRange();
-                    nextRange.selectNode(span);
-                    this.savedFontRange = nextRange;
+                if (span) {
+                    if (hasFontKey) {
+                        const isDef = !patch.fontKey || patch.fontKey === 'default';
+                        if (isDef) {
+                            span.style.fontFamily = '';
+                            span.removeAttribute('data-dde-font-key');
+                        } else {
+                            span.style.fontFamily = resolveFontStack(patch.fontKey);
+                            span.setAttribute('data-dde-font-key', patch.fontKey);
+                        }
+                    }
+                    if (hasSize) {
+                        span.style.fontSize = patch.fontSize || '';
+                    }
+                    if (hasWeight) {
+                        const w = patch.fontWeight === 'default' ? '' : (patch.fontWeight || '');
+                        span.style.fontWeight = w;
+                    }
+
+                    // If span has no remaining custom styles, unwrap it cleanly
+                    if (!span.style.fontFamily && !span.style.fontSize && !span.style.fontWeight) {
+                        const parent = span.parentNode;
+                        if (parent) {
+                            const first = span.firstChild;
+                            const last = span.lastChild;
+                            while (span.firstChild) parent.insertBefore(span.firstChild, span);
+                            span.remove();
+                            if (first && last) {
+                                const nextRange = document.createRange();
+                                nextRange.setStartBefore(first);
+                                nextRange.setEndAfter(last);
+                                this.savedFontRange = nextRange;
+                            } else {
+                                this.savedFontRange = null;
+                            }
+                        }
+                    } else {
+                        const nextRange = document.createRange();
+                        nextRange.selectNode(span);
+                        this.savedFontRange = nextRange;
+                    }
                 }
+
                 this.scheduleTextSave(editable);
-                this.persistToStorage();
+                clearTimeout(this.saveTimer);
+                this.saveTimer = setTimeout(() => this.persistToStorage(), 180);
             } else {
-                if (isDefault) {
-                    editable.style.fontFamily = (id && this.initialTextFonts[id]) || '';
-                    if (id) delete this.state.textFonts[id];
-                } else {
-                    editable.style.fontFamily = stack;
-                    if (id) this.state.textFonts[id] = keyOrCustom;
+                // Apply to whole editable block
+                if (hasFontKey) {
+                    const isDef = !patch.fontKey || patch.fontKey === 'default';
+                    if (isDef) {
+                        editable.style.fontFamily = (id && this.initialTextFonts[id]) || '';
+                        if (id) delete this.state.textFonts[id];
+                    } else {
+                        editable.style.fontFamily = resolveFontStack(patch.fontKey);
+                        if (id) this.state.textFonts[id] = patch.fontKey;
+                    }
                 }
-                this.persistToStorage();
+                if (hasSize || hasWeight) {
+                    const initSt = (id && this.initialTextStyles[id]) || { fontSize: '', fontWeight: '' };
+                    const cur = (id && this.state.textStyles[id]) ? { ...this.state.textStyles[id] } : {};
+                    if (hasSize) {
+                        if (!patch.fontSize) {
+                            editable.style.fontSize = initSt.fontSize || '';
+                            delete cur.fontSize;
+                        } else {
+                            editable.style.fontSize = patch.fontSize;
+                            cur.fontSize = patch.fontSize;
+                        }
+                    }
+                    if (hasWeight) {
+                        const w = patch.fontWeight === 'default' ? '' : (patch.fontWeight || '');
+                        if (!w) {
+                            editable.style.fontWeight = initSt.fontWeight || '';
+                            delete cur.fontWeight;
+                        } else {
+                            editable.style.fontWeight = w;
+                            cur.fontWeight = w;
+                        }
+                    }
+                    if (id) {
+                        if (Object.keys(cur).length === 0) delete this.state.textStyles[id];
+                        else this.state.textStyles[id] = cur;
+                    }
+                }
+                clearTimeout(this.saveTimer);
+                this.saveTimer = setTimeout(() => this.persistToStorage(), 180);
             }
 
             this.syncFontSelectionUI();
-            this.showToast(isDefault ? I18N.toastFontReset : I18N.toastFontApplied);
+            if (showFeedback) {
+                const isReset =
+                    (!hasFontKey || !patch.fontKey || patch.fontKey === 'default') &&
+                    (!hasSize || !patch.fontSize) &&
+                    (!hasWeight || !patch.fontWeight || patch.fontWeight === 'default');
+                this.showToast(isReset ? I18N.toastFontReset : I18N.toastFontApplied);
+            }
+        }
+
+        applySelectedTextFont(keyOrCustom) {
+            this.applySelectedTextStyle({ fontKey: keyOrCustom }, true);
+        }
+
+        stepSelectedFontSize(delta) {
+            const refEl = this.getStyleReferenceElement(this.savedFontEditable, this.savedFontRange);
+            if (!refEl) {
+                this.showToast(I18N.toastSelectTextForFont);
+                return;
+            }
+            const currentPx = Math.round(parseFloat(window.getComputedStyle(refEl).fontSize) || 18);
+            const nextPx = clamp(currentPx + delta, 10, 120);
+            this.applySelectedTextStyle({ fontSize: `${nextPx}px` }, false);
+        }
+
+        toggleBoldOnTarget() {
+            const refEl = this.getStyleReferenceElement(this.savedFontEditable, this.savedFontRange);
+            if (!refEl) {
+                this.showToast(I18N.toastSelectTextForFont);
+                return;
+            }
+            const currentW = parseInt(window.getComputedStyle(refEl).fontWeight, 10) || 400;
+            const nextWeight = currentW >= 600 ? '400' : '700';
+            this.applySelectedTextStyle({ fontWeight: nextWeight }, true);
         }
 
         applyCustomSelectedFont() {
@@ -3034,7 +4295,7 @@
                 this.showToast(I18N.toastFontCustomEmpty);
                 return;
             }
-            this.applySelectedTextFont(`custom:${name}`);
+            this.applySelectedTextStyle({ fontKey: `custom:${name}` }, true);
         }
 
         resetSelectedTextFont() {
@@ -3044,8 +4305,14 @@
                 return;
             }
             const id = editable.dataset.ddeTextId;
+            const initSt = (id && this.initialTextStyles[id]) || { fontSize: '', fontWeight: '' };
             editable.style.fontFamily = (id && this.initialTextFonts[id]) || '';
-            if (id) delete this.state.textFonts[id];
+            editable.style.fontSize = initSt.fontSize || '';
+            editable.style.fontWeight = initSt.fontWeight || '';
+            if (id) {
+                delete this.state.textFonts[id];
+                delete this.state.textStyles[id];
+            }
 
             // Unwrap any inline .dde-font-span inside the block
             let changed = false;
@@ -3085,6 +4352,9 @@
             if (!editable || !document.contains(editable)) {
                 this.fpTargetBox.textContent = I18N.fontTargetNone;
                 this.fpSelSelect.value = 'default';
+                this.fpSizeVal.textContent = I18N.fontSizeDefault;
+                this.fpSizeRange.value = '20';
+                this.fpWeightButtons.forEach((b) => b.classList.toggle('active', b.dataset.weight === 'default'));
                 return;
             }
             const range = this.savedFontRange;
@@ -3099,19 +4369,22 @@
             this.fpTargetBox.appendChild(strong);
 
             const id = editable.dataset.ddeTextId;
+            const activeSpan = hasSpan ? this.findActiveFontSpan(editable, range) : null;
             let activeKey = 'default';
+            let explicitSize = '';
+            let explicitWeight = '';
+
             if (hasSpan) {
-                const commonEl = range.commonAncestorContainer.nodeType === 1
-                    ? range.commonAncestorContainer
-                    : range.commonAncestorContainer.parentElement;
-                const directNode = range.startContainer.nodeType === 1
-                    ? range.startContainer.childNodes[range.startOffset]
-                    : null;
-                const sp = (commonEl && commonEl.closest ? commonEl.closest('span.dde-font-span') : null)
-                    || (directNode && directNode.nodeType === 1 && directNode.matches('span.dde-font-span') ? directNode : null);
-                if (sp) activeKey = sp.getAttribute('data-dde-font-key') || 'default';
-            } else if (id && this.state.textFonts[id]) {
-                activeKey = this.state.textFonts[id];
+                if (activeSpan) {
+                    activeKey = activeSpan.getAttribute('data-dde-font-key') || 'default';
+                    explicitSize = activeSpan.style.fontSize || '';
+                    explicitWeight = activeSpan.style.fontWeight || '';
+                }
+            } else {
+                if (id && this.state.textFonts[id]) activeKey = this.state.textFonts[id];
+                const st = (id && this.state.textStyles[id]) || {};
+                explicitSize = st.fontSize || '';
+                explicitWeight = st.fontWeight || '';
             }
 
             if (FONT_MAP[activeKey]) {
@@ -3123,6 +4396,18 @@
             } else {
                 this.fpSelSelect.value = 'default';
             }
+
+            const refEl = this.getStyleReferenceElement(editable, range) || editable;
+            const computedPx = clamp(Math.round(parseFloat(window.getComputedStyle(refEl).fontSize) || 18), 10, 120);
+            this.fpSizeRange.value = String(computedPx);
+            this.fpSizeVal.textContent = explicitSize ? `${computedPx}px` : `${I18N.fontSizeDefault} (${computedPx}px)`;
+
+            const activeWeightKey = explicitWeight === '700' || explicitWeight === 'bold'
+                ? '700'
+                : (explicitWeight === '400' || explicitWeight === 'normal' ? '400' : 'default');
+            this.fpWeightButtons.forEach((b) => {
+                b.classList.toggle('active', b.dataset.weight === activeWeightKey);
+            });
         }
 
         /* ==================================================================
@@ -3136,7 +4421,7 @@
             } catch (_) {
                 // Ignore storage errors
             }
-            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {} };
+            this.state = { texts: {}, images: {}, links: {}, globalFonts: {}, textFonts: {}, textStyles: {} };
 
             this.editableNodes.forEach((el) => {
                 const id = el.dataset.ddeTextId;
@@ -3144,6 +4429,9 @@
                     el.innerHTML = this.initialTexts[id];
                 }
                 el.style.fontFamily = (id && this.initialTextFonts[id]) || '';
+                const initSt = (id && this.initialTextStyles[id]) || { fontSize: '', fontWeight: '' };
+                el.style.fontSize = initSt.fontSize || '';
+                el.style.fontWeight = initSt.fontWeight || '';
             });
 
             ['serif', 'heading', 'body', 'mono'].forEach((role) => {
@@ -3159,6 +4447,7 @@
                 img.style.objectFit = init.objectFit;
                 img.style.transform = init.transform;
                 img.style.transformOrigin = init.transformOrigin;
+                this.applyImageVideo(img, init.video || null);
                 this.applyImageLink(img, init.href || '');
             });
 
@@ -3178,6 +4467,7 @@
             this.closePhotoStudio();
             this.closeFontStudio();
             this.closeLinkPopover(false);
+            this.closeVideoModal();
             this.showToast(I18N.toastResetAll);
         }
 
@@ -3189,9 +4479,30 @@
             const clone = document.documentElement.cloneNode(true);
 
             // 1. Remove all editor-injected UI elements, styles, and browser-extension artifacts
-            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeFontPanel, #ddeLinkPopover, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput, grammarly-extension, grammarly-desktop-integration, grammarly-popups, #aiFabShadowRoot').forEach((node) => {
+            clone.querySelectorAll('[data-dde-ui="true"], #ddeStyle, #ddeToolbar, #ddePhotoPanel, #ddeFontPanel, #ddeLinkPopover, #ddeHoverFrame, #ddeToast, #ddeHudBtn, #ddeFileInput, #ddeVideoFileInput, #ddeVideoModal, grammarly-extension, grammarly-desktop-integration, grammarly-popups, #aiFabShadowRoot').forEach((node) => {
                 node.remove();
             });
+
+            // 1a. Reset any active inline video stages in the clone & ensure standalone playback fallback if videos exist
+            clone.querySelectorAll('.dde-video-stage').forEach((n) => n.remove());
+            clone.querySelectorAll('.dde-video-host.is-playing').forEach((h) => h.classList.remove('is-playing'));
+            clone.querySelectorAll('[data-dde-video-export="true"]').forEach((n) => n.remove());
+            if (clone.querySelector('.dde-video-host')) {
+                const cloneHead = clone.querySelector('head');
+                const cloneBodyEl = clone.querySelector('body');
+                if (cloneHead) {
+                    const vStyle = document.createElement('style');
+                    vStyle.setAttribute('data-dde-video-export', 'true');
+                    vStyle.textContent = `.slide .dde-video-host{display:block;width:100%;height:100%;position:relative;overflow:hidden;background:#0F1113}.slide .dde-video-host--inline{display:inline-block;width:auto;height:auto;line-height:0}.slide .dde-video-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(12,13,16,.32);cursor:pointer}.slide .dde-video-host.is-playing .dde-video-overlay{display:none}.slide .dde-video-play-btn{width:62px;height:62px;border-radius:50%;background:rgba(18,19,23,.84);border:1.5px solid rgba(215,168,99,.88);color:#F7E1BA;font-size:22px;padding-left:4px;cursor:pointer}.slide .dde-video-badge{position:absolute;top:12px;left:12px;padding:3px 9px;background:rgba(18,19,23,.84);border:1px solid rgba(215,168,99,.65);color:#F7E1BA;font:11px monospace}.slide .dde-video-loop-el,.slide .dde-video-stage,.slide .dde-video-stage iframe,.slide .dde-video-stage video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}.slide .dde-video-loop-el{object-fit:cover;z-index:3}.slide .dde-video-stage{z-index:10}.slide .dde-video-bar{position:absolute;top:10px;right:10px;z-index:12;display:flex;gap:6px}.slide .dde-video-bar-btn{width:30px;height:30px;background:rgba(16,17,21,.86);border:1px solid rgba(215,168,99,.72);color:#F7E1BA;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}@media print{.slide .dde-video-overlay,.slide .dde-video-stage,.slide .dde-video-loop-el,.slide .dde-video-expand-corner{display:none!important}}`;
+                    cloneHead.appendChild(vStyle);
+                }
+                if (cloneBodyEl) {
+                    const vScript = document.createElement('script');
+                    vScript.setAttribute('data-dde-video-export', 'true');
+                    vScript.textContent = `(function(){window.addEventListener('DOMContentLoaded',function(){if(window.__DEBBIE_DECK_EDITOR_LOADED__)return;document.addEventListener('click',function(e){var h=e.target&&e.target.closest&&e.target.closest('.dde-video-host');if(!h)return;if(e.target.closest('[data-vid-act="close"]')){h.querySelectorAll('.dde-video-stage').forEach(function(s){s.remove()});h.classList.remove('is-playing');return;}if(h.classList.contains('is-playing'))return;var u=h.getAttribute('data-dde-video-embed');if(!u)return;var t=h.getAttribute('data-dde-video-type');var st=document.createElement('div');st.className='dde-video-stage';if(t==='video'){var v=document.createElement('video');v.src=u;v.controls=true;v.autoplay=true;v.playsInline=true;st.appendChild(v);}else{var f=document.createElement('iframe');f.src=u;f.allow='autoplay;fullscreen;picture-in-picture';f.allowFullscreen=true;st.appendChild(f);}var b=document.createElement('div');b.className='dde-video-bar';b.innerHTML='<button type="button" class="dde-video-bar-btn" data-vid-act="close">×</button>';st.appendChild(b);h.appendChild(st);h.classList.add('is-playing');});});})();`;
+                    cloneBodyEl.appendChild(vScript);
+                }
+            }
 
             // 1b. Keep only dynamically loaded Google Fonts that are actually used
             const usedFontKeys = new Set([
